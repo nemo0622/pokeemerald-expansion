@@ -2593,7 +2593,7 @@
 #define FLAG_UNLOCKED_POKERIDE_TAUROS                           0
 #define FLAG_UNLOCKED_POKERIDE_STOUTLAND                           0
 #define FLAG_UNLOCKED_POKERIDE_LAPRAS                           0
-#define FLAG_UNLOCKED_POKERIDE_DRAMPA                           0
+#define FLAG_UNLOCKED_POKERIDE_DODRIO                           0
 #define FLAG_UNLOCKED_POKERIDE_FLYGON                           0
 #define FLAG_UNLOCKED_POKERIDE_BEWEAR                           0
 #define FLAG_UNUSED_0x8EB                           0

@@ -42,7 +42,7 @@ static const u16 sNemoPRUIPalette[] = INCBIN_U16("graphics/nemo_pokeride_ui/tile
 static const u32 sRideMiniSprite_Tauros[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/tauros_mini.png", ".4bpp.smol");
 static const u32 sRideMiniSprite_Stoutland[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/stoutland_mini.png", ".4bpp.smol");
 static const u32 sRideMiniSprite_Lapras[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/lapras_mini.png", ".4bpp.smol");
-static const u32 sRideMiniSprite_Drampa[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/drampa_mini.png", ".4bpp.smol");
+static const u32 sRideMiniSprite_Dodrio[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/dodrio_mini.png", ".4bpp.smol");
 static const u32 sRideMiniSprite_Flygon[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/flygon_mini.png", ".4bpp.smol");
 static const u32 sRideMiniSprite_Bewear[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/bewear_mini.png", ".4bpp.smol");
 static const u32 sRideMiniSprite_Question[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/question_mini.png", ".4bpp.smol");
@@ -51,7 +51,7 @@ static const u16 sRideMiniSpritePal[] = INCBIN_U16("graphics/nemo_pokeride_ui/sp
 static const u32 sRideSprite_Tauros[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/tauros.png", ".4bpp.smol");
 static const u32 sRideSprite_Stoutland[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/stoutland.png", ".4bpp.smol");
 static const u32 sRideSprite_Lapras[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/lapras.png", ".4bpp.smol");
-static const u32 sRideSprite_Drampa[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/drampa.png", ".4bpp.smol");
+static const u32 sRideSprite_Dodrio[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/dodrio.png", ".4bpp.smol");
 static const u32 sRideSprite_Flygon[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/flygon.png", ".4bpp.smol");
 static const u32 sRideSprite_Bewear[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/bewear.png", ".4bpp.smol");
 static const u32 sRideSprite_Question[] = INCGFX_U32("graphics/nemo_pokeride_ui/sprites/question.png", ".4bpp.smol");
@@ -62,7 +62,7 @@ static const u16 sRideSpritePal[] = INCBIN_U16("graphics/nemo_pokeride_ui/sprite
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Tauros = { .data = sRideMiniSprite_Tauros, .size = 512, .tag = TAG_RIDE_MINI_SPRITE, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Stoutland = { .data = sRideMiniSprite_Stoutland, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 2, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Lapras = { .data = sRideMiniSprite_Lapras, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 4, };
-static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Drampa = { .data = sRideMiniSprite_Drampa, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 6, };
+static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Dodrio = { .data = sRideMiniSprite_Dodrio, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 6, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Flygon = { .data = sRideMiniSprite_Flygon, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 8, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Bewear = { .data = sRideMiniSprite_Bewear, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 10, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideMiniSprite_Question = { .data = sRideMiniSprite_Question, .size = 512, .tag = TAG_RIDE_MINI_SPRITE + 12, };
@@ -73,7 +73,7 @@ static const struct SpritePalette sSpritePal_RideMiniSprites = { .data = sRideMi
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Tauros = { .data = sRideSprite_Tauros, .size = 2048, .tag = TAG_RIDE_SPRITE, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Stoutland = { .data = sRideSprite_Stoutland, .size = 2048, .tag = TAG_RIDE_SPRITE + 2, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Lapras = { .data = sRideSprite_Lapras, .size = 2048, .tag = TAG_RIDE_SPRITE + 4, };
-static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Drampa = { .data = sRideSprite_Drampa, .size = 2048, .tag = TAG_RIDE_SPRITE + 6, };
+static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Dodrio = { .data = sRideSprite_Dodrio, .size = 2048, .tag = TAG_RIDE_SPRITE + 6, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Flygon = { .data = sRideSprite_Flygon, .size = 2048, .tag = TAG_RIDE_SPRITE + 8, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Bewear = { .data = sRideSprite_Bewear, .size = 2048, .tag = TAG_RIDE_SPRITE + 10, };
 static const struct CompressedSpriteSheet sSpriteSheet_RideSprite_Question = { .data = sRideSprite_Question, .size = 2048, .tag = TAG_RIDE_SPRITE + 12, };
@@ -110,7 +110,7 @@ static const struct OamData sOam_64x64Sprite =
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Tauros = { .tileTag = TAG_RIDE_MINI_SPRITE, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Stoutland = { .tileTag = TAG_RIDE_MINI_SPRITE + 2, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Lapras = { .tileTag = TAG_RIDE_MINI_SPRITE + 4, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
-static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Drampa = { .tileTag = TAG_RIDE_MINI_SPRITE + 6, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
+static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Dodrio = { .tileTag = TAG_RIDE_MINI_SPRITE + 6, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Flygon = { .tileTag = TAG_RIDE_MINI_SPRITE + 8, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Bewear = { .tileTag = TAG_RIDE_MINI_SPRITE + 10, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Question = { .tileTag = TAG_RIDE_MINI_SPRITE + 12, .paletteTag = TAG_RIDE_MINI_PAL, .oam = &sOam_32x32Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
@@ -118,7 +118,7 @@ static const struct SpriteTemplate sSpriteTemplate_RideMiniSprite_Question = { .
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Tauros = { .tileTag = TAG_RIDE_SPRITE, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Stoutland = { .tileTag = TAG_RIDE_SPRITE + 2, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Lapras = { .tileTag = TAG_RIDE_SPRITE + 4, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
-static const struct SpriteTemplate sSpriteTemplate_RideSprite_Drampa = { .tileTag = TAG_RIDE_SPRITE + 6, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
+static const struct SpriteTemplate sSpriteTemplate_RideSprite_Dodrio = { .tileTag = TAG_RIDE_SPRITE + 6, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Flygon = { .tileTag = TAG_RIDE_SPRITE + 8, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Bewear = { .tileTag = TAG_RIDE_SPRITE + 10, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
 static const struct SpriteTemplate sSpriteTemplate_RideSprite_Question = { .tileTag = TAG_RIDE_SPRITE + 12, .paletteTag = TAG_RIDE_PAL, .oam = &sOam_64x64Sprite, .anims = gDummySpriteAnimTable, .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy };
@@ -143,7 +143,7 @@ enum
     RIDE_OPTION_TAUROS,
     RIDE_OPTION_STOUTLAND,
     RIDE_OPTION_LAPRAS,
-    RIDE_OPTION_DRAMPA,
+    RIDE_OPTION_DODRIO,
     RIDE_OPTION_FLYGON,
     RIDE_OPTION_BEWEAR,
     RIDE_OPTION_COUNT
@@ -394,8 +394,8 @@ static void Task_NemoPRUIMainInput(u8 taskId)
             case RIDE_OPTION_LAPRAS:
                 // PLACEHOLDER: Todo, start Lapras PokéRide
                 break;
-            case RIDE_OPTION_DRAMPA:
-                // PLACEHOLDER: Todo, start Drampa PokéRide
+            case RIDE_OPTION_DODRIO:
+                // PLACEHOLDER: Todo, start Dodrio PokéRide
                 break;
             case RIDE_OPTION_FLYGON:
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -569,8 +569,8 @@ static void NemoPRUI_BufferCurrentRideName(void)
         case RIDE_OPTION_LAPRAS:
             StringCopy(gStringVar2, COMPOUND_STRING("Lapras Paddle"));
             break;
-        case RIDE_OPTION_DRAMPA:
-            StringCopy(gStringVar2, COMPOUND_STRING("Drampa Glide"));
+        case RIDE_OPTION_DODRIO:
+            StringCopy(gStringVar2, COMPOUND_STRING("Dodrio Graze"));
             break;
         case RIDE_OPTION_FLYGON:
             StringCopy(gStringVar2, COMPOUND_STRING("Flygon Soar"));
@@ -595,8 +595,8 @@ static void NemoPRUI_BufferCurrentRideDesc(void)
         case RIDE_OPTION_LAPRAS:
             StringCopy(gStringVar3, COMPOUND_STRING("Let Lapras carry you across\nthe water in style!"));
             break;
-        case RIDE_OPTION_DRAMPA:
-            StringCopy(gStringVar3, COMPOUND_STRING("Float short distances on\nDrampa's back!"));
+        case RIDE_OPTION_DODRIO:
+            StringCopy(gStringVar3, COMPOUND_STRING("Clear away shrubs blocking\nDodrio's path!"));
             break;
         case RIDE_OPTION_FLYGON:
             StringCopy(gStringVar3, COMPOUND_STRING("Travel across Alola in the\nblink of an eye with Flygon!"));
@@ -692,10 +692,10 @@ static void NemoPRUI_LoadCurrentRideGfx(void)
                 else { LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Question); sNemoPRUIState->leftPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Question, RIDE_MINI_SPRITE_LEFT_X, RIDE_MINI_SPRITE_Y, 0); }
                 
                 // R-Button option
-                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DRAMPA))
+                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DODRIO))
                 {
-                    LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Drampa);
-                    sNemoPRUIState->rightPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Drampa, RIDE_MINI_SPRITE_RIGHT_X, RIDE_MINI_SPRITE_Y, 0);
+                    LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Dodrio);
+                    sNemoPRUIState->rightPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Dodrio, RIDE_MINI_SPRITE_RIGHT_X, RIDE_MINI_SPRITE_Y, 0);
                 }
                 else { LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Question); sNemoPRUIState->rightPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Question, RIDE_MINI_SPRITE_RIGHT_X, RIDE_MINI_SPRITE_Y, 0); }
 
@@ -710,7 +710,7 @@ static void NemoPRUI_LoadCurrentRideGfx(void)
                 // sNemoPRUIState->ridePokemonSpriteId = CreateMonPicSprite(SPECIES_LAPRAS, FALSE, 0, TRUE, 120, 56, 14, TAG_NONE);
             }    
             break;
-        case RIDE_OPTION_DRAMPA:
+        case RIDE_OPTION_DODRIO:
             {
                 // L-Button option
                 if(FlagGet(FLAG_UNLOCKED_POKERIDE_LAPRAS))
@@ -730,22 +730,22 @@ static void NemoPRUI_LoadCurrentRideGfx(void)
 
                 // Main Pokémon sprite
                 LoadSpritePalette(&sSpritePal_RideSprites);
-                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DRAMPA))
+                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DODRIO))
                 {
-                    LoadCompressedSpriteSheet(&sSpriteSheet_RideSprite_Drampa);
-                    sNemoPRUIState->ridePokemonSpriteId = CreateSprite(&sSpriteTemplate_RideSprite_Drampa, 120, 54, 0);
+                    LoadCompressedSpriteSheet(&sSpriteSheet_RideSprite_Dodrio);
+                    sNemoPRUIState->ridePokemonSpriteId = CreateSprite(&sSpriteTemplate_RideSprite_Dodrio, 120, 54, 0);
                 }
                 else { LoadCompressedSpriteSheet(&sSpriteSheet_RideSprite_Question); sNemoPRUIState->ridePokemonSpriteId = CreateSprite(&sSpriteTemplate_RideSprite_Question, 120, 54, 0); }
-                // sNemoPRUIState->ridePokemonSpriteId = CreateMonPicSprite(SPECIES_DRAMPA, FALSE, 0, TRUE, 120, 56, 14, TAG_NONE);
+                // sNemoPRUIState->ridePokemonSpriteId = CreateMonPicSprite(SPECIES_DODRIO, FALSE, 0, TRUE, 120, 56, 14, TAG_NONE);
             }    
             break;
         case RIDE_OPTION_FLYGON:
             {
                 // L-Button option
-                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DRAMPA))
+                if(FlagGet(FLAG_UNLOCKED_POKERIDE_DODRIO))
                 {
-                    LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Drampa);
-                    sNemoPRUIState->leftPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Drampa, RIDE_MINI_SPRITE_LEFT_X, RIDE_MINI_SPRITE_Y, 0);
+                    LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Dodrio);
+                    sNemoPRUIState->leftPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Dodrio, RIDE_MINI_SPRITE_LEFT_X, RIDE_MINI_SPRITE_Y, 0);
                 }
                 else { LoadCompressedSpriteSheet(&sSpriteSheet_RideMiniSprite_Question); sNemoPRUIState->leftPokemonSpriteId = CreateSprite(&sSpriteTemplate_RideMiniSprite_Question, RIDE_MINI_SPRITE_LEFT_X, RIDE_MINI_SPRITE_Y, 0); }
                 

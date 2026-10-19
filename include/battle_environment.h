@@ -15,7 +15,7 @@ struct BattleEnvironment
     u16 camouflageBlend;
     struct BattleBackgroundEntry entry;
     struct BattleBackground background;
-    const void *palette;
+    const void *palette[4]; // Morning, Day, Evening, Night (Twilight, Day, Twilight, Night)
     TaskFunc battleIntroSlide;
 };
 

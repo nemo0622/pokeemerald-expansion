@@ -10,6 +10,7 @@
 #include "script.h"
 #include "event_data.h"
 #include "metatile_behavior.h"
+#include "constants/metatile_labels.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
@@ -711,6 +712,8 @@ static void CB2_EndMarowakBattle(void)
     }
 }
 
+// This, in conjunction with GetBattleEnvironmentOverride in battle_bg.c, is what chooses
+// the battle background!
 enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 {
     u16 tileBehavior;
@@ -723,12 +726,35 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
+    // --- Load backgrounds based on specific maps or weather! ---
+    //     (These are commented out for now cause they're from Hoenn but shh)
+
+    // if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113))
+    //     return BATTLE_ENVIRONMENT_SAND;
+    // if (GetSavedWeather() == WEATHER_SANDSTORM)
+    //     return BATTLE_ENVIRONMENT_SAND;
+
+
+    // --- Load backgrounds based on Metatile *tag* - Most don't have this; just for a few specific guys ---
+
+    if(MapGridGetMetatileIdAt(x, y) == METATILE_General_SandGrass)
+        return BATTLE_ENVIRONMENT_BEACH;
+
+    // --- Load backgrounds based on Metatile *behavior* ---
+
     if (MetatileBehavior_IsTallGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_GRASS;
     if (MetatileBehavior_IsLongGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_LONG_GRASS;
     if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
-        return BATTLE_ENVIRONMENT_SAND;
+        return BATTLE_ENVIRONMENT_BEACH;
+        // NOTE: There's BATTLE_ENVIRONMENT_SAND for use in a desert area, but I don't have
+        // one of those yet.
+        // So NOTE TO FUTURE NEMO - Add a check for MAPSEC here, and have desert MAPSEC's
+        // load BATTLE_ENVIRONMENT_SAND instead!
+
+    
+    // --- If none of the above Metatile behaviors, load backgrounds based on Map Type ---
 
     switch (gMapHeader.mapType)
     {
@@ -752,6 +778,10 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
             return BATTLE_ENVIRONMENT_WATER;
         return BATTLE_ENVIRONMENT_PLAIN;
     }
+
+
+    // -- If still haven't found a background, check more Metatile behaviors! ---
+
     if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior))
         return BATTLE_ENVIRONMENT_WATER;
     if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
@@ -767,11 +797,8 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE)
             return BATTLE_ENVIRONMENT_WATER;
     }
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113))
-        return BATTLE_ENVIRONMENT_SAND;
-    if (GetSavedWeather() == WEATHER_SANDSTORM)
-        return BATTLE_ENVIRONMENT_SAND;
 
+    // If can't find any background, just do grass
     return BATTLE_ENVIRONMENT_GRASS;
     // return BATTLE_ENVIRONMENT_PLAIN;
 }

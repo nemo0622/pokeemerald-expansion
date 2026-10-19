@@ -1,29 +1,47 @@
 const u32 gBattleEnvironmentTiles_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_TallGrass[] = INCGFX_U16("graphics/battle_environment/tall_grass/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_TallGrass_Day[] = INCGFX_U16("graphics/battle_environment/tall_grass/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_TallGrass_Twilight[] = INCGFX_U16("graphics/battle_environment/tall_grass/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_TallGrass_Night[] = INCGFX_U16("graphics/battle_environment/tall_grass/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_TallGrass[] = INCBIN_U32("graphics/battle_environment/tall_grass/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_LongGrass[] = INCGFX_U32("graphics/battle_environment/long_grass/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_LongGrass[] = INCGFX_U16("graphics/battle_environment/long_grass/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_LongGrass_Day[] = INCGFX_U16("graphics/battle_environment/long_grass/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_LongGrass_Twilight[] = INCGFX_U16("graphics/battle_environment/long_grass/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_LongGrass_Night[] = INCGFX_U16("graphics/battle_environment/long_grass/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_LongGrass[] = INCBIN_U32("graphics/battle_environment/long_grass/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_Sand[] = INCGFX_U32("graphics/battle_environment/sand/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_Sand[] = INCGFX_U16("graphics/battle_environment/sand/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Sand_Day[] = INCGFX_U16("graphics/battle_environment/sand/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Sand_Twilight[] = INCGFX_U16("graphics/battle_environment/sand/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Sand_Night[] = INCGFX_U16("graphics/battle_environment/sand/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Sand[] = INCBIN_U32("graphics/battle_environment/sand/map.bin.smolTM");
+
+const u32 gBattleEnvironmentTiles_Beach[] = INCGFX_U32("graphics/battle_environment/beach/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_Beach_Day[] = INCGFX_U16("graphics/battle_environment/beach/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Beach_Twilight[] = INCGFX_U16("graphics/battle_environment/beach/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Beach_Night[] = INCGFX_U16("graphics/battle_environment/beach/palette_night.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_Beach[] = INCBIN_U32("graphics/battle_environment/beach/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_Underwater[] = INCGFX_U32("graphics/battle_environment/underwater/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_Underwater[] = INCGFX_U16("graphics/battle_environment/underwater/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Underwater[] = INCBIN_U32("graphics/battle_environment/underwater/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_Water[] = INCGFX_U32("graphics/battle_environment/water/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_Water[] = INCGFX_U16("graphics/battle_environment/water/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Water_Day[] = INCGFX_U16("graphics/battle_environment/water/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Water_Twilight[] = INCGFX_U16("graphics/battle_environment/water/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Water_Night[] = INCGFX_U16("graphics/battle_environment/water/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Water[] = INCBIN_U32("graphics/battle_environment/water/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_PondWater[] = INCGFX_U32("graphics/battle_environment/pond_water/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_PondWater[] = INCGFX_U16("graphics/battle_environment/pond_water/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_PondWater_Day[] = INCGFX_U16("graphics/battle_environment/pond_water/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_PondWater_Twilight[] = INCGFX_U16("graphics/battle_environment/pond_water/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_PondWater_Night[] = INCGFX_U16("graphics/battle_environment/pond_water/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PondWater[] = INCBIN_U32("graphics/battle_environment/pond_water/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_Rock[] = INCGFX_U32("graphics/battle_environment/rock/tiles.png", ".4bpp.smol");
-const u16 gBattleEnvironmentPalette_Rock[] = INCGFX_U16("graphics/battle_environment/rock/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Rock_Day[] = INCGFX_U16("graphics/battle_environment/rock/palette.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Rock_Twilight[] = INCGFX_U16("graphics/battle_environment/rock/palette_twilight.pal", ".gbapal");
+const u16 gBattleEnvironmentPalette_Rock_Night[] = INCGFX_U16("graphics/battle_environment/rock/palette_night.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Rock[] = INCBIN_U32("graphics/battle_environment/rock/map.bin.smolTM");
 
 const u32 gBattleEnvironmentTiles_Cave[] = INCGFX_U32("graphics/battle_environment/cave/tiles.png", ".4bpp.smol");

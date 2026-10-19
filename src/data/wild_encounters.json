@@ -36612,7 +36612,7 @@
               {
                 "min_level": 2,
                 "max_level": 4,
-                "species": "SPECIES_CATERPIE"
+                "species": "SPECIES_SEWADDLE"
               },
               {
                 "min_level": 2,
@@ -36765,12 +36765,12 @@
               {
                 "min_level": 4,
                 "max_level": 7,
-                "species": "SPECIES_WATTREL"
+                "species": "SPECIES_SPEAROW"
               },
               {
                 "min_level": 4,
                 "max_level": 7,
-                "species": "SPECIES_WATTREL"
+                "species": "SPECIES_SPEAROW"
               },
               {
                 "min_level": 4,

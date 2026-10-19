@@ -33,13 +33,20 @@ Tiles:
 - Zaebucca, Anima_Nel, and Arex's Asset Packs (all purchased on itch.io) are responsible for the majority of tiles seen in Alolan Seaglass - Huge credit goes to them, please go purchase their tile packs and other artwork to support them!
 - Oomer (TeamAquaAssetRepo): Pyukumuku Aquarium
 
-Sprites:
+Pokémon & In-Battle Trainer Sprites:
+- Individual Pokémon sprite credits are available in other documentation files
+    - Special shoutout to SageDeoxys for their INCREDIBLE sprites and animations, without which my projects would be impossible, and to Egg3ggEgg for the wonderful commissions they completed for this game!
+- BronzeSwagger: Professor Burnet
+
+
+UI Sprites:
 - Zezitra: Alolan Region Map
 - LuigiTKO: Party Menu sprites!
-- BronzeSwagger: Professor Burnet
 
 Other:
 - The World of Pokémon Website: Inspiration for many custom Pokédex descriptions and habitats
+- Battle Background sprites combined from PurrfectDoodle, RavePossum, and Ruki (Pokémon bases) and u/CDRX73 (Most backgrounds)
+    - Note: Building / interior battle background by Princess-Phoenix!
 
 
 # Known Bugs

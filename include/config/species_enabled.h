@@ -288,7 +288,7 @@
 #define P_FAMILY_CARNIVINE               FALSE
 #define P_FAMILY_FINNEON                 FALSE
 #define P_FAMILY_SNOVER                  FALSE
-#define P_FAMILY_ROTOM                   FALSE
+#define P_FAMILY_ROTOM                   P_GEN_4_POKEMON
 #define P_FAMILY_UXIE                    FALSE
 #define P_FAMILY_MESPRIT                 FALSE
 #define P_FAMILY_AZELF                   FALSE
