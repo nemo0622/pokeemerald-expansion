@@ -2286,10 +2286,23 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 3,
         .weight = 38,
         .description = COMPOUND_STRING(
-            "With its incisors, it gnaws through doors\n"
-            "and infiltrates people's homes.\n"
-            "Then, with a twitch of its whiskers,\n"
-            "it steals whatever food it finds."),
+            "Rattata were brought from outside\n"
+            "Regions on cargo ships centuries ago.\n"
+            "To avoid predators like Yungoos,\n"
+            "they became nocturnal.\n"
+            "\n"
+            "Alolan Rattata stand on their hind\n"
+            "legs to peek above the grass."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Rattata are exclusively found at\n"
+            "night. They are relatively common\n"
+            "in forests and grasslands, especially\n"
+            "alongside other low-leveled Pokémon.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "Route 2 on Melemele Island."
+        ),
         .pokemonScale = 481,
         .pokemonOffset = 21,
         .trainerScale = 256,
@@ -2793,7 +2806,25 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = _("Tiny Mouse"),
         .height = 3,
         .weight = 20,
-        .description = gPichuPokedexText,
+        .description = COMPOUND_STRING(
+            "Research shows that Pichu creates\n"
+            "more electricity than its tiny body\n"
+            "can store, causing accidental jolts\n"
+            "to anything nearby.\n"
+            "\n"
+            "Even while asleep, it releases small\n"
+            "electric shocks. Be prepared for a\n"
+            "jolt if you catch one!"
+        ),
+        .habitat = COMPOUND_STRING(
+            "Wild Pichu do best in rural areas\n"
+            "with lots of tree cover. They are\n"
+            "attracted to areas with stormy\n"
+            "weather.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "Iki Town on Melemele Island."
+        ),
         .pokemonScale = 508,
         .pokemonOffset = 20,
         .trainerScale = 256,
@@ -2949,7 +2980,24 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .categoryName = _("Mouse"),
         .height = 4,
         .weight = 60,
-        .description = gPikachuPokedexText,
+        .description = COMPOUND_STRING(
+            "Pikachu are naturally curious, poking\n"
+            "new discoveries with their tails\n"
+            "before giving them an electric shock.\n"
+            "\n"
+            "It is incredibly popular worldwide,\n"
+            "but Pikachu from Alola draw special\n"
+            "attention due to their friendly\n"
+            "nature and propensity to surf."
+        ),
+        .habitat = COMPOUND_STRING(
+            "These are highly social Pokémon,\n"
+            "gathering in groups in forests far\n"
+            "from humans. Pikachu touch tails to\n"
+            "greet each other.\n"
+            "\n"
+            "Locations include (???)."
+        ),
         .pokemonScale = 479,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -4048,10 +4096,22 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 7,
         .weight = 210,
         .description = COMPOUND_STRING(
-            "It uses psychokinesis to control\n"
-            "electricity. It focuses psychic energy\n"
-            "into its tail and rides it like it's surfing.\n"
-            "Another name for this Pokémon is 'hodad'."),
+            "Raichu have become softer in Alola,\n"
+            "with rounded ears and lighter fur.\n"
+            "Traditional stories attribute this\n"
+            "to their love of fluffy pancakes!\n"
+            "\n"
+            "Surfing on their tails, Raichu float\n"
+            "using a combination of electric and\n"
+            "psychic power."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Wild Raichu are actually fairly rare\n"
+            "considering their cultural impact.\n"
+            "Most of the time, when a Pikachu\n"
+            "evolves, Raichu will hang out by a\n"
+            "beach until it joins a surfer."
+        ),
         .pokemonScale = 426,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -10396,10 +10456,23 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 12,
         .weight = 360,
         .description = COMPOUND_STRING(
-            "It catches prey by dipping its tail in\n"
-            "water at the side of a river. But it often\n"
-            "forgets what it is doing and spends entire\n"
-            "days just loafing at water's edge."),
+            "They are notorious for their slow\n"
+            "movement and slower thoughts. They\n"
+            "use their tails to fish, but they\n"
+            "aren't very good.\n"
+            "Slowpoke occasionally shed their\n"
+            "tails, which eventually grow back."
+            "They are a delicacy in traditional\n"
+            "Alolan cuisine."),
+        .habitat = COMPOUND_STRING(
+            "Slowpoke are never far from water.\n"
+            "They love nothing more than sitting\n"
+            "at the edge of a lake or beach with\n"
+            "their tail in the water.\n"
+            "\n"
+            "Locations include Hau'oli Outskirts\n"
+            "and (???)."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -10482,10 +10555,21 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 16,
         .weight = 785,
         .description = COMPOUND_STRING(
-            "Its tail has a Shellder firmly attached\n"
-            "with a bite. As a result, the tail can't be\n"
-            "used for fishing anymore. This forces it\n"
-            "to reluctantly swim and catch prey."),
+            "If a Slowpoke's tail is bitten by\n"
+            "a Shellder, both Pokémon change\n"
+            "form. Slowbro works with its new\n"
+            "partner to survive.\n"
+            "\n"
+            "Slowbro are just as dopey as their"
+            "previous form, only using their full\n"
+            "power once every few weeks."),
+        .habitat = COMPOUND_STRING(
+            "Just like Slowpoke, Slowbro are\n"
+            "happiest by the water's edge. They\n"
+            "may be found curled up on the beach\n"
+            "or floating in a lake with their\n"
+            "mouth open, eating anything around."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 6,
         .trainerScale = 296,
@@ -10561,10 +10645,21 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 20,
         .weight = 795,
         .description = COMPOUND_STRING(
-            "It undertakes research every day to\n"
-            "solve the mysteries of the world.\n"
-            "However, it apparently forgets everything\n"
-            "if the Shellder on its head comes off."),
+            "Rarely, a Slowpoke's head is bitten\n"
+            "by a Shellder, creating a new form.\n"
+            "The toxins entering its brain somehow\n"
+            "make it extremely intelligent.\n"
+            "\n"
+            "Alolan folktales call Slowking the"
+            "'Sage of the Sea'. It gets into\n"
+            "brainpower battles with Oranguru."),
+        .habitat = COMPOUND_STRING(
+            "Slowking are exceedingly rare in the\n"
+            "wild. There are a few reported cases\n"
+            "of Slowking using a spare Poké Ball\n"
+            "to capture itself before giving it to\n"
+            "a passing Trainer it trusts."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 309,
@@ -19675,10 +19770,24 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 6,
         .weight = 1050,
         .description = COMPOUND_STRING(
-            "When it finds something that looks like\n"
-            "it might be edible, it goes right ahead\n"
-            "and swallows it whole. That's why it gets\n"
-            "fatter day by day."),
+            "Most people assume Munchlax is as\n"
+            "lazy as its evolution, but this is\n"
+            "not the case. Munchlax is always on\n"
+            "the move to find food.\n"
+            "\n"
+            "They have been known to eat their\n"
+            "body weight in a single day. Some\n"
+            "even fall asleep while eating."),
+        .habitat = COMPOUND_STRING(
+            "Munchlax will go anywhere for snacks.\n"
+            "They naturally live in forests, but\n"
+            "some sneak into city trash cans and\n"
+            "eat their fill.\n"
+            "\n"
+            "Their paths of feeding destruction\n"
+            "have been reported outside Alola Leo\n"
+            "School on Melemele Island."
+        ),
         .pokemonScale = 422,
         .pokemonOffset = 14,
         .trainerScale = 256,
@@ -19756,10 +19865,21 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 21,
         .weight = 4600,
         .description = COMPOUND_STRING(
-            "Snorlax's typical day consists of nothing\n"
-            "more than eating and sleeping. It is such\n"
-            "a docile Pokémon that there are children\n"
-            "who use its big belly as a place to play."),
+            "Snorlax almost never moves except to\n"
+            "eat, immediately falling into a deep\n"
+            "slumber once done. It lets children\n"
+            "and Pokémon play on its belly.\n"
+            "\n"
+            "Professor Neroli is famous for his\n"
+            "research on Snorlax and its tendency\n"
+            "to make other Pokémon drowzy."),
+        .habitat = COMPOUND_STRING(
+            "This Pokémon stops and falls into a\n"
+            "deep sleep right where it finished\n"
+            "eating. Unless this happens to be\n"
+            "in the middle of a path, it is rare\n"
+            "to find one."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 423,

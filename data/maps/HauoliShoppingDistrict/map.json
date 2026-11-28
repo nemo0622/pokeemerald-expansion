@@ -17,6 +17,11 @@
       "map": "MAP_HAUOLI_BEACHFRONT",
       "offset": 4,
       "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE_02",
+      "offset": 2,
+      "direction": "up"
     }
   ],
   "object_events": [

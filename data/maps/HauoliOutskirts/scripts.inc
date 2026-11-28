@@ -397,53 +397,57 @@ HauoliOutskirts_NPC_SchoolGirlBySign::
 	end
 
 
-HauoliOutskirts_Trainer_LassMadison::
+HauoliOutskirts_NPC_Ranger::
+# 255 "data//maps/HauoliOutskirts/scripts.pory"
+	lock
+# 256 "data//maps/HauoliOutskirts/scripts.pory"
+	faceplayer
 # 257 "data//maps/HauoliOutskirts/scripts.pory"
-	trainerbattle_single TRAINER_LASS_MADISON, HauoliOutskirts_Trainer_LassMadison_Text_0, HauoliOutskirts_Trainer_LassMadison_Text_1
-# 261 "data//maps/HauoliOutskirts/scripts.pory"
-	setspeaker HauoliOutskirts_Trainer_LassMadison_Text_2
-# 262 "data//maps/HauoliOutskirts/scripts.pory"
-	msgbox HauoliOutskirts_Trainer_LassMadison_Text_3
-# 263 "data//maps/HauoliOutskirts/scripts.pory"
+	setspeaker HauoliOutskirts_NPC_Ranger_Text_0
+# 258 "data//maps/HauoliOutskirts/scripts.pory"
+	msgbox HauoliOutskirts_NPC_Ranger_Text_1
+# 259 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
-# 264 "data//maps/HauoliOutskirts/scripts.pory"
+# 260 "data//maps/HauoliOutskirts/scripts.pory"
+	release
+	end
+
+
+HauoliOutskirts_Trainer_LassMadison::
+# 268 "data//maps/HauoliOutskirts/scripts.pory"
+	trainerbattle_single TRAINER_LASS_MADISON, HauoliOutskirts_Trainer_LassMadison_Text_0, HauoliOutskirts_Trainer_LassMadison_Text_1
+# 272 "data//maps/HauoliOutskirts/scripts.pory"
+	setspeaker HauoliOutskirts_Trainer_LassMadison_Text_2
+# 273 "data//maps/HauoliOutskirts/scripts.pory"
+	msgbox HauoliOutskirts_Trainer_LassMadison_Text_3
+# 274 "data//maps/HauoliOutskirts/scripts.pory"
+	closemessage
+# 275 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 
 HauoliOutskirts_Trainer_YoungsterKevin::
-# 270 "data//maps/HauoliOutskirts/scripts.pory"
+# 281 "data//maps/HauoliOutskirts/scripts.pory"
 	trainerbattle_single TRAINER_YOUNGSTER_KEVIN, HauoliOutskirts_Trainer_YoungsterKevin_Text_0, HauoliOutskirts_Trainer_YoungsterKevin_Text_1
-# 274 "data//maps/HauoliOutskirts/scripts.pory"
+# 285 "data//maps/HauoliOutskirts/scripts.pory"
 	setspeaker HauoliOutskirts_Trainer_YoungsterKevin_Text_2
-# 275 "data//maps/HauoliOutskirts/scripts.pory"
+# 286 "data//maps/HauoliOutskirts/scripts.pory"
 	msgbox HauoliOutskirts_Trainer_YoungsterKevin_Text_3
-# 276 "data//maps/HauoliOutskirts/scripts.pory"
+# 287 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
-# 277 "data//maps/HauoliOutskirts/scripts.pory"
+# 288 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 
 HauoliOutskirts_Trainer_SwimmerNatasha::
-# 283 "data//maps/HauoliOutskirts/scripts.pory"
+# 294 "data//maps/HauoliOutskirts/scripts.pory"
 	trainerbattle_single TRAINER_SWIMMER_NATASHA, HauoliOutskirts_Trainer_SwimmerNatasha_Text_0, HauoliOutskirts_Trainer_SwimmerNatasha_Text_1
-# 287 "data//maps/HauoliOutskirts/scripts.pory"
-	setspeaker HauoliOutskirts_Trainer_SwimmerNatasha_Text_2
-# 288 "data//maps/HauoliOutskirts/scripts.pory"
-	msgbox HauoliOutskirts_Trainer_SwimmerNatasha_Text_3
-# 289 "data//maps/HauoliOutskirts/scripts.pory"
-	closemessage
-# 290 "data//maps/HauoliOutskirts/scripts.pory"
-	release
-	end
-
-
-HauoliOutskirts_Sign_HouseSign::
 # 298 "data//maps/HauoliOutskirts/scripts.pory"
-	lock
+	setspeaker HauoliOutskirts_Trainer_SwimmerNatasha_Text_2
 # 299 "data//maps/HauoliOutskirts/scripts.pory"
-	msgbox HauoliOutskirts_Sign_HouseSign_Text_0, MSGBOX_SIGN
+	msgbox HauoliOutskirts_Trainer_SwimmerNatasha_Text_3
 # 300 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
 # 301 "data//maps/HauoliOutskirts/scripts.pory"
@@ -451,71 +455,83 @@ HauoliOutskirts_Sign_HouseSign::
 	end
 
 
-HauoliOutskirts_Sign_KukuiLab::
-# 307 "data//maps/HauoliOutskirts/scripts.pory"
-	lock
-# 308 "data//maps/HauoliOutskirts/scripts.pory"
-	msgbox HauoliOutskirts_Sign_KukuiLab_Text_0, MSGBOX_SIGN
+HauoliOutskirts_Sign_HouseSign::
 # 309 "data//maps/HauoliOutskirts/scripts.pory"
-	closemessage
+	lock
 # 310 "data//maps/HauoliOutskirts/scripts.pory"
+	msgbox HauoliOutskirts_Sign_HouseSign_Text_0, MSGBOX_SIGN
+# 311 "data//maps/HauoliOutskirts/scripts.pory"
+	closemessage
+# 312 "data//maps/HauoliOutskirts/scripts.pory"
+	release
+	end
+
+
+HauoliOutskirts_Sign_KukuiLab::
+# 318 "data//maps/HauoliOutskirts/scripts.pory"
+	lock
+# 319 "data//maps/HauoliOutskirts/scripts.pory"
+	msgbox HauoliOutskirts_Sign_KukuiLab_Text_0, MSGBOX_SIGN
+# 320 "data//maps/HauoliOutskirts/scripts.pory"
+	closemessage
+# 321 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 
 HauoliOutskirts_Sign_TenCaratHill::
-# 316 "data//maps/HauoliOutskirts/scripts.pory"
+# 327 "data//maps/HauoliOutskirts/scripts.pory"
 	lock
-# 317 "data//maps/HauoliOutskirts/scripts.pory"
+# 328 "data//maps/HauoliOutskirts/scripts.pory"
 	msgbox HauoliOutskirts_Sign_TenCaratHill_Text_0, MSGBOX_SIGN
-# 318 "data//maps/HauoliOutskirts/scripts.pory"
+# 329 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
-# 319 "data//maps/HauoliOutskirts/scripts.pory"
+# 330 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 
 HauoliOutskirts_Sign_Directions::
-# 325 "data//maps/HauoliOutskirts/scripts.pory"
+# 336 "data//maps/HauoliOutskirts/scripts.pory"
 	lock
-# 326 "data//maps/HauoliOutskirts/scripts.pory"
+# 337 "data//maps/HauoliOutskirts/scripts.pory"
 	msgbox HauoliOutskirts_Sign_Directions_Text_0, MSGBOX_SIGN
-# 327 "data//maps/HauoliOutskirts/scripts.pory"
+# 338 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
-# 328 "data//maps/HauoliOutskirts/scripts.pory"
+# 339 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 
 HauoliOutskirts_Sign_SeelWatching::
-# 334 "data//maps/HauoliOutskirts/scripts.pory"
+# 345 "data//maps/HauoliOutskirts/scripts.pory"
 	lock
-# 335 "data//maps/HauoliOutskirts/scripts.pory"
+# 346 "data//maps/HauoliOutskirts/scripts.pory"
 	msgbox HauoliOutskirts_Sign_SeelWatching_Text_0, MSGBOX_SIGN
-# 336 "data//maps/HauoliOutskirts/scripts.pory"
+# 347 "data//maps/HauoliOutskirts/scripts.pory"
 	waitmessage
-# 337 "data//maps/HauoliOutskirts/scripts.pory"
+# 348 "data//maps/HauoliOutskirts/scripts.pory"
 	msgbox HauoliOutskirts_Sign_SeelWatching_Text_1, MSGBOX_YESNO
-# 338 "data//maps/HauoliOutskirts/scripts.pory"
+# 349 "data//maps/HauoliOutskirts/scripts.pory"
 	closemessage
-# 339 "data//maps/HauoliOutskirts/scripts.pory"
+# 350 "data//maps/HauoliOutskirts/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq HauoliOutskirts_Sign_SeelWatching_2
 HauoliOutskirts_Sign_SeelWatching_1:
-# 347 "data//maps/HauoliOutskirts/scripts.pory"
+# 358 "data//maps/HauoliOutskirts/scripts.pory"
 	release
 	end
 
 HauoliOutskirts_Sign_SeelWatching_2:
-# 341 "data//maps/HauoliOutskirts/scripts.pory"
+# 352 "data//maps/HauoliOutskirts/scripts.pory"
 	setvar VAR_0x8003, SPECIES_SEEL
-# 342 "data//maps/HauoliOutskirts/scripts.pory"
+# 353 "data//maps/HauoliOutskirts/scripts.pory"
 	special ShowSpeciesInfoWindow
-# 343 "data//maps/HauoliOutskirts/scripts.pory"
+# 354 "data//maps/HauoliOutskirts/scripts.pory"
 	delay 30
-# 344 "data//maps/HauoliOutskirts/scripts.pory"
+# 355 "data//maps/HauoliOutskirts/scripts.pory"
 	waitbuttonpress
-# 345 "data//maps/HauoliOutskirts/scripts.pory"
+# 356 "data//maps/HauoliOutskirts/scripts.pory"
 	special CloseSpeciesInfoWindow
 	goto HauoliOutskirts_Sign_SeelWatching_1
 
@@ -898,84 +914,96 @@ HauoliOutskirts_NPC_SchoolGirlBySign_Text_2:
 	.string "{SPEAKER NAME_PLAYER}Educational signs, huh? I guess it\n"
 	.string "wouldn't hurt to stay up-to-date...$"
 
-HauoliOutskirts_Trainer_LassMadison_Text_0:
+HauoliOutskirts_NPC_Ranger_Text_0:
+# 257 "data//maps/HauoliOutskirts/scripts.pory"
+	.string "Ranger$"
+
+HauoliOutskirts_NPC_Ranger_Text_1:
 # 258 "data//maps/HauoliOutskirts/scripts.pory"
+	.string "I'm looking for Professor Kukui's lab,\n"
+	.string "but the only building on this beach is a\l"
+	.string "busted-up cottage.\p"
+	.string "That... No, that can't be where he LIVES,\n"
+	.string "right?!$"
+
+HauoliOutskirts_Trainer_LassMadison_Text_0:
+# 269 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "We're almost to the beach!$"
 
 HauoliOutskirts_Trainer_LassMadison_Text_1:
-# 259 "data//maps/HauoliOutskirts/scripts.pory"
+# 270 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Back to the Pokémon Center for me.$"
 
 HauoliOutskirts_Trainer_LassMadison_Text_2:
-# 261 "data//maps/HauoliOutskirts/scripts.pory"
+# 272 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Lass Madison$"
 
 HauoliOutskirts_Trainer_LassMadison_Text_3:
-# 262 "data//maps/HauoliOutskirts/scripts.pory"
+# 273 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "A lot of strange Pokémon live around\n"
 	.string "here. They're my favorites!$"
 
 HauoliOutskirts_Trainer_YoungsterKevin_Text_0:
-# 271 "data//maps/HauoliOutskirts/scripts.pory"
+# 282 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Step back, kid!$"
 
 HauoliOutskirts_Trainer_YoungsterKevin_Text_1:
-# 272 "data//maps/HauoliOutskirts/scripts.pory"
+# 283 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Wait, I'm WAY younger than you...!$"
 
 HauoliOutskirts_Trainer_YoungsterKevin_Text_2:
-# 274 "data//maps/HauoliOutskirts/scripts.pory"
+# 285 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Youngster Kevin$"
 
 HauoliOutskirts_Trainer_YoungsterKevin_Text_3:
-# 275 "data//maps/HauoliOutskirts/scripts.pory"
+# 286 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "I wanna catch a Rockruff. I hear if it\n"
 	.string "evolves at night, it turns super scary\l"
 	.string "and cool!$"
 
 HauoliOutskirts_Trainer_SwimmerNatasha_Text_0:
-# 284 "data//maps/HauoliOutskirts/scripts.pory"
+# 295 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Heyyy-y! Jump in the water with me!$"
 
 HauoliOutskirts_Trainer_SwimmerNatasha_Text_1:
-# 285 "data//maps/HauoliOutskirts/scripts.pory"
+# 296 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Eek! The water's cold!$"
 
 HauoliOutskirts_Trainer_SwimmerNatasha_Text_2:
-# 287 "data//maps/HauoliOutskirts/scripts.pory"
+# 298 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Swimmer Natasha$"
 
 HauoliOutskirts_Trainer_SwimmerNatasha_Text_3:
-# 288 "data//maps/HauoliOutskirts/scripts.pory"
+# 299 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "I thought all the water was warm in\n"
 	.string "Alola...$"
 
 HauoliOutskirts_Sign_HouseSign_Text_0:
-# 299 "data//maps/HauoliOutskirts/scripts.pory"
+# 310 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Oak Family Home$"
 
 HauoliOutskirts_Sign_KukuiLab_Text_0:
-# 308 "data//maps/HauoliOutskirts/scripts.pory"
+# 319 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Kukui's Pokémon Lab$"
 
 HauoliOutskirts_Sign_TenCaratHill_Text_0:
-# 317 "data//maps/HauoliOutskirts/scripts.pory"
+# 328 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Ten Carat Hill$"
 
 HauoliOutskirts_Sign_Directions_Text_0:
-# 326 "data//maps/HauoliOutskirts/scripts.pory"
+# 337 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "{LEFT_ARROW} Alola Leo Trainer School\n"
 	.string "{LEFT_ARROW} Hau'oli City\p"
 	.string "{UP_ARROW} Route 1\n"
 	.string "{DOWN_ARROW} Ten Carat Hill$"
 
 HauoliOutskirts_Sign_SeelWatching_Text_0:
-# 335 "data//maps/HauoliOutskirts/scripts.pory"
+# 346 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "Alolan Education Tip Number 1:\n"
 	.string "Please watch out for sleeping {COLOR BLUE}Seel{COLOR DARK_GRAY} on\l"
 	.string "the beach!$"
 
 HauoliOutskirts_Sign_SeelWatching_Text_1:
-# 337 "data//maps/HauoliOutskirts/scripts.pory"
+# 348 "data//maps/HauoliOutskirts/scripts.pory"
 	.string "There is more written about {COLOR BLUE}Alolan Seel{COLOR DARK_GRAY}.\n"
 	.string "Read it?$"

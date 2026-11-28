@@ -3672,10 +3672,25 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 4,
         .weight = 35,
         .description = COMPOUND_STRING(
-            "It flashes the light-emitting spots on its\n"
-            "body, which drains its opponent's will\n"
-            "to fight. It takes the opportunity to\n"
-            "scuttle away and hide."),
+            "Inkay flash the spots on their heads\n"
+            "to stun opponents, creating hypnotic\n"
+            "displays to distract and dull foes.\n"
+            "\n"
+            "This Pokémon has the strange habit\n"
+            "of floating upside-down. Research\n"
+            "shows that this increases blood flow\n"
+            "to their brain."
+            ),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon are happiest when they\n"
+            "are moist, so they rarely stray far\n"
+            "from water. Trainers looking for an\n"
+            "Inkay should check nearby beaches\n"
+            "or tide pools.\n"
+            "\n"
+            "Locations include Hau'oli Outskirts\n"
+            "and (???)."
+        ),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -3749,10 +3764,25 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .height = 15,
         .weight = 470,
         .description = COMPOUND_STRING(
-            "It lures prey close with hypnotic motions,\n"
-            "then wraps its tentacles around it before\n"
-            "finishing it off with digestive fluids. It\n"
-            "forces others to do whatever it wants."),
+            "When Inkay remain upside-down for a\n"
+            "long time, they may evolve into this\n"
+            "Pokémon.\n"
+            "\n"
+            "Malamar is thought to be one of the\n"
+            "most intelligent Pokémon. It uses\n"
+            "complex light signals to communicate\n"
+            "and lure prey to their demise."
+            ),
+        .habitat = COMPOUND_STRING(
+            "Malamar are rumored to enjoy taking\n"
+            "control of people via hypnosis, so\n"
+            "they tend to stay near urban areas.\n"
+            "\n"
+            "If a Trainer wants to train one, it\n"
+            "is recommended to raise it from an\n"
+            "Inkay rather than catching one in\n"
+            "the wild to gain its trust."
+        ),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

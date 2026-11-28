@@ -17,11 +17,6 @@
       "map": "MAP_ROUTE_01",
       "offset": 17,
       "direction": "down"
-    },
-    {
-      "map": "MAP_MAHALO_TRAIL",
-      "offset": 10,
-      "direction": "up"
     }
   ],
   "object_events": [
@@ -29,7 +24,7 @@
       "local_id": "LOCALID_HALA_IKI",
       "graphics_id": "OBJ_EVENT_GFX_HALA",
       "x": 27,
-      "y": 17,
+      "y": 23,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -42,7 +37,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SCHOOL_BOY",
       "x": 29,
-      "y": 22,
+      "y": 28,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -55,7 +50,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SCHOOL_GIRL",
       "x": 30,
-      "y": 22,
+      "y": 28,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -68,7 +63,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(EXEGGUTOR_ALOLA)",
       "x": 19,
-      "y": 21,
+      "y": 27,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
       "movement_range_x": 0,
@@ -81,7 +76,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_PROF_KUKUI",
       "x": 19,
-      "y": 21,
+      "y": 27,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -94,7 +89,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 23,
-      "y": 19,
+      "y": 25,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -107,7 +102,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_HALA",
       "x": 18,
-      "y": 7,
+      "y": 13,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
       "movement_range_x": 0,
@@ -120,7 +115,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_PROF_KUKUI",
       "x": 30,
-      "y": 6,
+      "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -133,7 +128,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(EXEGGUTOR_ALOLA)",
       "x": 31,
-      "y": 6,
+      "y": 12,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_LEFT",
       "movement_range_x": 0,
@@ -146,7 +141,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 17,
-      "y": 20,
+      "y": 26,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
@@ -159,7 +154,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_DANCER_F",
       "x": 17,
-      "y": 13,
+      "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -172,7 +167,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ORICORIO_POM_POM)",
       "x": 16,
-      "y": 12,
+      "y": 18,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -185,7 +180,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(ORICORIO_PAU)",
       "x": 18,
-      "y": 12,
+      "y": 18,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -198,7 +193,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_1",
       "x": 21,
-      "y": 13,
+      "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -211,7 +206,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "x": 8,
-      "y": 13,
+      "y": 19,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_DOWN_AND_UP",
       "movement_range_x": 0,
@@ -224,7 +219,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LILLIE_1",
       "x": 29,
-      "y": 1,
+      "y": 7,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -237,7 +232,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_HAU",
       "x": 28,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -250,7 +245,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(COSMOG)",
       "x": 29,
-      "y": 0,
+      "y": 6,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -263,7 +258,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_HALA",
       "x": 27,
-      "y": 9,
+      "y": 15,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -276,7 +271,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 13,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -289,7 +284,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 23,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -302,7 +297,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 23,
-      "y": 10,
+      "y": 16,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -315,7 +310,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 13,
-      "y": 10,
+      "y": 16,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -328,7 +323,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 25,
-      "y": 19,
+      "y": 25,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -341,7 +336,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LIGHT_SPRITE",
       "x": 29,
-      "y": 19,
+      "y": 25,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -354,7 +349,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_NURSE",
       "x": 20,
-      "y": 2,
+      "y": 8,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -367,7 +362,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_LILLIE_1",
       "x": 16,
-      "y": 4,
+      "y": 10,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_NONE",
       "movement_range_x": 0,
@@ -380,7 +375,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(COSMOG)",
       "x": 17,
-      "y": 4,
+      "y": 10,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -393,7 +388,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_HAU",
       "x": 17,
-      "y": 7,
+      "y": 13,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -406,7 +401,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_MOM",
       "x": 20,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -419,7 +414,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SAMSON_OAK",
       "x": 21,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -433,45 +428,73 @@
   "warp_events": [
     {
       "x": 20,
-      "y": 18,
+      "y": 24,
       "elevation": 0,
       "dest_map": "MAP_IKI_TOWN_HOUSE1",
       "dest_warp_id": "0"
     },
     {
       "x": 32,
-      "y": 21,
+      "y": 27,
       "elevation": 0,
       "dest_map": "MAP_IKI_TOWN_HOUSE2",
       "dest_warp_id": "0"
     },
     {
       "x": 14,
-      "y": 19,
+      "y": 25,
       "elevation": 0,
       "dest_map": "MAP_IKI_TOWN_HOUSE3",
       "dest_warp_id": "0"
     },
     {
       "x": 8,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_IKI_TOWN_HALA_HOUSE",
       "dest_warp_id": "0"
     },
     {
       "x": 9,
-      "y": 5,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_IKI_TOWN_HALA_HOUSE",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MAHALO_TRAIL",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MAHALO_TRAIL",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MAHALO_TRAIL",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 30,
+      "y": 6,
+      "elevation": 0,
+      "dest_map": "MAP_MAHALO_TRAIL",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [
     {
       "type": "trigger",
       "x": 26,
-      "y": 25,
+      "y": 31,
       "elevation": 0,
       "var": "VAR_INTRO_STATE",
       "var_value": "4",
@@ -480,7 +503,7 @@
     {
       "type": "trigger",
       "x": 27,
-      "y": 25,
+      "y": 31,
       "elevation": 0,
       "var": "VAR_INTRO_STATE",
       "var_value": "4",
@@ -489,7 +512,7 @@
     {
       "type": "trigger",
       "x": 28,
-      "y": 25,
+      "y": 31,
       "elevation": 0,
       "var": "VAR_INTRO_STATE",
       "var_value": "4",
@@ -498,7 +521,7 @@
     {
       "type": "trigger",
       "x": 8,
-      "y": 6,
+      "y": 12,
       "elevation": 0,
       "var": "FLAG_RECEIVED_Z_RING",
       "var_value": "0",
@@ -507,7 +530,7 @@
     {
       "type": "trigger",
       "x": 9,
-      "y": 6,
+      "y": 12,
       "elevation": 0,
       "var": "FLAG_RECEIVED_Z_RING",
       "var_value": "0",
@@ -518,7 +541,7 @@
     {
       "type": "sign",
       "x": 24,
-      "y": 20,
+      "y": 26,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "IkiTown_Sign_LocationSign"
@@ -526,7 +549,7 @@
     {
       "type": "sign",
       "x": 26,
-      "y": 4,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "IkiTown_Sign_MahaloTrailUp"

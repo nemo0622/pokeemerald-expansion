@@ -156,11 +156,14 @@
 #define OBJ_EVENT_GFX_ROADBLOCK_CRACKED_ROCK            119
 #define OBJ_EVENT_GFX_ROADBLOCK_PUSHABLE_BOULDER        120
 
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_M             121
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_F             122
+
 
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        121
+#define NUM_OBJ_EVENT_GFX                        123
 
 
 // These are dynamic object gfx ids.

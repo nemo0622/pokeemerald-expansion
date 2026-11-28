@@ -1,0 +1,261 @@
+mapscripts Route_02_MapScripts {}
+
+// ------------------------------------------ Signs ------------------------------------------------
+
+script Route_02_Sign_Motel
+{
+    lock
+    msgbox(format("Sleepy Slaking Motel\pCome Loaf Around!"), MSGBOX_SIGN)
+    closemessage
+    release
+    end
+}
+
+script Route_02_Sign_BerryFields
+{
+    lock
+    msgbox(format("Berry Fields\nLooking for Green-Thumb Trainers!"), MSGBOX_SIGN)
+    closemessage
+    release
+    end
+}
+
+
+// -------------------------------- NPC Functions ------------------------------------
+
+script Route_02_NPC_ManByGrass
+{
+    lock
+    faceplayer
+    setspeaker("Man")
+    msgbox(format("Looks like the gardens around Route 2 are overgrown...\pWatch out around the tall grass! Some Pokémon will chase you down, while others might run away."))
+    closemessage
+    release
+    end
+}
+
+script Route_02_NPC_BugCatcherFInGrass
+{
+    lock
+    faceplayer
+    setspeaker("Bug Catcher")
+    msgbox(format("My dad says {COLOR BLUE}Spinarak{COLOR DARK_GRAY} in Alola are adapted to living near lava, and they can even make fire!\p I'll have to find a volcano to look around!"))
+    closemessage
+    release
+    end
+}
+
+script Route_02_NPC_BreederWithImpidimp
+{
+    lock
+    faceplayer
+    setspeaker("{PKMN} Breeder")
+    msgbox(format("{COLOR BLUE}Impidimp{COLOR DARK_GRAY} and {COLOR BLUE}Hatenna{COLOR DARK_GRAY} are natural enemies. This little guy came over from the Hau'oli Cemetery and started bullying the {COLOR BLUE}Hatenna{COLOR DARK_GRAY}!"))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceRight)
+    waitmovement(0)
+    release
+    end
+}
+
+script Route_02_Pokemon_Impidimp
+{
+	lock
+    faceplayer
+    setspeaker("Impidimp")
+    playmoncry(SPECIES_IMPIDIMP, CRY_MODE_NORMAL)
+    msgbox(format("Wee-hee-hee!"))
+    waitmoncry
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceLeft)
+    waitmovement(0)
+    release
+    end
+}
+
+script Route_02_NPC_Backpacker
+{
+    lock
+    faceplayer
+    setspeaker("Backpacker")
+    msgbox(format("This road leads to the Hau'oli Cemetery. I wonder what Pokémon live there?"))
+    closemessage
+    release
+    end
+}
+
+script Route_02_Pokemon_Delibird
+{
+	lock
+    faceplayer
+    setspeaker("Delibird")
+    playmoncry(SPECIES_DELIBIRD, CRY_MODE_NORMAL)
+    msgbox(format("Chee-eer!"))
+    waitmoncry
+    closemessage
+    release
+    end
+}
+
+script Route_02_Trigger_SkullGruntBlockingPath
+{
+    lockall
+    getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
+	switch(var(VAR_TEMP_1))
+	{
+		case 20:
+			applymovement(LOCALID_PLAYER, moves(walk_down, walk_right, face_up, step_end))
+		default:
+			applymovement(LOCALID_PLAYER, moves(walk_down, walk_left, face_up, step_end))
+	}
+	waitmovement(0)
+    goto(Route_02_NPC_SkullGruntBlockingPath)
+    end
+}
+
+script Route_02_NPC_SkullGruntBlockingPath
+{
+    lock
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_F, EMOTION_SAD)
+    setspeaker("Grunt A")
+    msgbox(format("Sigh... Just don't engage, like the Boss told us..."))
+    closemessage
+    delay(30)
+    emote(14, EMOTE_EXCLAM)
+    delay(10)
+    applymovement(14, Common_Movement_FaceDown)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+    setspeaker("Grunt A")
+    msgbox(format("Wait, maybe you could help! I know you're against Team Skull or whatever, but you should help me out anyway.\p My buddy Grunt B should be around here to {COLOR RED}harass the surfers on Big Wave Beach{COLOR DARK_GRAY}. If you see him, tell him to get on it!"))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceUp)
+    waitmovement(0)
+    release
+    end
+}
+
+script Route_02_NPC_FarmerByBeach
+{
+    lock
+    faceplayer
+    setspeaker("Farmer")
+    msgbox(format("Big Wave Beach is just down those stairs. Some folks ride the waves on {COLOR BLUE}Mantine{COLOR DARK_GRAY}!"))
+    closemessage
+    release
+    end
+}
+
+script Route_02_NPC_BerryFieldsFarmer
+{
+    lock
+    faceplayer
+    if(!flag(FLAG_SPOKE_TO_BERRY_MASTER))
+    {
+        setspeaker("Berry Master")
+        msgbox(format("Ho! You and your Pokémon are doing the Island Challenge, yeah?\pGreat! Allow me to give you a Berry, then."))
+        closemessage
+        giveitem(ITEM_SITRUS_BERRY)
+        closemessage
+        setspeaker("Berry Master")
+        msgbox(format("Berries can be most helpful in battle. Your Pokémon can eat them for all sorts of effects, yes, yes.\pCome now, are you interested in becoming a Berry Master like me?"))
+        closemessage
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Like, I guess!"))
+        closemessage
+        setspeaker("Berry Master")
+        msgbox(format("Wonderful!\p I'll allow you to {COLOR GREEN}plant Berry Trees{COLOR DARK_GRAY} on my soil, just over yonder. Always be sure to {COLOR GREEN}harvest wild Berries{COLOR DARK_GRAY} you find in Alola, too!"))
+        closemessage
+
+        setflag(FLAG_SPOKE_TO_BERRY_MASTER)
+    }
+    else
+    {
+        setspeaker("Berry Master")
+        msgbox(format("Welcome, Berry Master-In-The-Making!\pHave you been using my Berry Fields? Always make sure to harvest wild Berries across the islands, too."))
+        closemessage
+    }
+    release
+    end
+}
+
+script Route_02_Pokemon_Crabrawler
+{
+	lock
+    faceplayer
+    setspeaker("Crabrawler")
+    playmoncry(SPECIES_CRABRAWLER, CRY_MODE_NORMAL)
+    msgbox(format("Crab-grab!"))
+    waitmoncry
+    closemessage
+    release
+    end
+}
+
+
+// ------------------------------------------ Trainers ------------------------------------------------
+
+script Route_02_Trainer_BeautyKrystal
+{
+	trainerbattle_single(TRAINER_BEAUTY_KRYSTAL, 
+	format("Trial-goer! Think you're up to the ordeal of challenging a Beauty?"), 
+	format("Wow! I bet you're ready for any Trial!"))
+
+	setspeaker("Beauty Krystal")
+	msgbox(format("Me? No, I'm not on a Trial. I just like to battle people!"))
+	closemessage
+	release
+	end
+}
+
+script Route_02_Trainer_SchoolBoyDylan
+{
+	trainerbattle_single(TRAINER_SCHOOL_BOY_DYLAN, 
+	format("Preschool pistons, full power!"), 
+	format("Preschool pistons, stop!"))
+
+	setspeaker("School Boy Dylan")
+	msgbox(format("I learned all about {COLOR BLUE}Drifloon{COLOR DARK_GRAY} in school. My friends told me scary stories about it, but I think it's cool!"))
+	closemessage
+	release
+	end
+}
+
+script Route_02_Trainer_SurferCarlton
+{
+	trainerbattle_single(TRAINER_SURFER_CARLTON, 
+	format("Alola! You wanna learn about He'e Nalu, riding the waves?"), 
+	format("Aie, not bad!"))
+
+	setspeaker("Surfer Carlton")
+	msgbox(format("Alolans have been surfing for centuries, cousin. You should check out {COLOR GREEN}Big Wave Beach{COLOR DARK_GRAY} west of here, yeah!"))
+	closemessage
+	release
+	end
+}
+
+script Route_02_Trainer_GentlemanStanley
+{
+	trainerbattle_single(TRAINER_GENTLEMAN_STANLEY, 
+	format("My {COLOR BLUE}Murkrow{COLOR DARK_GRAY} just loves shiny things!"), 
+	format("{COLOR BLUE}Murkrow{COLOR DARK_GRAY}! You must shine brighter!"))
+
+	setspeaker("Gentleman Stanley")
+	msgbox(format("All Pokémon have their own quirks. To get closer with your Pokémon, you should learn theirs."))
+	closemessage
+	release
+	end
+}
+
+script Route_02_Trainer_BreederJay
+{
+	trainerbattle_single(TRAINER_BREEDER_JAY, 
+	format("I'm looking for Berries for my Pokémon to hold!"), 
+	format("Oh! My Pokémon need some Berries!"))
+
+	setspeaker("Breeder Jay")
+	msgbox(format("Berries can be found in piles across Alola when they drop from trees. If you're serious about getting Berries, you should talk to the Berry Master just south of here."))
+	closemessage
+	release
+	end
+}

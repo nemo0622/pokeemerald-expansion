@@ -1,0 +1,25 @@
+mapscripts Route_02_GuzmasHouse_MapScripts {}
+
+script Route_02_GuzmasHouse_NPC_GuzmasDad
+{
+    lock
+    faceplayer
+    setspeaker("Man")
+    msgbox(format("It's good for kids to experience their own journeys, but running away without a word is another thing entirely.\p I tried to set that boy of mine straight, but when I did, I was the one who got beat..."))
+    closemessage
+    release
+    end
+}
+
+script Route_02_GuzmasHouse_Sign_Trophies
+{
+    lock
+    createplayerfieldmugshot
+    msgbox(format("{SPEAKER NAME_PLAYER}Woah, check out these trophies! Does a high-level Trainer live here?"))
+    waitmessage
+    createplayerfieldmugshot(EMOTION_SAD)
+    msgbox(format("{SPEAKER NAME_PLAYER}They're covered in dust, though..."))
+    closemessage
+    release
+    end
+}

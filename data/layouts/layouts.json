@@ -9337,10 +9337,10 @@
     {
       "id": "LAYOUT_HAUOLI_OUTSKIRTS",
       "name": "HauoliOutskirts_Layout",
-      "width": 54,
-      "height": 56,
+      "width": 64,
+      "height": 80,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Hauoli",
+      "secondary_tileset": "gTileset_MelemeleEast",
       "border_filepath": "data/layouts/HauoliOutskirts/border.bin",
       "blockdata_filepath": "data/layouts/HauoliOutskirts/map.bin"
     },
@@ -9368,7 +9368,7 @@
       "id": "LAYOUT_IKI_TOWN",
       "name": "IkiTown_Layout",
       "width": 40,
-      "height": 28,
+      "height": 34,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_IkiTown",
       "border_filepath": "data/layouts/IkiTown/border.bin",
@@ -9460,7 +9460,7 @@
       "width": 12,
       "height": 10,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_AlolaGenericBuilding",
+      "secondary_tileset": "gTileset_AlolaFancyBuilding",
       "border_filepath": "data/layouts/HauoliOutskirts_KukuiLab/border.bin",
       "blockdata_filepath": "data/layouts/HauoliOutskirts_KukuiLab/map.bin"
     },
@@ -9563,6 +9563,106 @@
       "secondary_tileset": "gTileset_AlolaShop",
       "border_filepath": "data/layouts/HauoliShoppingDistrict_MalasadaShop/border.bin",
       "blockdata_filepath": "data/layouts/HauoliShoppingDistrict_MalasadaShop/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE_02",
+      "name": "Route_02_Layout",
+      "width": 48,
+      "height": 80,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MelemeleWest",
+      "border_filepath": "data/layouts/Route_02/border.bin",
+      "blockdata_filepath": "data/layouts/Route_02/map.bin"
+    },
+    {
+      "id": "LAYOUT_BIG_WAVE_BEACH",
+      "name": "BigWaveBeach_Layout",
+      "width": 34,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MelemeleWest",
+      "border_filepath": "data/layouts/BigWaveBeach/border.bin",
+      "blockdata_filepath": "data/layouts/BigWaveBeach/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE_02_GUZMAS_HOUSE",
+      "name": "Route_02_GuzmasHouse_Layout",
+      "width": 12,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AlolaGenericBuilding",
+      "border_filepath": "data/layouts/Route_02_GuzmasHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route_02_GuzmasHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROOUTE_02_SLAKING_MOTEL_MAIN",
+      "name": "Rooute_02_SlakingMotel_Main_Layout",
+      "width": 8,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AlolaFancyBuilding",
+      "border_filepath": "data/layouts/Rooute_02_SlakingMotel_Main/border.bin",
+      "blockdata_filepath": "data/layouts/Rooute_02_SlakingMotel_Main/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE_02_SLAKING_MOTEL_ROOM",
+      "name": "Route_02_SlakingMotel_Room_Layout",
+      "width": 8,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AlolaFancyBuilding",
+      "border_filepath": "data/layouts/Route_02_SlakingMotel_Room/border.bin",
+      "blockdata_filepath": "data/layouts/Route_02_SlakingMotel_Room/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE_02_BERRY_FIELD_HOUSE",
+      "name": "Route_02_BerryFieldHouse_Layout",
+      "width": 8,
+      "height": 6,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AlolaShop",
+      "border_filepath": "data/layouts/Route_02_BerryFieldHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route_02_BerryFieldHouse/map.bin"
+    },
+    {
+      "id": "LAYOUT_HAUOLI_CEMETERY",
+      "name": "HauoliCemetery_Layout",
+      "width": 36,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MelemeleWest",
+      "border_filepath": "data/layouts/HauoliCemetery/border.bin",
+      "blockdata_filepath": "data/layouts/HauoliCemetery/map.bin"
+    },
+    {
+      "id": "LAYOUT_VERDANT_CAVERN_OUTSIDE",
+      "name": "VerdantCavern_Outside_Layout",
+      "width": 30,
+      "height": 26,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MelemeleWest",
+      "border_filepath": "data/layouts/VerdantCavern_Outside/border.bin",
+      "blockdata_filepath": "data/layouts/VerdantCavern_Outside/map.bin"
+    },
+    {
+      "id": "LAYOUT_VERDANT_CAVERN_POKEMON_CENTER",
+      "name": "VerdantCavern_PokemonCenter_Layout",
+      "width": 14,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_AlolaPokemonCenter",
+      "border_filepath": "data/layouts/VerdantCavern_PokemonCenter/border.bin",
+      "blockdata_filepath": "data/layouts/VerdantCavern_PokemonCenter/map.bin"
+    },
+    {
+      "id": "LAYOUT_VERDANT_CAVERN_INSIDE",
+      "name": "VerdantCavern_Inside_Layout",
+      "width": 30,
+      "height": 30,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_AlolaCave",
+      "border_filepath": "data/layouts/VerdantCavern_Inside/border.bin",
+      "blockdata_filepath": "data/layouts/VerdantCavern_Inside/map.bin"
     }
   ]
 }

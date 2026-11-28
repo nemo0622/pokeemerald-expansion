@@ -21,8 +21,8 @@ FieryPath_OnTransition:
 # 11 "data//maps/FieryPath/scripts.pory"
 FieryPath_EventScript_MoveScottToFallarbor::
 # 12 "data//maps/FieryPath/scripts.pory"
-	setflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
+	setflag FLAG_GOT_NEST_BALLS_SLAKING_MOTEL
 # 13 "data//maps/FieryPath/scripts.pory"
-	clearflag FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT
+	clearflag FLAG_SPOKE_TO_BERRY_MASTER
 # 14 "data//maps/FieryPath/scripts.pory"
 	return

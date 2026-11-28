@@ -2065,10 +2065,10 @@
 #define FLAG_GOT_SILK_SCARF              0
 #define FLAG_DID_MALASADA_SHOP_EVENT                  0
 #define FLAG_HIDE_ILIMA_HAUOLI                      0
-#define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0
-#define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0
-#define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0
+#define FLAG_HIDE_SKULL_ROUTE_02                               0
+#define FLAG_GOT_NEST_BALLS_SLAKING_MOTEL                             0
+#define FLAG_SPOKE_TO_BERRY_MASTER                  0
+#define FLAG_HIDE_HAU_VERDANT_CAVERN                        0
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0

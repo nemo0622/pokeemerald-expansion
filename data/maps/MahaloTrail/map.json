@@ -12,13 +12,7 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [
-    {
-      "map": "MAP_IKI_TOWN",
-      "offset": -10,
-      "direction": "down"
-    }
-  ],
+  "connections": null,
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_HAU",
@@ -141,8 +135,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 11,
-      "y": 48,
+      "x": 14,
+      "y": 37,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
       "movement_range_x": 2,
@@ -154,8 +148,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
-      "x": 13,
-      "y": 37,
+      "x": 10,
+      "y": 31,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN_LEFT_AND_RIGHT",
       "movement_range_x": 0,
@@ -166,7 +160,36 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 16,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_IKI_TOWN",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 17,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_IKI_TOWN",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 18,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_IKI_TOWN",
+      "dest_warp_id": "7"
+    },
+    {
+      "x": 19,
+      "y": 53,
+      "elevation": 0,
+      "dest_map": "MAP_IKI_TOWN",
+      "dest_warp_id": "8"
+    }
+  ],
   "coord_events": [
     {
       "type": "trigger",

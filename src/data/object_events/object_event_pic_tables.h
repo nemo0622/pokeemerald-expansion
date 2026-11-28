@@ -635,3 +635,11 @@ static const struct SpriteFrameImage sPicTable_Alola_Ship_2[] = {
     obj_frame_tiles(gObjectEventPic_Alola_Ship_2),
     obj_frame_tiles(gObjectEventPic_Alola_Ship_2),
 };
+
+static const struct SpriteFrameImage sPicTable_Alola_Trial_Guide_M[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Trial_Guide_M, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Alola_Trial_Guide_F[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Trial_Guide_F, 2, 4),
+};

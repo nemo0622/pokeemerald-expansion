@@ -1,0 +1,161 @@
+mapscripts BigWaveBeach_MapScripts {}
+
+script BigWaveBeach_Sign_MantineSurf
+{
+    lock
+    msgbox(format("{COLOR BLUE}Mantine Surf{COLOR DARK_GRAY}\nRide the Waves!"), MSGBOX_SIGN)
+    closemessage
+    release
+    end
+}
+
+script BigWaveBeach_Event_SkullGrunt
+{
+    lock
+    applymovement(3, moves(jump_in_place_up * 2, face_up, step_end))
+    waitmovement(0)
+    delay(10)
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_M)
+    setspeaker("Grunt B")
+    msgbox(format("Hey, you! You got a problem with a Team Skull mischief master doin' some {COLOR BLUE}Mantine Surfing{COLOR DARK_GRAY}?!"))
+    closemessage
+    delay(20)
+    applymovement(2, moves(walk_in_place_down * 2, step_end))
+    waitmovement(0)
+    setspeaker("Surfer")
+    msgbox(format("You know we don't let Team Skull {COLOR BLUE}Mantine Surf{COLOR DARK_GRAY}, bro...\pYou always try doing ridiculous dance moves on {COLOR BLUE}Mantine{COLOR DARK_GRAY}'s back, then you wipe out!"))
+    closemessage
+    delay(10)
+    applymovement(3, moves(walk_in_place_slow_left * 2, walk_in_place_slow_right * 2, face_up, step_end))
+    waitmovement(0)
+    delay(10)
+    setspeaker("Grunt B")
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_M)
+    msgbox(format("You want us to stop dancing?! That's our identity, yo! It's all we've got!\pForget it! No one can stop Team Skull from acting hardheaded! I'll get Grunt A, and we'll snatch {COLOR BLUE}Mantine{COLOR DARK_GRAY} before-"))
+    closemessage
+    emote(3, EMOTE_EXCLAM)
+    delay(20)
+    applymovement(3, Common_Movement_FacePlayer)
+    waitmovement(0)
+    delay(5)
+    setspeaker("Grunt B")
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_M, EMOTION_SAD)
+    msgbox(format("Aie! It's you, from Hau'oli!\p You wanna scrap, tiny Trainer? A battle, yo? I hope you can swim!"))
+    closemessage
+
+    trainerbattle_no_intro(TRAINER_SKULL_GRUNT_BIG_WAVE_BEACH, format("Yo, I'm feelin' mad annoyed that my team just got destroyed."))
+
+    delay(20)
+    setspeaker("Grunt B")
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_M, EMOTION_SAD)
+    msgbox(format("Seriously, home slice?!\nYou're too strong for me, yo!\pArgh! I've gotta go make someone else miserable to feel better!\pGrunt A and I are gonna mess with Ilima at {COLOR GREEN}Verdant Cavern{COLOR DARK_GRAY}, fool! You better steer clear!"))
+    closemessage
+    getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
+	switch(var(VAR_TEMP_2))
+    {
+        case 12:
+            applymovement(3, moves(walk_fast_down * 4, walk_fast_right * 8, step_end))
+        default:
+            applymovement(3, moves(walk_fast_right, walk_fast_down * 4, walk_fast_right * 7, step_end))
+    }
+    waitmovement(0)
+    delay(10)
+    setflag(FLAG_HIDE_SKULL_ROUTE_02)
+    removeobject(3)
+
+    getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
+	switch(var(VAR_TEMP_1))
+    {
+        case 20:
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkRight)
+        case 21:
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+        case 22:
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkLeft)
+    }
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceUp)
+    waitmovement(0)
+
+    setspeaker("Surfer")
+    msgbox(format("Thanks for the bailout, cousin!\pHmm... You're taking on the Island Challenge, yeah? Come back after you beat {COLOR GREEN}Kahuna Hala{COLOR DARK_GRAY}, and we'll show you how to {COLOR BLUE}Mantine Surf{COLOR DARK_GRAY}!"))
+    closemessage
+
+    releaseall
+    end
+}
+
+script BigWaveBeach_NPC_SurferRunningMantineSurf
+{
+    lock
+    faceplayer
+    setspeaker("Surfer")
+    if(flag(FLAG_GOT_FIGHTING_Z_CRYSTAL))
+    {
+        // TODO: SURFING MINIGAME
+        msgbox(format("TODO: SURF MINIGAME"))
+        closemessage
+    }
+    else
+    {
+        msgbox(format("Alola! You lookin' to {COLOR BLUE}Mantine Surf{COLOR DARK_GRAY}?\pYou're taking on the Island Challenge, yeah? Come back after you beat the {COLOR GREEN}Kahuna{COLOR DARK_GRAY}, and we'll show you how to {COLOR BLUE}Mantine Surf{COLOR DARK_GRAY}!"))
+        closemessage
+    }
+    release
+    end
+}
+
+
+// ------------------------------------------------------------------
+
+
+script BigWaveBeach_Pokemon_Mantine
+{
+	lock
+    faceplayer
+    setspeaker("Mantine")
+    playmoncry(SPECIES_MANTINE, CRY_MODE_NORMAL)
+    msgbox(format("Blub... Splash!"))
+    waitmoncry
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceDown)
+    waitmovement(0)
+    release
+    end
+}
+
+script BigWaveBeach_NPC_SwimmerWithMantine
+{
+    lock
+    faceplayer
+    setspeaker("Swimmer")
+    msgbox(format("{COLOR BLUE}Mantine{COLOR DARK_GRAY} are nice and flat, so people can ride their back and skim along the waves!"))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceRight)
+    waitmovement(0)
+    release
+    end
+}
+
+script BigWaveBeach_NPC_Fisherman
+{
+    lock
+    faceplayer
+    setspeaker("Fisherman")
+    msgbox(format("If you fall surfing on {COLOR BLUE}Mantine{COLOR DARK_GRAY}, the {COLOR BLUE}Pyukumuku{COLOR DARK_GRAY} will float you to the surface, then I'll fish ya out!"))
+    closemessage
+    release
+    end
+}
+
+script BigWaveBeach_NPC_Singer
+{
+    lock
+    faceplayer
+    setspeaker("Singer")
+    msgbox(format("Lots of Water-living Pokémon come up on the beach to check out the Trainers. It might be worth catching a few!"))
+    closemessage
+    release
+    end
+}
+

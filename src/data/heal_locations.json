@@ -358,7 +358,7 @@
       "id": "HEAL_LOCATION_HAUOLI_OUTSKIRTS",
       "map": "MAP_HAUOLI_OUTSKIRTS",
       "x": 21,
-      "y": 11
+      "y": 12
     },
     {
       "id": "HEAL_LOCATION_HAUOLI_SHOPPING_DISTRICT",
@@ -370,7 +370,13 @@
       "id": "HEAL_LOCATION_IKI_TOWN",
       "map": "MAP_IKI_TOWN",
       "x": 20,
-      "y": 4
+      "y": 10
+    },
+    {
+      "id": "HEAL_LOCATION_VERDANT_CAVERN_OUTSIDE",
+      "map": "MAP_VERDANT_CAVERN_OUTSIDE",
+      "x": 11,
+      "y": 10
     }
   ]
 }

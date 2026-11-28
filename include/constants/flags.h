@@ -815,10 +815,10 @@
 #define FLAG_DID_MALASADA_SHOP_EVENT                                0x2FA // Meeting Hau outside the Malasada Shop in Hau'oli Shopping District
 #define FLAG_MET_ILIMA_HAUOLI                                       0x2FB // Spoke to him, hasn't battled yet
 #define FLAG_HIDE_ILIMA_HAUOLI                                      0x2FC // Set after battling Ilima at Hau'oli Marina
-#define FLAG_HIDE_MAUVILLE_CITY_SCOTT                               0x2FD
-#define FLAG_HIDE_VERDANTURF_TOWN_SCOTT                             0x2FE
-#define FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT                  0x2FF
-#define FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE                        0x300
+#define FLAG_HIDE_SKULL_ROUTE_02                                    0x2FD // Team Skull blocks Route 2 progression
+#define FLAG_GOT_NEST_BALLS_SLAKING_MOTEL                           0x2FE // Got Nest Balls from Collector in Route 2 Motel
+#define FLAG_SPOKE_TO_BERRY_MASTER                                  0x2FF // Got Sitrus Berry from Berry Master in Route 2 Berry Fields
+#define FLAG_HIDE_HAU_VERDANT_CAVERN                                0x300 // Hau greets player outside Verdant Cavern
 #define FLAG_HIDE_ROUTE_111_VICTORIA_WINSTRATE                      0x301
 #define FLAG_HIDE_ROUTE_111_VIVI_WINSTRATE                          0x302
 #define FLAG_HIDE_ROUTE_111_VICKY_WINSTRATE                         0x303

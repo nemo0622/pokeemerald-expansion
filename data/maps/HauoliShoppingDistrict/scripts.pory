@@ -128,7 +128,7 @@ script HauoliShoppingDistrict_Event_HauOutsideMalasadaShop
 	closemessage
 	applymovement(18, Common_Movement_FaceLeft)
 	waitmovement(0)
-	createfieldmugshot(MUGSHOT_SKULL_GRUNT_M, EMOTION_SAD)
+	createfieldmugshot(MUGSHOT_SKULL_GRUNT_F, EMOTION_SAD)
 	setspeaker("Grunt A")
 	msgbox(format("We don't need your whack little Amulet anyway! Wouldn't even take 'em if you gave 'em to us!"))
 	closemessage
@@ -514,10 +514,12 @@ script HauoliShoppingDistrict_Event_JesterBlock
 	lockall
 	emote(42, EMOTE_EXCLAM)
 	delay(10)
+	applymovement(42, Common_Movement_FaceRight)
+	waitmovement(0)
 	setspeaker("Jester")
-	msgbox(format("Hold it right there!"))
+	msgbox(format("Wait a minute!"))
 	closemessage
-	applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
+	applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
 	waitmovement(0)
 	delay(10)
 	setspeaker("Jester")

@@ -3162,3 +3162,60 @@ const u16 gTilesetPalettes_AlolaShop[][16] =
 };
 
 const u32 gTilesetTiles_AlolaShop[] = INCBIN_U32("data/tilesets/secondary/alola_shop/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_MelemeleWest[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_west/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_MelemeleWest[] = INCBIN_U32("data/tilesets/secondary/melemele_west/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_MelemeleEast[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/melemele_east/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_MelemeleEast[] = INCBIN_U32("data/tilesets/secondary/melemele_east/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_AlolaCave[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/alola_cave/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_AlolaCave[] = INCBIN_U32("data/tilesets/secondary/alola_cave/tiles.4bpp.lz");

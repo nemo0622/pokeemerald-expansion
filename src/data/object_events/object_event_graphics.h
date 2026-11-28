@@ -351,3 +351,5 @@ const u32 gObjectEventPic_Alola_Ryuki[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_Alola_Sophocles[] = INCGFX_U32("graphics/object_events/pics/people/alola/named_characters/sophocles.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Alola_Ship_1[] = INCGFX_U32("graphics/object_events/pics/people/alola/ship_1.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u32 gObjectEventPic_Alola_Ship_2[] = INCGFX_U32("graphics/object_events/pics/people/alola/ship_2.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u32 gObjectEventPic_Alola_Trial_Guide_M[] = INCGFX_U32("graphics/object_events/pics/people/alola/trial_guide_m.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Alola_Trial_Guide_F[] = INCGFX_U32("graphics/object_events/pics/people/alola/trial_guide_f.png", ".4bpp", "-mwidth 2 -mheight 4");

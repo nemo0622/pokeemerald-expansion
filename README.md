@@ -44,6 +44,7 @@ UI Sprites:
 - LuigiTKO: Party Menu sprites!
 
 Other:
+- Many Alolan Pokémon overworld sprites based on work by the PokéWilds team, primarily by Galenorla (w/ permission!)
 - The World of Pokémon Website: Inspiration for many custom Pokédex descriptions and habitats
 - Battle Background sprites combined from PurrfectDoodle, RavePossum, and Ruki (Pokémon bases) and u/CDRX73 (Most backgrounds)
     - Note: Building / interior battle background by Princess-Phoenix!

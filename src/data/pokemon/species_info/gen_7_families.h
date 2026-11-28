@@ -149,7 +149,16 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPicSize = MON_COORDS_SIZE(34, 47),
         .frontPicYOffset = 8,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 30),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(1, 10),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_V_STRETCH,
@@ -169,7 +178,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
-            sAnimTable_Following_Asym,
+            sAnimTable_Following,
             gOverworldPalette_Dartrix,
             gShinyOverworldPalette_Dartrix
         )
@@ -229,7 +238,19 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPicSize = MON_COORDS_SIZE(45, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 7),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(3, 7),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(2, 7),
+            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(3, 7),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(4, 8),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(4, 8),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_SHRINK_GROW_VIBRATE_FAST,
@@ -465,7 +486,19 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPic = gMonFrontPic_Torracat,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
         .frontPicYOffset = 2,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(2, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(0, 5),
+        ),
         .frontAnimId = ANIM_V_STRETCH,
         .backPic = gMonBackPic_Torracat,
         .backPicSize = MON_COORDS_SIZE(64, 56),
@@ -541,7 +574,22 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPic = gMonFrontPic_Incineroar,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 5),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(4, 20),
+            ANIMCMD_FRAME(0, 5),
+        ),
         .frontAnimId = ANIM_V_SHAKE,
         .backPic = gMonBackPic_Incineroar,
         .backPicSize = MON_COORDS_SIZE(64, 56),
@@ -709,7 +757,23 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPic = gMonFrontPic_Brionne,
         .frontPicSize = MON_COORDS_SIZE(48, 56),
         .frontPicYOffset = 6,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(0, 5),
+        ),
         .frontAnimId = ANIM_SHRINK_GROW,
         .backPic = gMonBackPic_Brionne,
         .backPicSize = MON_COORDS_SIZE(48, 56),
@@ -786,7 +850,21 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .frontPic = gMonFrontPic_Primarina,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 12),
+            ANIMCMD_FRAME(4, 12),
+            ANIMCMD_FRAME(3, 12),
+            ANIMCMD_FRAME(4, 12),
+            ANIMCMD_FRAME(3, 12),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 5),
+        ),
         .frontAnimId = ANIM_SHAKE_GLOW_BLUE_SLOW,
         .backPic = gMonBackPic_Primarina,
         .backPicSize = MON_COORDS_SIZE(64, 64),
@@ -841,10 +919,24 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 3,
         .weight = 12,
         .description = COMPOUND_STRING(
-            "This Pokémon feeds on berries, whose\n"
-            "leftover seeds become the ammunition for\n"
-            "the attacks it fires off from its mouth.\n"
-            "It uses holes in trees for nesting."),
+            "This Pokémon feeds on seeds, which\n"
+            "become ammunition fired at nearby\n"
+            "Pokémon. They bore holes in trees\n"
+            "to store food for their nests.\n"
+            "\n"
+            "Pikipek's loud drumming gives Alolan\n"
+            "forests a unique sound. Tourists may\n"
+            "get tired of it quickly!"),
+        .habitat = COMPOUND_STRING(
+            "Pikipek are found in most forests\n"
+            "across all of Alola's major islands.\n"
+            "They particularly favor areas with\n"
+            "low-leveled Pokémon to reduce\n"
+            "competition.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "Iki Town on Melemele Island."
+        ),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -922,10 +1014,22 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 6,
         .weight = 148,
         .description = COMPOUND_STRING(
-            "By bending its beak, it can produce a\n"
-            "variety of calls and brand itself a noisy\n"
-            "nuisance for its neighbors. It eats\n"
-            "berries and stores their seeds in its beak."),
+            "Trumbeak marks a major increase\n"
+            "in volume from Pikipek, much to the\n"
+            "dismay of tourists looking for a\n"
+            "quiet spot in an Alolan forest.\n"
+            "\n"
+            "They can bend their beaks in unique\n"
+            "ways to create a variety of calls.\n"
+            "These signals travel for miles."),
+        .habitat = COMPOUND_STRING(
+            "Trumbeak are rarer than Pikipek,\n"
+            "but are not an uncommon sight in\n"
+            "mid-level forests. They also have\n"
+            "a tendency towards Berry Patches.\n"
+            "\n"
+            "Locations include (???)"
+        ),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -1001,10 +1105,21 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 11,
         .weight = 260,
         .description = COMPOUND_STRING(
-            "When it battles, within its beak, its\n"
-            "internal gases ignite, explosively\n"
-            "launching seeds with enough power to\n"
-            "pulverize boulders."),
+            "Beyond simply storing seeds to fire\n"
+            "at unsuspecting foes, Toucannon uses\n"
+            "its massive beak to store flammable\n"
+            "gas. This can be ignited at will,\n"
+            "heating their beaks and firing seeds\n"
+            "with explosive power.\n"
+            "Toucannon mate for life, making them\n"
+            "common symbols for married couples."),
+        .habitat = COMPOUND_STRING(
+            "Toucannon mostly live in solitude,\n"
+            "only coming together to find mates\n"
+            "or raise young. They are most likely\n"
+            "to show themselves in areas with\n"
+            "strong competition.\n"
+        ),
         .pokemonScale = 320,
         .pokemonOffset = 7,
         .trainerScale = 256,
@@ -1080,10 +1195,24 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 4,
         .weight = 60,
         .description = COMPOUND_STRING(
-            "With its sharp fangs, it will bite anything.\n"
-            "It wanders around in a never-ending\n"
-            "search for food. At dusk, it collapses\n"
-            "and falls asleep on the spot."),
+            "It uses its huge, sharp teeth to\n"
+            "chomp prey and keep them trapped.\n"
+            "Yungoos was introduced to Alola by\n"
+            "later visitors, wreaking havoc on\n"
+            "the ecosystem before it was managed.\n"
+            "\n"
+            "Be warned - wild Yungoos are known\n"
+            "to chase down passing Trainers!"),
+        .habitat = COMPOUND_STRING(
+            "Yungoos are found in many forest\n"
+            "and grassland habitats. They are\n"
+            "particularly common on Melemele\n"
+            "Island, where they harass young\n"
+            "Trainers.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "outside Verdant Cavern."
+        ),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -1166,7 +1295,24 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .categoryName = _("Stakeout"),
         .height = 7,
         .weight = 142,
-        .description = gGumshoosPokedexText,
+        .description = COMPOUND_STRING(
+            "Gumshoos do not chase down their\n"
+            "prey. Instead, they observe, seeing\n"
+            "what trails they follow and when\n"
+            "they let their guard down daily.\n"
+            "\n"
+            "It has become associated with bad\n"
+            "intentions and misfortune due to its\n"
+            "shady appearance and behavior."),
+        .habitat = COMPOUND_STRING(
+            "Gumshoos are rarely found in the\n"
+            "wild - typically, they are the ones\n"
+            "who find you.\n"
+            "\n"
+            "A particularly powerful type of\n"
+            "Gumshoos has been reported in\n"
+            "Verdant Cavern on Melemele Island."
+        ),
         .pokemonScale = 365,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -1304,10 +1450,23 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 4,
         .weight = 44,
         .description = COMPOUND_STRING(
-            "They often gather near places frequented\n"
-            "by electric Pokémon in order to avoid being\n"
-            "attacked by bird Pokémon, though it\n"
-            "normally lives underground."),
+            "Grubbin uses its tough mandibles to\n"
+            "fend off its worst enemy, Rookidee.\n"
+            "It stays close to Electric-type\n"
+            "Pokémon for extra defense.\n"
+            "\n"
+            "These Pokémon produce a sticky web\n"
+            "to trap prey and, in extreme cases,\n"
+            "swing between tree branches."
+        ),
+        .habitat = COMPOUND_STRING(
+            "These are fairly common Bug-type\n"
+            "Pokémon, burrowing in the soft soil\n"
+            "of Alolan forests and fields.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "Iki Town on Melemele Island."
+        ),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -1382,10 +1541,22 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .height = 5,
         .weight = 105,
         .description = COMPOUND_STRING(
-            "From the food it digests, it generates\n"
-            "electricity, and it stores this energy in\n"
-            "its electric sac. On camping trips, people\n"
-            "are grateful to have one around."),
+            "Charjabug rest in piles of fallen\n"
+            "leaves, feeding on decaying material\n"
+            "and generating electricity.\n"
+            "\n"
+            "With its unique Battery ability,\n"
+            "Charjabug powers up allies in battle.\n"
+            "Vikavolt commonly pick them up to\n"
+            "boost their electric power."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Due to their affinity for decaying\n"
+            "plant material, Charjabug are rarely\n"
+            "far from forests. The only exception\n"
+            "are power plants where Charjabug\n"
+            "feed off of spare electric power."
+        ),
         .pokemonScale = 432,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -1458,7 +1629,25 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .categoryName = _("Stag Beetle"),
         .height = 15,
         .weight = 450,
-        .description = gVikavoltPokedexText,
+        .description = COMPOUND_STRING(
+            "Vikavolt reverses the trend with Bug-\n"
+            "type Pokémon, hunting down bird\n"
+            "Pokémon with deadly accuracy. It\n"
+            "blazes through the Alolan skies at\n"
+            "shocking speeds.\n"
+            "Their electric attacks take time to\n"
+            "charge, but if Vikavolt fires, it's\n"
+            "already won."
+        ),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon are extremely rare in\n"
+            "the wild due to Charjabug's special\n"
+            "evolution conditions.\n"
+            "\n"
+            "On the rare occasion Vikavolt are\n"
+            "seen in the wild, they stick to dense\n"
+            "rainforests, soaring above the canopy."
+        ),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

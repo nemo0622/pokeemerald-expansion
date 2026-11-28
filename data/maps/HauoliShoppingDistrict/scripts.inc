@@ -209,7 +209,7 @@ HauoliShoppingDistrict_Event_HauOutsideMalasadaShop_1:
 # 130 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	waitmovement 0
 # 131 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	createfieldmugshot MUGSHOT_SKULL_GRUNT_M, EMOTION_SAD
+	createfieldmugshot MUGSHOT_SKULL_GRUNT_F, EMOTION_SAD
 # 132 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	setspeaker HauoliShoppingDistrict_Event_HauOutsideMalasadaShop_Text_5
 # 133 "data//maps/HauoliShoppingDistrict/scripts.pory"
@@ -845,113 +845,117 @@ HauoliShoppingDistrict_Event_JesterBlock::
 # 516 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	delay 10
 # 517 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Jester_Text_0
+	applymovement 42, Common_Movement_FaceRight
 # 518 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Event_JesterBlock_Text_0
+	waitmovement 0
 # 519 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
-# 520 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
-# 521 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	waitmovement 0
-# 522 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	delay 10
-# 523 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	setspeaker HauoliShoppingDistrict_NPC_Jester_Text_0
-# 524 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Event_JesterBlock_Text_1
-# 525 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 520 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_Event_JesterBlock_Text_0
+# 521 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
-# 526 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
-# 527 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 522 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 523 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	waitmovement 0
+# 524 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	delay 10
+# 525 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Jester_Text_0
+# 526 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_Event_JesterBlock_Text_1
+# 527 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
 # 528 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+# 529 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	waitmovement 0
+# 530 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	releaseall
 	end
 
 
 HauoliShoppingDistrict_NPC_Camper::
-# 534 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 535 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 536 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Camper_Text_0
+	lock
 # 537 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Camper_Text_1
+	faceplayer
 # 538 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	setspeaker HauoliShoppingDistrict_NPC_Camper_Text_0
 # 539 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Camper_Text_1
+# 540 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 541 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_NPC_Hiker::
-# 545 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 546 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 547 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Hiker_Text_0
+	lock
 # 548 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Hiker_Text_1
+	faceplayer
 # 549 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	setspeaker HauoliShoppingDistrict_NPC_Hiker_Text_0
 # 550 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Hiker_Text_1
+# 551 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 552 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_NPC_Surfer::
-# 556 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 557 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 558 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Surfer_Text_0
+	lock
 # 559 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Surfer_Text_1
+	faceplayer
 # 560 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	setspeaker HauoliShoppingDistrict_NPC_Surfer_Text_0
 # 561 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Surfer_Text_1
+# 562 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 563 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_NPC_IlimaBattle::
-# 568 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 569 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 570 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
+	lock
 # 571 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	createfieldmugshot MUGSHOT_ILIMA
+	faceplayer
 # 572 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_0
-# 573 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	waitmessage
-# 574 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	removefieldmugshot
-# 575 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
+# 573 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	createfieldmugshot MUGSHOT_ILIMA
+# 574 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_0
+# 575 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	waitmessage
 # 576 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_1, MSGBOX_YESNO
+	removefieldmugshot
 # 577 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
+# 578 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_1, MSGBOX_YESNO
 # 579 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 581 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq HauoliShoppingDistrict_NPC_IlimaBattle_2
-# 620 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
-# 621 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	createfieldmugshot MUGSHOT_ILIMA
 # 622 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_5
+	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
 # 623 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	createfieldmugshot MUGSHOT_ILIMA
 # 624 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_5
+# 625 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 626 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	releaseall
 	end
 
@@ -959,217 +963,217 @@ HauoliShoppingDistrict_NPC_IlimaBattle_1:
 	end
 
 HauoliShoppingDistrict_NPC_IlimaBattle_2:
-# 581 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
-# 582 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	createfieldmugshot MUGSHOT_ILIMA
 # 583 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_2
-# 584 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
-# 586 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	trainerbattle_no_intro TRAINER_CAPTAIN_ILIMA_HAUOLI, HauoliShoppingDistrict_NPC_IlimaBattle_Text_3
-# 588 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	delay 10
-# 589 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
-# 590 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 584 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	createfieldmugshot MUGSHOT_ILIMA
-# 591 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_4
-# 592 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 585 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_2
+# 586 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
+# 588 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	trainerbattle_no_intro TRAINER_CAPTAIN_ILIMA_HAUOLI, HauoliShoppingDistrict_NPC_IlimaBattle_Text_3
+# 590 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	delay 10
+# 591 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_Event_MeetIlima_Text_0
+# 592 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	createfieldmugshot MUGSHOT_ILIMA
+# 593 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_IlimaBattle_Text_4
 # 594 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 596 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	getplayerxy VAR_TEMP_1, VAR_TEMP_2
-# 595 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	switch VAR_TEMP_1
 # 597 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	switch VAR_TEMP_1
+# 599 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	case 48, HauoliShoppingDistrict_NPC_IlimaBattle_7
-# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	applymovement 24, HauoliShoppingDistrict_NPC_IlimaBattle_Movement_1
 HauoliShoppingDistrict_NPC_IlimaBattle_5:
-# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	waitmovement 0
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	applymovement 24, HauoliShoppingDistrict_NPC_IlimaBattle_Movement_2
 # 604 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	delay 30
+	waitmovement 0
 # 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
+	applymovement 24, HauoliShoppingDistrict_NPC_IlimaBattle_Movement_2
 # 606 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	delay 30
 # 607 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setflag FLAG_HIDE_ILIMA_HAUOLI
+	fadescreenswapbuffers FADE_TO_BLACK
 # 608 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	removeobject 24
-# 609 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	delay 30
+# 609 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setflag FLAG_HIDE_ILIMA_HAUOLI
 # 610 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	fadescreenswapbuffers FADE_FROM_BLACK
+	removeobject 24
 # 611 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	delay 20
+	delay 30
+# 612 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	fadescreenswapbuffers FADE_FROM_BLACK
 # 613 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	startsubquest QUEST_TRIAL_ILIMA, QUEST_TRIAL_ILIMA_SUBQUEST_3
-# 614 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	delay 20
 # 615 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	startsubquest QUEST_TRIAL_ILIMA, QUEST_TRIAL_ILIMA_SUBQUEST_3
+# 616 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 617 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	releaseall
 	goto HauoliShoppingDistrict_NPC_IlimaBattle_1
 
 HauoliShoppingDistrict_NPC_IlimaBattle_7:
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	applymovement 24, HauoliShoppingDistrict_NPC_IlimaBattle_Movement_0
 	goto HauoliShoppingDistrict_NPC_IlimaBattle_5
 
 
 HauoliShoppingDistrict_NPC_Fisherman::
-# 632 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 633 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 634 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+	lock
 # 635 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	faceplayer
+# 636 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 637 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	goto_if_set FLAG_RECEIVED_OLD_ROD, HauoliShoppingDistrict_NPC_Fisherman_2
-# 654 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_4, MSGBOX_YESNO
-# 655 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
 # 656 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_4, MSGBOX_YESNO
+# 657 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 658 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq HauoliShoppingDistrict_NPC_Fisherman_8
-# 664 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
-# 665 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_6
 # 666 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
 # 667 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	trainerbattle_no_intro TRAINER_FISHERMAN_HAUOLI, HauoliShoppingDistrict_NPC_Fisherman_Text_7
-# 669 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	delay 10
-# 670 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
-# 671 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_8
-# 672 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_6
+# 668 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
-# 673 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setflag FLAG_RECEIVED_OLD_ROD
-# 674 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	giveitem ITEM_OLD_ROD
-# 675 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 669 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	trainerbattle_no_intro TRAINER_FISHERMAN_HAUOLI, HauoliShoppingDistrict_NPC_Fisherman_Text_7
+# 671 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	delay 10
-# 676 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 672 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 673 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_8
+# 674 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 675 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setflag FLAG_RECEIVED_OLD_ROD
+# 676 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	giveitem ITEM_OLD_ROD
 # 677 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_9
+	delay 10
 # 678 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 679 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_9
+# 680 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
 HauoliShoppingDistrict_NPC_Fisherman_1:
-# 681 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 683 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 HauoliShoppingDistrict_NPC_Fisherman_2:
-# 637 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_1, MSGBOX_YESNO
-# 638 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
 # 639 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_1, MSGBOX_YESNO
+# 640 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 641 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq HauoliShoppingDistrict_NPC_Fisherman_5
-# 647 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
-# 648 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_3
 # 649 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 650 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_3
+# 651 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
 	goto HauoliShoppingDistrict_NPC_Fisherman_1
 
 HauoliShoppingDistrict_NPC_Fisherman_5:
-# 641 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
-# 642 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_2
 # 643 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 644 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_2
+# 645 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
 	goto HauoliShoppingDistrict_NPC_Fisherman_1
 
 HauoliShoppingDistrict_NPC_Fisherman_8:
-# 658 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
-# 659 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_5
 # 660 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	setspeaker HauoliShoppingDistrict_NPC_Fisherman_Text_0
+# 661 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_NPC_Fisherman_Text_5
+# 662 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	closemessage
 	goto HauoliShoppingDistrict_NPC_Fisherman_1
 
 
 HauoliShoppingDistrict_Pokemon_Chinchou::
-# 686 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 687 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	faceplayer
 # 688 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	setspeaker HauoliShoppingDistrict_Pokemon_Chinchou_Text_0
+	lock
 # 689 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	playmoncry SPECIES_CHINCHOU, CRY_MODE_NORMAL
+	faceplayer
 # 690 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Pokemon_Chinchou_Text_1
+	setspeaker HauoliShoppingDistrict_Pokemon_Chinchou_Text_0
 # 691 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	waitmoncry
+	playmoncry SPECIES_CHINCHOU, CRY_MODE_NORMAL
 # 692 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	msgbox HauoliShoppingDistrict_Pokemon_Chinchou_Text_1
 # 693 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	waitmoncry
+# 694 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 695 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliBeachfront_Sign_HauoliShoppingCenter::
-# 701 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 702 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliBeachfront_Sign_HauoliShoppingCenter_Text_0, MSGBOX_SIGN
 # 703 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	lock
 # 704 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliBeachfront_Sign_HauoliShoppingCenter_Text_0, MSGBOX_SIGN
+# 705 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 706 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_Sign_CityHall::
-# 710 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 711 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Sign_CityHall_Text_0, MSGBOX_SIGN
 # 712 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	lock
 # 713 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_Sign_CityHall_Text_0, MSGBOX_SIGN
+# 714 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 715 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_Sign_IlimaHouse::
-# 719 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 720 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Sign_IlimaHouse_Text_0
 # 721 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	lock
 # 722 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_Sign_IlimaHouse_Text_0
+# 723 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 724 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
 
 HauoliShoppingDistrict_Sign_MalasadaShop::
-# 728 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	lock
-# 729 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	msgbox HauoliShoppingDistrict_Sign_MalasadaShop_Text_0
 # 730 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	closemessage
+	lock
 # 731 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	msgbox HauoliShoppingDistrict_Sign_MalasadaShop_Text_0
+# 732 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	closemessage
+# 733 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	release
 	end
 
@@ -1433,41 +1437,41 @@ HauoliShoppingDistrict_NPC_BackpackerPlayingCards_Movement_0:
 # 227 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	step_end
 
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 HauoliShoppingDistrict_NPC_IlimaBattle_Movement_0:
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_left
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	face_up
-# 598 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	step_end
 
-# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
 HauoliShoppingDistrict_NPC_IlimaBattle_Movement_1:
-# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_left
-# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 600 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 602 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	step_end
 
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 HauoliShoppingDistrict_NPC_IlimaBattle_Movement_2:
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	walk_up
-# 603 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 605 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	step_end
 
 HauoliShoppingDistrict_Trigger_BlockGrass_Text_0:
@@ -1890,21 +1894,21 @@ HauoliShoppingDistrict_NPC_Jester_Text_1:
 	.string "best place in Alola!$"
 
 HauoliShoppingDistrict_Event_JesterBlock_Text_0:
-# 518 "data//maps/HauoliShoppingDistrict/scripts.pory"
-	.string "Hold it right there!$"
+# 520 "data//maps/HauoliShoppingDistrict/scripts.pory"
+	.string "Wait a minute!$"
 
 HauoliShoppingDistrict_Event_JesterBlock_Text_1:
-# 524 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 526 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "How could you leave Hau'oli City? It's\n"
 	.string "the best place in Alola, take a break\l"
 	.string "here!$"
 
 HauoliShoppingDistrict_NPC_Camper_Text_0:
-# 536 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 538 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Camper$"
 
 HauoliShoppingDistrict_NPC_Camper_Text_1:
-# 537 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 539 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Someone told me there's a Hidden Grotto\n"
 	.string "around here.\p"
 	.string "They're supposed to have rare Pokémon,\n"
@@ -1912,46 +1916,46 @@ HauoliShoppingDistrict_NPC_Camper_Text_1:
 	.string "trees it'll be in?$"
 
 HauoliShoppingDistrict_NPC_Hiker_Text_0:
-# 547 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 549 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Hiker$"
 
 HauoliShoppingDistrict_NPC_Hiker_Text_1:
-# 548 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 550 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Phew... I made it!\p"
 	.string "Route 2 leads north to the Verdant\n"
 	.string "Cavern. Those wild {COLOR BLUE}Yungoos{COLOR DARK_GRAY} almost got\l"
 	.string "me on the path!$"
 
 HauoliShoppingDistrict_NPC_Surfer_Text_0:
-# 558 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 560 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Surfer$"
 
 HauoliShoppingDistrict_NPC_Surfer_Text_1:
-# 559 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 561 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Woooah, dude! Another surfer! You can\n"
 	.string "find a lot when you cross the waves in\l"
 	.string "style!$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_0:
-# 572 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 574 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Greetings! I'm itching to see your\n"
 	.string "skills in a proper battle, you know.$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_1:
-# 576 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 578 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "I assume you're ready to battle me?$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_2:
-# 583 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 585 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Behold the magnificent Pokémon of the\n"
 	.string "one and only Captain Ilima!$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_3:
-# 586 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 588 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Yes! You have emerged victorious!$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_4:
-# 591 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 593 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "You - or should I say, you and your\n"
 	.string "Pokémon - make quite the interesting\l"
 	.string "team!\p"
@@ -1962,25 +1966,25 @@ HauoliShoppingDistrict_NPC_IlimaBattle_Text_4:
 	.string "Route 2.$"
 
 HauoliShoppingDistrict_NPC_IlimaBattle_Text_5:
-# 622 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 624 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Well then! I'll wait until you are ready\n"
 	.string "to take me on.$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_0:
-# 634 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 636 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Fisherman$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_1:
-# 637 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 639 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Howzit, little Trainer!\p"
 	.string "You here to learn more about Fishing?$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_2:
-# 642 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 644 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Hah! I'm sure you're an expert already!$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_3:
-# 648 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 650 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Gotcha! When you're fishing, you'll have\n"
 	.string "to fight to reel the Pokémon in. You'll\l"
 	.string "have to keep the Pokémon in the {COLOR GREEN}green\l"
@@ -1991,7 +1995,7 @@ HauoliShoppingDistrict_NPC_Fisherman_Text_3:
 	.string "reel that in too!$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_4:
-# 654 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 656 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Howzit, little Trainer!\p"
 	.string "You look like someone who'd enjoy a\n"
 	.string "good sport, yeah? If you can beat me in\l"
@@ -2000,27 +2004,27 @@ HauoliShoppingDistrict_NPC_Fisherman_Text_4:
 	.string "So? Ready to battle?$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_5:
-# 659 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 661 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Mmm, that's okay. Come on back when\n"
 	.string "you're ready to learn the art of\l"
 	.string "Fishing!$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_6:
-# 665 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 667 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Awrite! My fish Pokémon will wash you\n"
 	.string "away!$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_7:
-# 667 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 669 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Woah, you served me up on a platter...!$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_8:
-# 671 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 673 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Ehehe, not bad at all! You should have\n"
 	.string "this.$"
 
 HauoliShoppingDistrict_NPC_Fisherman_Text_9:
-# 677 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 679 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "There's only a few Pokémon that'll bite\n"
 	.string "on the {COLOR BLUE}Old Rod{COLOR DARK_GRAY}. If you want an upgrade,\l"
 	.string "you'll need to talk to {COLOR GREEN}Lana{COLOR DARK_GRAY} on Akala\l"
@@ -2030,29 +2034,29 @@ HauoliShoppingDistrict_NPC_Fisherman_Text_9:
 	.string "ins-and-outs, come talk to me!$"
 
 HauoliShoppingDistrict_Pokemon_Chinchou_Text_0:
-# 688 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 690 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Chinchou$"
 
 HauoliShoppingDistrict_Pokemon_Chinchou_Text_1:
-# 690 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 692 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Blub blubble.$"
 
 HauoliBeachfront_Sign_HauoliShoppingCenter_Text_0:
-# 702 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 704 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Hau'oli City Shopping Center\n"
 	.string "For All Your Shopping Needs!$"
 
 HauoliShoppingDistrict_Sign_CityHall_Text_0:
-# 711 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 713 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Hau'oli City Hall\n"
 	.string "Serving the City's Every Need!$"
 
 HauoliShoppingDistrict_Sign_IlimaHouse_Text_0:
-# 720 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 722 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Ilima Family Estate\p"
 	.string "Now Open to All!$"
 
 HauoliShoppingDistrict_Sign_MalasadaShop_Text_0:
-# 729 "data//maps/HauoliShoppingDistrict/scripts.pory"
+# 731 "data//maps/HauoliShoppingDistrict/scripts.pory"
 	.string "Hau'oli Malasada\p"
 	.string "The Best Food in the City!$"

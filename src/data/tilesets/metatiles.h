@@ -426,3 +426,12 @@ const u16 gMetatileAttributes_AlolaPokemonCenter[] = INCBIN_U16("data/tilesets/s
 
 const u16 gMetatiles_AlolaShop[] = INCBIN_U16("data/tilesets/secondary/alola_shop/metatiles.bin");
 const u16 gMetatileAttributes_AlolaShop[] = INCBIN_U16("data/tilesets/secondary/alola_shop/metatile_attributes.bin");
+
+const u16 gMetatiles_MelemeleWest[] = INCBIN_U16("data/tilesets/secondary/melemele_west/metatiles.bin");
+const u16 gMetatileAttributes_MelemeleWest[] = INCBIN_U16("data/tilesets/secondary/melemele_west/metatile_attributes.bin");
+
+const u16 gMetatiles_MelemeleEast[] = INCBIN_U16("data/tilesets/secondary/melemele_east/metatiles.bin");
+const u16 gMetatileAttributes_MelemeleEast[] = INCBIN_U16("data/tilesets/secondary/melemele_east/metatile_attributes.bin");
+
+const u16 gMetatiles_AlolaCave[] = INCBIN_U16("data/tilesets/secondary/alola_cave/metatiles.bin");
+const u16 gMetatileAttributes_AlolaCave[] = INCBIN_U16("data/tilesets/secondary/alola_cave/metatile_attributes.bin");

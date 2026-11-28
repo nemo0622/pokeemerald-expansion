@@ -1,0 +1,14 @@
+mapscripts Route_02_BerryFieldHouse_MapScripts {}
+
+script Route_02_BerryFieldHouse_Pokemon_Teddiursa
+{
+	lock
+    faceplayer
+    setspeaker("Teddiursa")
+    playmoncry(SPECIES_TEDDIURSA, CRY_MODE_NORMAL)
+    msgbox(format("Guhrr..."))
+    waitmoncry
+    closemessage
+    release
+    end
+}

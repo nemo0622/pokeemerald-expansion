@@ -557,7 +557,7 @@
 #define P_FAMILY_BOMBIRDIER              FALSE
 #define P_FAMILY_FINIZEN                 P_GEN_9_POKEMON
 #define P_FAMILY_VAROOM                  FALSE
-#define P_FAMILY_CYCLIZAR                P_GEN_9_POKEMON
+#define P_FAMILY_CYCLIZAR                FALSE
 #define P_FAMILY_ORTHWORM                FALSE
 #define P_FAMILY_GLIMMET                 FALSE
 #define P_FAMILY_GREAVARD                FALSE

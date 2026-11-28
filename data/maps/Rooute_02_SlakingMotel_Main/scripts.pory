@@ -1,0 +1,38 @@
+mapscripts Rooute_02_SlakingMotel_Main_MapScripts {}
+
+script Route_02_SlakingMotel_Main_ManBehindDesk
+{
+    lock
+    faceplayer
+    setspeaker("Man") // acutally a Sailor sprite but whatevs
+    msgbox(format("Oi there, kid. We're fresh outta room."))
+    closemessage
+    release
+    end
+}
+
+script Route_02_SlakingMotel_Main_Vigoroth
+{
+	lock
+    faceplayer
+    setspeaker("Vigoroth")
+    playmoncry(SPECIES_VIGOROTH, CRY_MODE_NORMAL)
+    msgbox(format("Veega! Eeh!"))
+    waitmoncry
+    closemessage
+    release
+    end
+}
+
+script Route_02_SlakingMotel_Main_VeteranFAtVendingMachine
+{
+    lock
+    faceplayer
+    setspeaker("Veteran")
+    msgbox(format("If you're off on your Island Challenge, you'll need to stay hydrated.\p You know, every Pokémon Center has a Café with a unique drink."))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceUp)
+    waitmovement(0)
+    release
+    end
+}

@@ -21466,7 +21466,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Torracat[] = INCGFX_U32("graphics/pokemon/torracat/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Torracat[] = INCGFX_U32("graphics/pokemon/torracat/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Torracat[] = INCGFX_U16("graphics/pokemon/torracat/normal.pal", ".gbapal");
     const u32 gMonBackPic_Torracat[] = INCGFX_U32("graphics/pokemon/torracat/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Torracat[] = INCGFX_U16("graphics/pokemon/torracat/shiny.pal", ".gbapal");
@@ -21482,7 +21482,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Incineroar[] = INCGFX_U32("graphics/pokemon/incineroar/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Incineroar[] = INCGFX_U32("graphics/pokemon/incineroar/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Incineroar[] = INCGFX_U16("graphics/pokemon/incineroar/normal.pal", ".gbapal");
     const u32 gMonBackPic_Incineroar[] = INCGFX_U32("graphics/pokemon/incineroar/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Incineroar[] = INCGFX_U16("graphics/pokemon/incineroar/shiny.pal", ".gbapal");
@@ -21516,7 +21516,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Brionne[] = INCGFX_U32("graphics/pokemon/brionne/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Brionne[] = INCGFX_U32("graphics/pokemon/brionne/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Brionne[] = INCGFX_U16("graphics/pokemon/brionne/normal.pal", ".gbapal");
     const u32 gMonBackPic_Brionne[] = INCGFX_U32("graphics/pokemon/brionne/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Brionne[] = INCGFX_U16("graphics/pokemon/brionne/shiny.pal", ".gbapal");
@@ -21532,7 +21532,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Primarina[] = INCGFX_U32("graphics/pokemon/primarina/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Primarina[] = INCGFX_U32("graphics/pokemon/primarina/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Primarina[] = INCGFX_U16("graphics/pokemon/primarina/normal.pal", ".gbapal");
     const u32 gMonBackPic_Primarina[] = INCGFX_U32("graphics/pokemon/primarina/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Primarina[] = INCGFX_U16("graphics/pokemon/primarina/shiny.pal", ".gbapal");

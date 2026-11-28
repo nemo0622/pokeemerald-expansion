@@ -18,10 +18,18 @@
     "MahaloTrail",
     "HauoliOutskirts_KukuiLab",
     "AlolaLeo_InsideSchool",
-    "AlolaLeo_PokemonCenter"
+    "AlolaLeo_PokemonCenter",
+    "Route_02",
+    "BigWaveBeach",
+    "Route_02_GuzmasHouse",
+    "Rooute_02_SlakingMotel_Main",
+    "Route_02_SlakingMotel_Room",
+    "HauoliCemetery",
+    "VerdantCavern_Outside"
   ],
   "gMapGroup_Dungeons": [
-    "FieryPath"
+    "FieryPath",
+    "VerdantCavern_Inside"
   ],
   "gMapGroup_IndoorDynamic": [
     "SecretBase_RedCave1",
@@ -149,6 +157,8 @@
     "HauoliShoppingDistrict_House2",
     "HauoliShoppingDistrict_ShoppingCenter",
     "HauoliShoppingDistrict_IlimasHouse",
-    "HauoliShoppingDistrict_MalasadaShop"
+    "HauoliShoppingDistrict_MalasadaShop",
+    "Route_02_BerryFieldHouse",
+    "VerdantCavern_PokemonCenter"
   ]
 }

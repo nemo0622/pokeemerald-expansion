@@ -1,0 +1,75 @@
+mapscripts HauoliCemetery_MapScripts {}
+
+script HauoliCemetery_Sign_StoryOfCemetery
+{
+    lock
+    msgbox(format("The Legend of Hau'oli Cemetery\pAccording to Alolan legend, the first settlers of Melemele Island were two brothers, outcast from their home for the crime of standing against a tyrant Chief who abused his Pokémon.\pGreat {COLOR BLUE}Tapu Koko{COLOR DARK_GRAY} saw their bravery and called upon the Pokémon of Melemele Island to bring the brothers Berries to feast upon.\pLaid to rest on either side of this sign, these brothers continue to receive offerings of Berries from grateful people and Pokémon alike."), MSGBOX_SIGN)
+    closemessage
+    release
+    end
+}
+
+script HauoliCemetery_Sign_Offering
+{
+    lock
+    msgbox(format("The final resting place of one of the Melemele Island brothers.\pLeave a Berry to pay respects?"), MSGBOX_YESNO)
+    closemessage
+    if(var(VAR_RESULT) == TRUE)
+    {
+        // TODO:    Have Player choose a Berry and remove it from the Bag.
+        //          Depending on the Berry left, roll for a random Item to grant
+        //          the Player in return (50% chance of nothing, 5% chance for a pool of 10 items)
+    }
+    release
+    end
+}
+
+script HauoliCemetery_NPC_Veteran
+{
+    lock
+    faceplayer
+    setspeaker("Veteran")
+    msgbox(format("Some find cemeteries macabre, but I find the solitude soothing. As long as we continue to visit, no one laid to rest here has been truly forgotten."))
+    closemessage
+    release
+    end
+}
+
+script HauoliCemetery_Trainer_OfficeWorkerJeremy
+{
+    trainerbattle_single(TRAINER_OFFICE_WORKER_JEREMY, 
+	format("When I come to the cemetery... it's no good because I get so mournful."), 
+	format("I'll... I'll try to hold back my tears."))
+
+	setspeaker("Office Worker Jeremy")
+	msgbox(format("People and Pokémon are buried here together... How beautiful, and how sad."))
+	closemessage
+	release
+	end
+}
+
+script HauoliCemetery_Trainer_FarmerIkue
+{
+    trainerbattle_single(TRAINER_FARMER_IKUE, 
+	format("I'll use the moves it was so good at!"), 
+	format("{COLOR BLUE}Pikachu{COLOR DARK_GRAY}..."))
+
+	setspeaker("Farmer Ikue")
+	msgbox(format("Countless people and Pokémon have come before us, but all their stories end the same way..."))
+	closemessage
+	release
+	end
+}
+
+script HauoliCemetery_Trainer_SchoolGirlMalia
+{
+    trainerbattle_single(TRAINER_SCHOOL_GIRL_MALIA, 
+	format("Whee! It's a battle!"), 
+	format("Why! I lost!"))
+
+	setspeaker("School Girl Malia")
+	msgbox(format("My Mama told me to come here and learn stuff about old people. But why would I do that?"))
+	closemessage
+	release
+	end
+}

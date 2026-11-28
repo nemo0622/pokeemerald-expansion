@@ -1,0 +1,75 @@
+mapscripts VerdantCavern_Outside_MapScripts {}
+
+script VerdantCavern_Outside_TrialRoadblock
+{
+    // Block player from passing Verdant Cavern
+    lock
+    createplayerfieldmugshot
+    msgbox(format("{SPEAKER NAME_PLAYER}I shouldn't leave the top of the island without making progress on the Island Challenge."))
+    closemessage
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkLeft)
+    waitmovement(0)
+    release
+    end
+}
+
+script VerdantCavern_Outside_HauEvent
+{
+    lockall
+    emote(3, EMOTE_EXCLAM)
+    delay(20)
+    applymovement(3, Common_Movement_FaceLeft)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_HAU)
+    setspeaker("Hau")
+    msgbox(format("Al-oooo-la! {PLAYER}, you'll never believe it!"))
+    closemessage
+
+    getplayerxy(VAR_TEMP_1, VAR_TEMP_2)
+	switch(var(VAR_TEMP_2))
+    {
+        case 11:
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
+        case 13:
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+        default:
+            applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
+    }
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, moves(walk_right * 3, step_end))
+    waitmovement(0)
+
+    createplayerfieldmugshot(EMOTION_LAUGH)
+    msgbox(format("{SPEAKER NAME_PLAYER}No way, you beat me here?!"))
+    closemessage
+    createfieldmugshot(MUGSHOT_HAU)
+    setspeaker("Hau")
+    msgbox(format("You got that right, cuz! You're looking at a Trial-beating champ!\pI picked up a few more Revives than I needed. Here!"))
+    closemessage
+    giveitem(ITEM_REVIVE, 3)
+    closemessage
+    applymovement(3, Common_Movement_FaceDown)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_HAU)
+    setspeaker("Hau")
+    msgbox(format("When you're ready to start Ilima's Trial, you can enter the {COLOR GREEN}Verdant Cavern{COLOR DARK_GRAY} just down there. Be careful though, once you start, you {COLOR RED}can't leave{COLOR DARK_GRAY} without restarting!\pAwrite, I'm gonna keep heading on. Routes 3 and 4 loop back around to Iki Town. See ya!"))
+    closemessage
+    applymovement(3, moves(walk_right * 8, step_end))
+    waitmovement(0)
+
+    setflag(FLAG_HIDE_HAU_VERDANT_CAVERN)
+    removeobject(3)
+    releaseall
+    end
+}
+
+script VerdantCavern_Outside_NPC_TrialGuide
+{
+    lock
+    faceplayer
+    setspeaker("Trial Guide")
+    msgbox(format("This is the entrance to {COLOR GREEN}Verdant Cavern{COLOR DARK_GRAY}, home to Ilima's Trial. Once you enter, you {COLOR RED}cannot leave without resetting the Trial{COLOR DARK_GRAY}.\p Once you are ready, please enter the Cavern."))
+    closemessage
+    release
+    end
+}

@@ -1019,146 +1019,491 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Splash
 - Dragon Rage
 
-=== TRAINER_GRUNT_WEATHER_INST_1 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
+=== TRAINER_BEAUTY_KRYSTAL ===
+Name: Krystal
+Class: Alola Beauty
+Pic: Alola Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Cutiefly
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_BEAUTY_KRYSTAL ===
+Name: Krystal
+Class: Alola Beauty
+Pic: Alola Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Cutiefly
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Snom
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_BEAUTY_KRYSTAL ===
+Name: Krystal
+Class: Alola Beauty
+Pic: Alola Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Cutiefly
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Snom
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Petilil
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_SCHOOL_BOY_DYLAN ===
+Name: Dylan
+Class: Alola School Kid
+Pic: Alola School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Drifloon
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_SCHOOL_BOY_DYLAN ===
+Name: Dylan
+Class: Alola School Kid
+Pic: Alola School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Drifloon
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_SCHOOL_BOY_DYLAN ===
+Name: Dylan
+Class: Alola School Kid
+Pic: Alola School Kid M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Drifloon
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+Tangela
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+
+=== TRAINER_SURFER_CARLTON ===
+Name: Carlton
+Class: Alola Surfer
+Pic: Alola Surfer
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Delibird
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_SURFER_CARLTON ===
+Name: Carlton
+Class: Alola Surfer
+Pic: Alola Surfer
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Delibird
+Level: 9
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Present
+- Icy Wind
+- Quick Attack
+
+=== TRAINER_SURFER_CARLTON ===
+Name: Carlton
+Class: Alola Surfer
+Pic: Alola Surfer
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Delibird @ Focus Sash
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Water Pulse
+- Icy Wind
+- Rapid Spin
+- Quick Attack
+
+=== TRAINER_GENTLEMAN_STANLEY ===
+Name: Stanley
+Class: Alola Gentleman
+Pic: Alola Gentleman
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Murkrow
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_GENTLEMAN_STANLEY ===
+Name: Stanley
+Class: Alola Gentleman
+Pic: Alola Gentleman
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Murkrow
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Munchlax
+Level: 9
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_GENTLEMAN_STANLEY ===
+Name: Stanley
+Class: Alola Gentleman
+Pic: Alola Gentleman
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Murkrow
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Night Shade
+- Mean Look
+- Peck
+- Pursuit
+
+Munchlax
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Metronome
+- Last Resort
+
+=== TRAINER_OFFICE_WORKER_JEREMY ===
+Name: Jeremy
+Class: Alola Office Worker
+Pic: Alola Office Worker M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Pikipek
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_OFFICE_WORKER_JEREMY ===
+Name: Jeremy
+Class: Alola Office Worker
+Pic: Alola Office Worker M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Pikipek
+Level: 9
+Ability: Skill Link
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Peck
+- Bullet Seed
+- Fury Attack
+
+=== TRAINER_OFFICE_WORKER_JEREMY ===
+Name: Jeremy
+Class: Alola Office Worker
+Pic: Alola Office Worker M
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Pikipek
+Level: 10
+Ability: Skill Link
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Peck
+- Bullet Seed
+- Fury Attack
+- Rock Blast
+
+Rufflet
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tailwind
+- Wing Attack
+- Double Team
+
+=== TRAINER_FARMER_IKUE ===
+Name: Ikue
+Class: Alola Farmer
+Pic: Alola Farmer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Pikachu
+Level: 9
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_FARMER_IKUE ===
+Name: Ikue
+Class: Alola Farmer
+Pic: Alola Farmer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Pikachu
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+Hoppip
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Absorb
+- Synthesis
+- Sleep Powder
+- Fairy Wind
+
+=== TRAINER_FARMER_IKUE ===
+Name: Ikue
+Class: Alola Farmer
+Pic: Alola Farmer F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Mimikyu @ Chesto Berry
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Sneak
+- Copycat
+- Baby Doll Eyes
+- Rest
+
+=== TRAINER_SCHOOL_GIRL_MALIA ===
+Name: Malia
+Class: Alola School Kid
+Pic: Alola School Kid F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Cleffa
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_SCHOOL_GIRL_MALIA ===
+Name: Malia
+Class: Alola School Kid
+Pic: Alola School Kid F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Cleffa
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Sing
+- Copycat
+- Encore
+- Sweet Kiss
+
+=== TRAINER_SCHOOL_GIRL_MALIA ===
+Name: Malia
+Class: Alola School Kid
+Pic: Alola School Kid F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Clefairy
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stored Power
+- Minimize
+- Calm Mind
+
+Zorua Hisui
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Sneak
+- Snarl
+- Swift
+- Nasty Plot
+
+=== TRAINER_BREEDER_JAY ===
+Name: Jay
+Class: Alola Breeder
+Pic: Alola Breeder F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Normal
+
+Rockruff
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_BREEDER_JAY ===
+Name: Jay
+Class: Alola Breeder
+Pic: Alola Breeder F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+Difficulty: Hard
+
+Rockruff @ Sitrus Berry
+Level: 10
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+
+=== TRAINER_BREEDER_JAY ===
+Name: Jay
+Class: Alola Breeder
+Pic: Alola Breeder F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
+
+Rockruff @ Sitrus Berry
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Throw
+- Howl
+- Bite
+- Roar
+
+Growlithe @ Sitrus Berry
+Level: 11
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bite
+- Ember
+- Double Kick
+- Thrash
+
+=== TRAINER_SKULL_GRUNT_BIG_WAVE_BEACH ===
+Name: Grunt
+Class: Alola Team Skull
+Pic: Alola Team Skull M
 Gender: Male
 Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
+Difficulty: Normal
 
-Zubat
-Level: 27
+Impidimp
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Poochyena
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_WEATHER_INST_2 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
+=== TRAINER_SKULL_GRUNT_BIG_WAVE_BEACH ===
+Name: Grunt
+Class: Alola Team Skull
+Pic: Alola Team Skull M
 Gender: Male
 Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
+Difficulty: Hard
 
-Poochyena
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Impidimp
+Level: 9
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Carvanha
-Level: 27
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Vullaby
+Level: 9
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-=== TRAINER_GRUNT_WEATHER_INST_3 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
+=== TRAINER_SKULL_GRUNT_BIG_WAVE_BEACH ===
+Name: Grunt
+Class: Alola Team Skull
+Pic: Alola Team Skull M
 Gender: Male
 Music: Aqua
-Double Battle: No
-AI: Check Bad Move
+Double Battle: Yes
+AI: Smart Trainer / Prediction
+Difficulty: Extreme
 
-Poochyena
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Impidimp
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Sucker Punch
+- Bite
+- False Surrender
 
-Zubat
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MUSEUM_1 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 15
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MUSEUM_2 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 14
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_SPACE_CENTER_1 ===
-Name: GRUNT
-Class: Team Magma
-Pic: Magma Grunt M
-Gender: Male
-Music: Magma
-Double Battle: No
-AI: Check Bad Move
-
-Numel
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MT_PYRE_1 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MT_PYRE_2 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_GRUNT_MT_PYRE_3 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
-Music: Aqua
-Double Battle: No
-AI: Check Bad Move
-
-Poochyena
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Carvanha
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Vullaby
+Level: 10
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bone Rush
+- Feint Attack
+- Pluck
+- Tailwind
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT

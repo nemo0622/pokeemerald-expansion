@@ -250,6 +250,17 @@ script HauoliOutskirts_NPC_SchoolGirlBySign
     end
 }
 
+script HauoliOutskirts_NPC_Ranger
+{
+    lock
+    faceplayer
+    setspeaker("Ranger")
+    msgbox(format("I'm looking for Professor Kukui's lab, but the only building on this beach is a busted-up cottage.\pThat... No, that can't be where he LIVES, right?!"))
+    closemessage
+    release
+    end
+}
+
 // --------------------------------- Trainer Scripts ---------------------------------------
 
 script HauoliOutskirts_Trainer_LassMadison

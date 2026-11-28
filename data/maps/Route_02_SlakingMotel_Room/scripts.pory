@@ -1,0 +1,37 @@
+mapscripts Route_02_SlakingMotel_Room_MapScripts {}
+
+script Route_02_SlakingMotel_Room_NPC_Sightseer
+{
+    lock
+    faceplayer
+    setspeaker("Sightseer")
+    msgbox(format("Hmm...\pI think I've finally landed on an outfit for today!"))
+    closemessage
+    release
+    end
+}
+
+script Route_02_SlakingMotel_Room_NPC_Collector
+{
+    lock
+    faceplayer
+    setspeaker("Collector")
+    if(flag(FLAG_GOT_NEST_BALLS_SLAKING_MOTEL))
+    {
+        msgbox(format("Catch anything cool with those Nest Balls I gave you?"))
+        closemessage
+    }
+    else
+    {
+        msgbox(format("Yawn... I don't feel like catching any Pokémon today...\pHere, you can use these instead."))
+        closemessage
+        giveitem(ITEM_NEST_BALL, 5)
+        closemessage
+        setflag(FLAG_GOT_NEST_BALLS_SLAKING_MOTEL)
+        setspeaker("Collector")
+        msgbox(format("Nest Balls are specially designed for catching low-leveled Pokémon."))
+        closemessage
+    }
+    release
+    end
+}

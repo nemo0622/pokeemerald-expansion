@@ -78,6 +78,14 @@
     {
       "id": "MAPSEC_MAHALO_TRAIL",
       "name": "Mahalo Trail"
+    },
+    {
+      "id": "MAPSEC_ROUTE_2",
+      "name": "Route 2"
+    },
+    {
+      "id": "MAPSEC_VERDANT_CAVERN",
+      "name": "Verdant Cavern"
     }
   ]
 }

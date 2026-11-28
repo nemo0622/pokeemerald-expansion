@@ -1,0 +1,119 @@
+mapscripts VerdantCavern_PokemonCenter_MapScripts {}
+
+script VerdantCavern_PokemonCenter_NPC_AlolanNurse
+{
+    lock
+	faceplayer
+	setspeaker("Nurse")
+	msgbox(format("Alola, welcome to the Verdant Cavern Pokémon Center!"))
+    waitmessage
+    setspeaker("Nurse")
+    msgbox(format("Would you like to heal your Pokémon?"), MSGBOX_YESNO)
+	if(var(VAR_RESULT) == TRUE)
+	{
+		setspeaker("Nurse")
+		msgbox(format("Great! I'll take your Pokémon for a moment..."))
+		closemessage
+		applymovement(VAR_LAST_TALKED, moves(walk_in_place_slow_left * 3, delay_16, face_down, step_end))
+		waitmovement(0)
+		special(HealPlayerParty)
+        callnative(UpdateFollowingPokemon)
+		delay(10)
+
+        // Remember to update to current map!
+        setrespawn(HEAL_LOCATION_VERDANT_CAVERN_OUTSIDE)
+
+		applymovement(VAR_LAST_TALKED, Movement_PkmnCenterNurse_Bow)
+		waitmovement(0)
+		setspeaker("Nurse")
+		msgbox(format("Your Pokémon are feeling better. Have a good day!"))
+		closemessage
+	}
+	else
+	{
+		setspeaker("Nurse")
+		msgbox(format("Come back soon!"))
+		closemessage
+	}
+	release
+	end
+}
+
+script VerdantCavern_PokemonCenter_NPC_MartClerk
+{
+	lock
+    setspeaker("Clerk")
+	message("Welcome How can I help you?")
+	waitmessage
+	pokemart(Mart_VerdantCavern)
+    setspeaker("Clerk")
+	msgbox("Come on back now!")
+	release
+    end
+}
+
+mart Mart_VerdantCavern {
+	ITEM_POKE_BALL
+	ITEM_POTION
+	ITEM_ANTIDOTE
+	ITEM_PARALYZE_HEAL
+	ITEM_AWAKENING
+    ITEM_BURN_HEAL
+    ITEM_ICE_HEAL
+    ITEM_REPEL
+}
+
+script VerdantCavern_PokemonCenter_NPC_CafeStaff
+{
+	lock
+    setspeaker("Cafe Staff")
+	message("Alola, cuz! How can I help ya?")
+	waitmessage
+	pokemart(Cafe_VerdantCavern)
+    setspeaker("Cafe Staff")
+	msgbox("Come on back now!")
+	release
+    end
+}
+
+mart Cafe_VerdantCavern {
+	ITEM_FRESH_WATER
+	ITEM_SODA_POP
+	ITEM_LEMONADE
+	ITEM_MOOMOO_MILK
+}
+
+// -------------------------------------------------------------------------------------
+
+script VerdantCavern_PokemonCenter_NPC_Lass
+{
+    lock
+    faceplayer
+    setspeaker("Lass")
+    msgbox(format("I caught way too many cute Pokémon to carry with me at once, so I stored some in the PC!"))
+    closemessage
+    release
+    end
+}
+
+script VerdantCavern_PokemonCenter_NPC_Youngster
+{
+    lock
+    faceplayer
+    setspeaker("Youngster")
+    msgbox(format("Heh, I caught a {COLOR BLUE}Rattata{COLOR DARK_GRAY} just outside Verdant Cavern! It's easily in the top percentage."))
+    closemessage
+    release
+    end
+}
+
+script VerdantCavern_PokemonCenter_NPC_Sightseer
+{
+    lock
+    faceplayer
+    setspeaker("Sightseer")
+    msgbox(format("Turns out, Verdant Cavern is a space considered sacred by {COLOR BLUE}Tapu Koko{COLOR DARK_GRAY}. Outsiders can't even approach without permission!"))
+    closemessage
+    release
+    end
+}

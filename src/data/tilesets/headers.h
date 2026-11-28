@@ -1607,3 +1607,36 @@ const struct Tileset gTileset_AlolaShop =
     .metatileAttributes = gMetatileAttributes_AlolaShop,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_MelemeleWest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MelemeleWest,
+    .palettes = gTilesetPalettes_MelemeleWest,
+    .metatiles = gMetatiles_MelemeleWest,
+    .metatileAttributes = gMetatileAttributes_MelemeleWest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MelemeleEast =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MelemeleEast,
+    .palettes = gTilesetPalettes_MelemeleEast,
+    .metatiles = gMetatiles_MelemeleEast,
+    .metatileAttributes = gMetatileAttributes_MelemeleEast,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AlolaCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AlolaCave,
+    .palettes = gTilesetPalettes_AlolaCave,
+    .metatiles = gMetatiles_AlolaCave,
+    .metatileAttributes = gMetatileAttributes_AlolaCave,
+    .callback = NULL,
+};

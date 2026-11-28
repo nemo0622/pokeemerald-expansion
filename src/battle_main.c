@@ -461,6 +461,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_ALOLA_RANGER] =                    { _("Ranger"), 8 },
     [TRAINER_CLASS_ALOLA_SCIENTIST] =                 { _("Scientist"), 10 },
     [TRAINER_CLASS_ALOLA_KUPUNA] =                    { _("Kupuna Elder"), 15 },
+    [TRAINER_CLASS_ALOLA_SURFER] =                    { _("Surfer"), 8 },
     [TRAINER_CLASS_ALOLA_TRIAL_CAPTAIN] =             { _("Trial Capt."), 25 },
     [TRAINER_CLASS_ALOLA_KAHUNA] =                    { _("Kahuna"), 35 },
     [TRAINER_CLASS_ALOLA_PROFESSOR] =                 { _("Professor"), 25 },

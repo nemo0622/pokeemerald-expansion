@@ -882,3 +882,23 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/HauoliShoppingDistrict_IlimasHouse/scripts.inc"
 
 	.include "data/maps/HauoliShoppingDistrict_MalasadaShop/scripts.inc"
+
+	.include "data/maps/Route_02/scripts.inc"
+
+	.include "data/maps/BigWaveBeach/scripts.inc"
+
+	.include "data/maps/Route_02_GuzmasHouse/scripts.inc"
+
+	.include "data/maps/Rooute_02_SlakingMotel_Main/scripts.inc"
+
+	.include "data/maps/Route_02_SlakingMotel_Room/scripts.inc"
+
+	.include "data/maps/Route_02_BerryFieldHouse/scripts.inc"
+
+	.include "data/maps/HauoliCemetery/scripts.inc"
+
+	.include "data/maps/VerdantCavern_Outside/scripts.inc"
+
+	.include "data/maps/VerdantCavern_PokemonCenter/scripts.inc"
+
+	.include "data/maps/VerdantCavern_Inside/scripts.inc"

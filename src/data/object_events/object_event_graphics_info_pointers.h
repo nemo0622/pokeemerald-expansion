@@ -337,6 +337,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Ryuki
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Sophocles;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Ship_1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Ship_2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Trial_Guide_M;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Trial_Guide_F;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_ELIO_NORMAL] =                   &gObjectEventGraphicsInfo_ElioNormal,
@@ -459,6 +461,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SOPHOCLES] =                       &gObjectEventGraphicsInfo_Alola_Sophocles,
     [OBJ_EVENT_GFX_SHIP_1] =                          &gObjectEventGraphicsInfo_Alola_Ship_1,
     [OBJ_EVENT_GFX_SHIP_2] =                          &gObjectEventGraphicsInfo_Alola_Ship_2,
+    [OBJ_EVENT_GFX_TRIAL_GUIDE_M] =                   &gObjectEventGraphicsInfo_Alola_Trial_Guide_M,
+    [OBJ_EVENT_GFX_TRIAL_GUIDE_F] =                   &gObjectEventGraphicsInfo_Alola_Trial_Guide_F,
 
     [OBJ_EVENT_GFX_ROADBLOCK_CUT_TREE] =              &gObjectEventGraphicsInfo_CuttableTree,
     [OBJ_EVENT_GFX_ROADBLOCK_CRACKED_ROCK] =          &gObjectEventGraphicsInfo_BreakableRock,

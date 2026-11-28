@@ -1174,10 +1174,23 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 10,
         .weight = 108,
         .description = COMPOUND_STRING(
-            "Ledyba communicate using a fluid that\n"
-            "they secrete from where the legs join the\n"
-            "body. They are said to convey feelings to\n"
-            "others by altering the fluid's scent."),
+            "Ledyba in Alola are famous for their\n"
+            "plant pollination. People often wake\n"
+            "up to find Ledyba in their bushes\n"
+            "and flowers in a beautiful cycle.\n"
+            "\n"
+            "Rumor has it, Ledyba train their\n"
+            "weak arms to punch. The purpose of\n"
+            "this is unclear until evolution."),
+        .habitat = COMPOUND_STRING(
+            "Ledyba can be found in areas with\n"
+            "many flowers and abundant plant life\n"
+            "to pollinate. They typically come\n"
+            "out during the morning.\n"
+            "\n"
+            "Locations include Route 1 and\n"
+            "(???)."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -1260,10 +1273,23 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 14,
         .weight = 356,
         .description = COMPOUND_STRING(
-            "It is said that in lands with clean air,\n"
-            "where the stars fill the sky, there live\n"
-            "many Ledian. For good reason, they use\n"
-            "the light of the stars as energy."),
+            "Despite a common appearance, Ledian\n"
+            "are capable of harnessing cosmic\n"
+            "energy when bathed in starlight.\n"
+            "\n"
+            "Their time training punches has paid\n"
+            "off, as their fists are stronger\n"
+            "than most other Bug-type Pokémon's."
+            ),
+        .habitat = COMPOUND_STRING(
+            "Ledian are often found near nests\n"
+            "of Ledyba, possibly protecting them.\n"
+            "They stay away from highly urban\n"
+            "areas, which may block out the stars\n"
+            "due to light pollution.\n"
+            "\n"
+            "Locations include (???)."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 256,
@@ -2563,10 +2589,23 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 5,
         .weight = 150,
         .description = COMPOUND_STRING(
-            "Bonsly prefers an arid atmosphere.\n"
-            "In order to adjust the level of fluids\n"
-            "in its body, it exudes water from its eyes.\n"
-            "This makes it appear to be crying."),
+            "Although Bonsly is often perceived\n"
+            "as a helpless baby, it is actually\n"
+            "capable of complex self-management.\n"
+            "It releases water from its eyes to\n"
+            "expel excess moisture. This looks\n"
+            "like crying, convincing potential\n"
+            "predators not to take it seriously."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Bonsly do best in areas with low\n"
+            "moisture, such as mountains or arid\n"
+            "fields. They also enjoy the salty\n"
+            "breeze from the sea.\n"
+            "\n"
+            "Specific locations include Route 1\n"
+            "and (???)."
+        ),
         .pokemonScale = 432,
         .pokemonOffset = 13,
         .trainerScale = 256,
@@ -2641,10 +2680,24 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 12,
         .weight = 380,
         .description = COMPOUND_STRING(
-            "It mimics a tree to avoid being attacked\n"
-            "by enemies. But since its forelegs\n"
-            "remain green throughout the year, it is\n"
-            "easily identified as a fake in the winter."),
+            "Sudowoodo are masters of mimicry.\n"
+            "They stand perfectly still, only\n"
+            "moving to sway like a tree in the\n"
+            "wind.\n"
+            "\n"
+            "Although they resemble trees, this\n"
+            "Pokémon despises water. The only way\n"
+            "to move them is to splash them!"),
+        .habitat = COMPOUND_STRING(
+            "It is highly unlikely the average\n"
+            "Trainer will encounter a Sudowoodo\n"
+            "due to their reclusive nature.\n"
+            "\n"
+            "The only time Sudowoodo influence\n"
+            "most people is when they choose to\n"
+            "mimic a tree in the middle of a\n"
+            "path."
+        ),
         .pokemonScale = 305,
         .pokemonOffset = 8,
         .trainerScale = 256,
@@ -5439,10 +5492,24 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 6,
         .weight = 205,
         .description = COMPOUND_STRING(
-            "A Shuckle hides under rocks, keeping its\n"
-            "body concealed inside its shell while\n"
-            "eating stored berries. The berries mix with\n"
-            "its body fluids to become a juice."),
+            "Shuckle is often called a 'crawling\n"
+            "barrel', as it holds fermenting Berry\n"
+            "Juice in its shell.\n"
+            "\n"
+            "Alolan folktales speak of the first\n"
+            "sailors bringing Shuckle on double-\n"
+            "hulled canoes for their Berry Juice,\n"
+            "which they happily shared."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Shuckle are reclusive at first,\n"
+            "hiding perfectly still under beach\n"
+            "rocks or other shelter. They only\n"
+            "come out when near familiar Pokémon.\n"
+            "\n"
+            "Colonies of Shuckle can be found in\n"
+            "the grass around Hau'oli City."
+        ),
         .pokemonScale = 485,
         .pokemonOffset = 18,
         .trainerScale = 256,
@@ -5451,9 +5518,15 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 9 : 8,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 50),
-            ANIMCMD_FRAME(1, 50),
             ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 20),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 20),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_SWING_CONCAVE,
         .backPic = gMonBackPic_Shuckle,

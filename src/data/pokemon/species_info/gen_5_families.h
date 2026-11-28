@@ -3644,10 +3644,24 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 3,
         .weight = 25,
         .description = COMPOUND_STRING(
-            "It chews up leaves and sews them with\n"
-            "sticky thread extruded from its mouth.\n"
-            "Since this Pokémon makes its own clothes,\n"
-            "it is a mascot for fashion designers."),
+            "Although they may be small, Sewaddle\n"
+            "are hardy Pokémon. When a Leavanny\n"
+            "lays an Egg, it begins to sew an\n"
+            "outfit of leaves for the unhatched\n"
+            "offspring.\n"
+            "Sewaddle learn to sew leaves from\n"
+            "their community, even imitating a\n"
+            "Trainer's clothing sometimes!"),
+        .habitat = COMPOUND_STRING(
+            "Families of Sewaddle, Swadloon,\n"
+            "and Leavanny can be found in dense\n"
+            "temperate forests. They often\n"
+            "come out during the day to absorb\n"
+            "light.\n"
+            "\n"
+            "Some locations include Route 1 and\n"
+            "Route 2."
+        ),
         .pokemonScale = 530,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -3656,11 +3670,15 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(40, 40),
         .frontPicYOffset = 14,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 11),
+            ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 10),
             ANIMCMD_FRAME(0, 10),
-            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(2, 10),
             ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_CIRCLE_INTO_BG,
         .backPic = gMonBackPic_Sewaddle,
@@ -3716,10 +3734,23 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 5,
         .weight = 73,
         .description = COMPOUND_STRING(
-            "Forests where Swadloon live have\n"
-            "superb foliage because the nutrients\n"
-            "they make from fallen leaves nourish\n"
-            "the plant life."),
+            "Swadloon mostly stay on the forest\n"
+            "floor, but they're anything but\n"
+            "immobile. They are constantly moving\n"
+            "through leaf matter, eating their\n"
+            "fill.\n"
+            "Their thicker leaf wrapping lets\n"
+            "them survive in more places, so\n"
+            "they're actually strong explorers."),
+        .habitat = COMPOUND_STRING(
+            "Families of Sewaddle, Swadloon,\n"
+            "and Leavanny can be found in dense\n"
+            "temperate forests. They often\n"
+            "come out during the day to absorb\n"
+            "light.\n"
+            "\n"
+            "Some locations include (???)"
+        ),
         .pokemonScale = 432,
         .pokemonOffset = 15,
         .trainerScale = 256,
@@ -3728,10 +3759,15 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(56, 48),
         .frontPicYOffset = 12,
         .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 10),
             ANIMCMD_FRAME(1, 10),
             ANIMCMD_FRAME(0, 10),
             ANIMCMD_FRAME(1, 10),
-            ANIMCMD_FRAME(0, 20),
+            ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_CIRCULAR_STRETCH_TWICE,
         .backPic = gMonBackPic_Swadloon,
@@ -3792,10 +3828,21 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 12,
         .weight = 205,
         .description = COMPOUND_STRING(
-            "It keeps its eggs warm with heat from\n"
-            "fermenting leaves. It also uses leaves to\n"
-            "weave warm wrappings for Sewaddle by\n"
-            "using the silk secreted from its mouth."),
+            "They use silk and leaves to create\n"
+            "protective layers for their Sewaddle\n"
+            "and Swadloon. They are the pinnacle\n"
+            "of motherhood, raising all Pokémon\n"
+            "around them.\n"
+            "Do not be lulled into complacency\n"
+            "around wild Leavanny, however. Their\n"
+            "razorlike arms can cut through wood!"),
+        .habitat = COMPOUND_STRING(
+            "Families of Sewaddle, Swadloon,\n"
+            "and Leavanny can be found in dense\n"
+            "temperate forests. They often\n"
+            "come out during the day to absorb\n"
+            "light."
+        ),
         .pokemonScale = 282,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -3804,9 +3851,15 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(48, 64),
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 12),
-            ANIMCMD_FRAME(1, 45),
-            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPic = gMonBackPic_Leavanny,
