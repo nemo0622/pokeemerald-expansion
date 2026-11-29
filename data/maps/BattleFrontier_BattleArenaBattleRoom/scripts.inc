@@ -1,1260 +1,1260 @@
-# 1 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 1 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 2 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 2 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 @ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
-# 3 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 3 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 @ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_ARENA_BATTLE_PLAYER).
-# 4 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 4 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 @ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
-# 5 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 5 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 @ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by tower_setopponent.
-# 6 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 6 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_MapScripts::
-# 7 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 7 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleArenaBattleRoom_OnTransition
-# 8 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 8 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleArenaBattleRoom_OnFrame
-# 9 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 9 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleArenaBattleRoom_OnWarp
-# 10 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 10 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattleArenaBattleRoom_OnResume
-# 11 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 11 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.byte 0
-# 12 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 12 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 13 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 13 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_OnResume:
-# 14 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 14 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special OffsetCameraForBattle
-# 15 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 15 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	end
-# 16 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 16 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 17 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 17 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_OnTransition:
-# 18 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 18 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_settrainers
-# 19 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 19 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx
-# 20 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 20 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	end
-# 21 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 21 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 22 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 22 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfx::
-# 23 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 23 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	checkplayergender
-# 24 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 24 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, MALE, BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale
-# 25 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 25 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale
-# 26 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 26 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 27 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 27 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 28 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 28 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxMale::
-# 29 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 29 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GEN3_PLACEHOLDER
-# 30 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 30 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 31 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 31 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 32 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 32 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetPlayerGfxFemale::
-# 33 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 33 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_GEN3_PLACEHOLDER
-# 34 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 34 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 35 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 35 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 36 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 36 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_OnFrame:
-# 37 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 37 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom
-# 38 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 38 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.2byte 0
-# 39 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 39 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 40 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 40 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_EnterRoom::
-# 41 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 41 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	lockall
-# 42 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 42 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	showobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
-# 43 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 43 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter
-# 44 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 44 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 45 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 45 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_BATTLE_NUM
-# 46 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 46 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers
-# 47 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 47 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown
-# 48 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 48 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft
-# 49 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 49 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_TEMP_2, 1
-# 50 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 50 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_RECORD_DISABLED, TRUE
-# 51 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 51 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 52 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 52 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 53 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 53 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers::
-# 54 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 54 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	tower_setopponent
-# 55 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 55 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	addobject LOCALID_ARENA_BATTLE_OPPONENT
-# 56 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 56 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter
-# 57 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 57 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 58 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 58 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 59 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 59 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_BELLY_DRUM
-# 60 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 60 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 61 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 61 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 62 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 62 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward, MSGBOX_DEFAULT
-# 63 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 63 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 64 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 64 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward
-# 65 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 65 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 66 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 66 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 67 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 67 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_BELLY_DRUM
-# 68 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 68 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 69 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 69 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 70 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 70 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	arena_gettrainername
-# 71 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 71 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward, MSGBOX_DEFAULT
-# 72 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 72 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 73 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 73 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-# 74 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 74 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 75 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 75 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 76 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 76 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_BELLY_DRUM
-# 77 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 77 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 78 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 78 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 79 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 79 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin, MSGBOX_DEFAULT
-# 80 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 80 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 81 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 81 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward
-# 82 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 82 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-# 83 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 83 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 84 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 84 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	palace_getopponentintro
-# 85 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 85 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox gStringVar4, MSGBOX_DEFAULT
-# 86 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 86 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 87 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 87 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
-# 88 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 88 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 89 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 89 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent
-# 90 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 90 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner::
-# 91 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 91 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 92 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 92 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_1, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 93 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 93 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_2, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 94 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 94 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_3, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-# 95 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 95 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_4, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-# 96 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 96 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_SNORE
-# 97 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 97 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 98 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 98 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 99 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 99 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	arena_gettrainername
-# 100 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 100 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent, MSGBOX_DEFAULT
-# 101 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 101 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost::
-# 102 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 102 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
-# 103 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 103 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 8
-# 104 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 104 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitstate
-# 105 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 105 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 106 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 106 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedOpponent::
-# 107 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 107 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-# 108 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 108 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_BATTLE_NUM
-# 109 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 109 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	addvar VAR_RESULT, 1
-# 110 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 110 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
-# 111 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 111 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 112 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 112 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 7, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-# 113 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 113 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine
-# 114 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 114 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit
-# 115 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 115 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 116 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 116 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	removeobject LOCALID_ARENA_BATTLE_OPPONENT
-# 117 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 117 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown
-# 118 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 118 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft
-# 119 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 119 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 120 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 120 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored, MSGBOX_DEFAULT
-# 121 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 121 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special LoadPlayerParty
-# 122 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 122 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special SavePlayerParty
-# 123 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 123 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_setpartyorder FRONTIER_PARTY_SIZE
-# 124 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 124 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playfanfare MUS_HEAL
-# 125 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 125 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitfanfare
-# 126 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 126 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special HealPlayerParty
-# 127 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 127 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent::
-# 128 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 128 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_getbrainstatus
-# 129 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 129 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	copyvar VAR_TEMP_F, VAR_RESULT
-# 130 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 130 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext
-# 131 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 131 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_BATTLE_NUM
-# 132 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 132 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent
-# 133 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 133 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 2, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent
-# 134 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 134 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 3, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent
-# 135 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 135 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 4, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent
-# 136 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 136 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 5, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent
-# 137 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 137 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call_if_eq VAR_RESULT, 6, BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent
-# 138 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 138 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_EventScript_GetCantRecordBattle
-# 139 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 139 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord
-# 140 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 140 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoice 19, 4, MULTI_GO_ON_RECORD_REST_RETIRE, TRUE
-# 141 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 141 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 142 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 142 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge
-# 143 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 143 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle
-# 144 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 144 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-# 145 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 145 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 3, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-# 146 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 146 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 147 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 147 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 148 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 148 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponentNoRecord::
-# 149 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 149 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
-# 150 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 150 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 151 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 151 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge
-# 152 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 152 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-# 153 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 153 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-# 154 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 154 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 155 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 155 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 156 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 156 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle::
-# 157 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 157 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle
-# 158 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 158 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 159 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 159 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-# 160 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 160 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 161 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 161 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 162 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 162 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle
-# 163 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 163 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 164 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 164 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 165 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 165 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_RecordBattle::
-# 166 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 166 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_EventScript_SaveBattle
-# 167 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 167 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 168 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 168 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 169 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 169 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge::
-# 170 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 170 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown, MSGBOX_YESNO
-# 171 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 171 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 172 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 172 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case NO, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 173 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 173 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case YES, BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge
-# 174 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 174 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 175 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 175 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 176 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 176 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge::
-# 177 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 177 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
-# 178 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 178 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 179 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 179 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-# 180 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 180 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 181 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 181 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 182 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 182 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_WarpToLobbyLost
-# 183 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 183 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForOpponent
-# 184 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 184 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 185 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 185 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ContinueChallenge::
-# 186 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 186 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 187 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 187 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-# 188 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 188 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-# 189 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 189 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 190 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_AnnounceTrainers
-# 191 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitstate
-# 192 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 192 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon::
-# 193 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 193 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	delay 60
-# 194 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 194 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
-# 195 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 195 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	warp MAP_BATTLE_FRONTIER_BATTLE_ARENA_LOBBY, 7, 8
-# 196 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 196 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitstate
-# 197 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 197 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 198 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 198 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor2ndOpponent::
-# 199 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 199 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
-# 200 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 200 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 201 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 201 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 202 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 202 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 203 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 203 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor3rdOpponent::
-# 204 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 204 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
-# 205 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 205 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 206 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 206 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 207 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 207 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 208 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 208 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor4thOpponent::
-# 209 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 209 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent
-# 210 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 210 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 211 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 211 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 212 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 212 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 213 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 213 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor5thOpponent::
-# 214 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 214 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent
-# 215 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 215 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 216 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 216 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 217 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 217 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 218 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 218 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor6thOpponent::
-# 219 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 219 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent
-# 220 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 220 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 221 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 221 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 222 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 222 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 223 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 223 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_ReadyFor7thOpponent::
-# 224 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 224 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent
-# 225 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 225 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 226 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 226 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 227 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 227 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 228 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 228 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_PauseChallenge::
-# 229 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 229 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
-# 230 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 230 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 231 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 231 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	arena_save CHALLENGE_STATUS_PAUSED
-# 232 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 232 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_SAVE
-# 233 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 233 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 234 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 234 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 235 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 235 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_reset
-# 236 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 236 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	end
-# 237 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 237 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 238 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 238 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_TycoonUpNext::
-# 239 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 239 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_TEMP_2, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
-# 240 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 240 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon, MSGBOX_DEFAULT
-# 241 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 241 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_TEMP_2, 1
-# 242 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 242 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon::
-# 243 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 243 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon
-# 244 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 244 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 245 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 245 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_EventScript_GetCantRecordBattle
-# 246 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 246 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoonNoRecord
-# 247 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 247 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoice 19, 4, MULTI_GO_ON_RECORD_REST_RETIRE, TRUE
-# 248 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 248 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 249 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 249 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta
-# 250 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 250 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRecordBattle
-# 251 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 251 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-# 252 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 252 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 3, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-# 253 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 253 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
-# 254 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 254 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 255 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 255 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoonNoRecord::
-# 256 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 256 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
-# 257 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 257 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 258 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 258 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 0, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta
-# 259 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 259 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 1, BattleFrontier_BattleArenaBattleRoom_EventScript_AskPauseChallenge
-# 260 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 260 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case 2, BattleFrontier_BattleArenaBattleRoom_EventScript_AskRetireChallenge
-# 261 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 261 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleArenaBattleRoom_EventScript_AskReadyForTycoon
-# 262 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 262 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 263 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 263 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGreta::
-# 264 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 264 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_EventScript_SetBrainObjectGfx
-# 265 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 265 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-# 266 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 266 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ATTENDANT, BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight
-# 267 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 267 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 268 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 268 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 269 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 269 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_BELLY_DRUM
-# 270 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 270 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 271 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 271 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 272 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 272 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward, MSGBOX_DEFAULT
-# 273 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 273 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 274 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 274 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_PLAYER, BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong
-# 275 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 275 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 276 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 276 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 277 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 277 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_M_BELLY_DRUM
-# 278 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 278 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 279 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 279 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 280 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 280 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta, MSGBOX_DEFAULT
-# 281 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 281 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 282 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 282 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	addobject LOCALID_ARENA_BATTLE_OPPONENT
-# 283 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 283 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter
-# 284 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 284 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 285 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 285 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward
-# 286 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 286 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 287 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 287 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	switch VAR_TEMP_F
-# 288 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 288 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold
-# 289 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 289 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver
-# 290 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 290 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold
-# 291 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 291 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-# 292 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 292 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver
-# 293 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 293 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger, MSGBOX_DEFAULT
-# 294 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 294 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 295 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 295 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-# 296 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 296 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer
-# 297 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 297 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 298 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 298 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight, MSGBOX_DEFAULT
-# 299 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 299 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 300 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 300 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter
-# 301 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 301 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 302 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 302 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy, MSGBOX_DEFAULT
-# 303 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 303 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaSilver::
-# 304 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 304 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle, MSGBOX_DEFAULT
-# 305 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 305 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle
-# 306 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 306 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver
-# 307 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 307 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner
-# 308 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 308 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 309 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 309 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaSilver::
-# 310 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 310 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-# 311 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 311 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_getsymbols
-# 312 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 312 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-# 313 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 313 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong
-# 314 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 314 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 315 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 315 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll, MSGBOX_DEFAULT
-# 316 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 316 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playfanfare MUS_OBTAIN_SYMBOL
-# 317 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 317 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol
-# 318 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 318 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 319 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 319 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitfanfare
-# 320 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 320 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_givesymbol
-# 321 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 321 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime, MSGBOX_DEFAULT
-# 322 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 322 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-# 323 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 323 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 324 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 324 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_IntroGretaGold::
-# 325 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 325 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
-# 326 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 326 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_ne VAR_RESULT, FALSE, BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold
-# 327 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 327 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain, MSGBOX_DEFAULT
-# 328 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 328 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 329 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 329 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
-# 330 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 330 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer
-# 331 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 331 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 332 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 332 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady, MSGBOX_DEFAULT
-# 333 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 333 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 334 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 334 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter
-# 335 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 335 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 336 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 336 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort, MSGBOX_DEFAULT
-# 337 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 337 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_BattleGretaGold::
-# 338 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 338 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted, MSGBOX_DEFAULT
-# 339 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 339 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle
-# 340 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 340 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, 1, BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold
-# 341 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 341 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_DeclareOpponentWinner
-# 342 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 342 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 343 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 343 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DefeatedGretaGold::
-# 344 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 344 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner
-# 345 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 345 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_getsymbols
-# 346 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 346 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto_if_eq VAR_RESULT, 2, BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-# 347 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 347 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_OPPONENT, BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong
-# 348 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 348 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 349 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 349 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway, MSGBOX_DEFAULT
-# 350 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 350 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playfanfare MUS_OBTAIN_SYMBOL
-# 351 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 351 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	message BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine
-# 352 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 352 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmessage
-# 353 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 353 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitfanfare
-# 354 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 354 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_givesymbol
-# 355 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 355 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose, MSGBOX_DEFAULT
-# 356 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 356 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleArenaBattleRoom_EventScript_ReturnToLobbyWon
-# 357 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 357 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 358 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 358 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_StartArenaBattle::
-# 359 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 359 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin, MSGBOX_DEFAULT
-# 360 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 360 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
-# 361 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 361 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 362 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 362 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 363 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 363 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle::
-# 364 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 364 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 365 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 365 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_TEMP_2, 0
-# 366 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 366 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_set FRONTIER_DATA_RECORD_DISABLED, FALSE
-# 367 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 367 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special HealPlayerParty
-# 368 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 368 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	dofacilitytrainerbattle FACILITY_BATTLE_ARENA
-# 369 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 369 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitstate
-# 370 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 370 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_restorehelditems
-# 371 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 371 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	special HealPlayerParty
-# 372 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 372 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	frontier_resetsketch
-# 373 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 373 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 374 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 374 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 375 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 375 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_DeclarePlayerWinner::
-# 376 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 376 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_ANNOUNCER, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 377 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 377 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_1, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 378 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 378 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_2, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown
-# 379 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 379 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_3, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-# 380 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 380 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_ARENA_BATTLE_BLACK_BELT_4, BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp
-# 381 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 381 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	playse SE_BANG
-# 382 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 382 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitse
-# 383 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 383 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	waitmovement 0
-# 384 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 384 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer, MSGBOX_DEFAULT
-# 385 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 385 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	closemessage
-# 386 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 386 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_EventScript_IncrementWinStreak
-# 387 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 387 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	return
-# 388 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 388 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 389 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 389 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerEnter:
-# 390 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 390 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 391 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 391 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 392 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 392 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForwardLong:
-# 393 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 393 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 394 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 394 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerStepForward:
-# 395 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 395 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 396 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 396 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 397 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 397 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 398 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 398 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_PlayerWalkBackToLine:
-# 399 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 399 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 400 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 400 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 401 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 401 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_right
-# 402 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 402 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 403 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 403 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 404 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 404 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceLeft:
-# 405 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 405 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_up
-# 406 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 406 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 407 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 407 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 408 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 408 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight:
-# 409 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 409 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_right
-# 410 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 410 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 411 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 411 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 412 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 412 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_OpponentEnter:
-# 413 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 413 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 414 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 414 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 415 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 415 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForwardLong:
-# 416 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 416 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 417 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 417 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_OpponentStepForward:
-# 418 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 418 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_left
-# 419 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 419 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 420 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 420 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 421 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 421 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_GretaEnter:
-# 422 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 422 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_fast_left
-# 423 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 423 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_fast_left
-# 424 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 424 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_fast_left
-# 425 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 425 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_fast_left
-# 426 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 426 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_fast_left
-# 427 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 427 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 428 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 428 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 429 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 429 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_OpponentExit:
-# 430 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 430 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 431 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 431 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 432 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 432 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 433 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 433 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 434 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 434 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 435 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 435 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 436 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 436 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_right
-# 437 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 437 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 438 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 438 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 439 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 439 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceDown:
-# 440 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 440 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	disable_jump_landing_ground_effect
-# 441 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 441 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	jump_in_place_down
-# 442 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 442 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 443 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 443 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 444 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 444 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_JumpInPlaceUp:
-# 445 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 445 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	disable_jump_landing_ground_effect
-# 446 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 446 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	jump_in_place_up
-# 447 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 447 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 448 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 448 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 449 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 449 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceDown:
-# 450 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 450 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_down
-# 451 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 451 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 452 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 452 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 453 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 453 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 @ Unused, redundant
-# 454 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 454 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_WalkInPlaceRight2:
-# 455 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 455 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_right
-# 456 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 456 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 457 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 457 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 458 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 458 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_OnWarp:
-# 459 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 459 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects
-# 460 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 460 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.2byte 0
-# 461 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 461 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 462 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 462 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_EventScript_SetUpRoomObjects::
-# 463 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 463 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	hideobjectat LOCALID_ARENA_BATTLE_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_ARENA_BATTLE_ROOM
-# 464 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 464 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	removeobject LOCALID_ARENA_BATTLE_OPPONENT
-# 465 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 465 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	call BattleFrontier_BattleDomeBattleRoom_EventScript_SetPlayerGfx
-# 466 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 466 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeBattleRoom_Movement_SetInvisible
-# 467 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 467 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	setvar VAR_TEMP_1, 1
-# 468 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 468 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	end
-# 469 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 469 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 470 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 470 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_GretaLookAroundPlayer:
-# 471 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 471 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_down
-# 472 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 472 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_left
-# 473 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 473 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	delay_16
-# 474 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 474 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	delay_16
-# 475 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 475 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	delay_16
-# 476 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 476 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	delay_16
-# 477 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 477 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_up
-# 478 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 478 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_up
-# 479 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 479 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_left
-# 480 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 480 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 481 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 481 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 482 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 482 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Movement_GretaWalkBackToCenter:
-# 483 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 483 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_down
-# 484 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 484 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	walk_in_place_faster_left
-# 485 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 485 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	step_end
-# 486 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 486 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 487 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 487 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward:
-# 488 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 488 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: TRAINER {PLAYER}!\n"
-# 489 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 489 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Step forward, please!$"
-# 490 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 490 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 491 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 491 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward:
-# 492 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 492 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: TRAINER {STR_VAR_1}!\n"
-# 493 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 493 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Step forward, please!$"
-# 494 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 494 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 495 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 495 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin:
-# 496 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 496 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: Set KO Tourney!\n"
-# 497 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 497 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Begin!$"
-# 498 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 498 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 499 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 499 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer:
-# 500 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 500 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: The winner is {PLAYER}!$"
-# 501 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 501 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 502 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 502 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent:
-# 503 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 503 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: The winner is {STR_VAR_1}!$"
-# 504 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 504 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 505 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 505 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored:
-# 506 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 506 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Your POKéMON will be restored to\n"
-# 507 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 507 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "full health.$"
-# 508 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 508 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 509 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 509 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent:
-# 510 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 510 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your second opponent!\n"
-# 511 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 511 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 512 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 512 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 513 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 513 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent:
-# 514 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 514 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your third opponent!\n"
-# 515 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 515 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 516 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 516 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 517 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 517 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent:
-# 518 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 518 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your fourth opponent!\n"
-# 519 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 519 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 520 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 520 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 521 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 521 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent:
-# 522 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 522 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your fifth opponent!\n"
-# 523 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 523 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 524 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 524 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 525 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 525 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent:
-# 526 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 526 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your sixth opponent!\n"
-# 527 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 527 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 528 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 528 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 529 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 529 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent:
-# 530 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 530 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Next up, your seventh opponent!\n"
-# 531 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 531 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you ready to move on?$"
-# 532 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 532 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 533 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 533 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown:
-# 534 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 534 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Would you like to save the game and\n"
-# 535 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 535 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "shut down now?$"
-# 536 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 536 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 537 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 537 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge:
-# 538 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 538 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Would you like to retire from your\n"
-# 539 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 539 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Set KO Tourney challenge?$"
-# 540 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 540 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 541 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 541 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait:
-# 542 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 542 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I am saving your game data.\n"
-# 543 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 543 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Please wait.$"
-# 544 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 544 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 545 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 545 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle:
-# 546 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 546 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Would you like to record your last\n"
-# 547 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 547 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "battle on your FRONTIER PASS?$"
-# 548 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 548 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 549 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 549 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon:
-# 550 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 550 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "My dear challenger!\p"
-# 551 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 551 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Your skill level is truly astounding!\p"
-# 552 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 552 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "We now would like you to face our\n"
-# 553 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 553 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "leader, the ARENA TYCOON!$"
-# 554 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 554 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 555 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 555 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon:
-# 556 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 556 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "A battle with the ARENA TYCOON!\n"
-# 557 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 557 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you prepared?$"
-# 558 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 558 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 559 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 559 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta:
-# 560 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 560 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "REFEREE: The ARENA TYCOON!\n"
-# 561 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 561 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Make way for GRETA!$"
-# 562 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 562 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 563 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 563 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger:
-# 564 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 564 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "GRETA: Hey!\n"
-# 565 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 565 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Howdy!\p"
-# 566 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 566 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "…Wait, are you the challenger?$"
-# 567 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 567 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 568 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 568 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight:
-# 569 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 569 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Is that right? Hmm…\n"
-# 570 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 570 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Hmhm…$"
-# 571 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 571 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 572 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 572 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy:
-# 573 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 573 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I don't know how to say it, but…\n"
-# 574 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 574 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "To put it bluntly, you look pretty weak.\l"
-# 575 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 575 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Are you sure you're up for me?\p"
-# 576 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 576 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Hmm…\p"
-# 577 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 577 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Well, all right!\n"
-# 578 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 578 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "We'll take things easy to start with!$"
-# 579 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 579 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 580 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 580 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle:
-# 581 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 581 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Okay! Let's see you ignite my passion\n"
-# 582 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 582 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "for battle!$"
-# 583 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 583 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 584 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 584 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll:
-# 585 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 585 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "GRETA: Ow, wait a second!\n"
-# 586 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 586 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "You are tough after all!\p"
-# 587 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 587 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I like you!\n"
-# 588 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 588 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Let's see your FRONTIER PASS.$"
-# 589 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 589 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 590 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 590 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol:
-# 591 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 591 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "The Guts Symbol was embossed on\n"
-# 592 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 592 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "the FRONTIER PASS!$"
-# 593 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 593 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 594 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 594 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime:
-# 595 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 595 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Hmm…\p"
-# 596 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 596 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "It's going to be fun the next time!\n"
-# 597 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 597 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I'm looking forward to it!$"
-# 598 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 598 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 599 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 599 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain:
-# 600 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 600 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "GRETA: Hey! Howdy!\n"
-# 601 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 601 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "You finally won your way up to me!\p"
-# 602 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 602 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I was getting worried waiting for you!\n"
-# 603 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 603 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I was really looking forward to seeing\l"
-# 604 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 604 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "you again!$"
-# 605 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 605 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 606 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 606 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady:
-# 607 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 607 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "… … …\n"
-# 608 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 608 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "So, are you ready?$"
-# 609 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 609 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 610 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 610 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort:
-# 611 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 611 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "I won't allow a halfhearted effort!\n"
-# 612 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 612 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Be ready for a thrashing!$"
-# 613 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 613 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 614 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 614 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted:
-# 615 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 615 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Come on, REFEREE!\n"
-# 616 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 616 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Let's get this started!$"
-# 617 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 617 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 618 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 618 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway:
-# 619 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 619 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "GRETA: Gaaah! Blown away!\n"
-# 620 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 620 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Let's see your FRONTIER PASS!$"
-# 621 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 621 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 622 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 622 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine:
-# 623 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 623 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "The Guts Symbol took on\n"
-# 624 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 624 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "a golden shine!$"
-# 625 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 625 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 
-# 626 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 626 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose:
-# 627 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 627 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Arrrgh!\n"
-# 628 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 628 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "This is so infuriating!\p"
-# 629 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 629 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "If we ever battle again, I won't lose!\n"
-# 630 "data//maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
+# 630 "data/maps/BattleFrontier_BattleArenaBattleRoom/scripts.pory"
 	.string "Don't you forget it! Bye-bye!$"
