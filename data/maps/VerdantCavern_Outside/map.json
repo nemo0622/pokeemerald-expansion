@@ -93,6 +93,13 @@
       "elevation": 0,
       "dest_map": "MAP_VERDANT_CAVERN_POKEMON_CENTER",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 19,
+      "elevation": 0,
+      "dest_map": "MAP_VERDANT_CAVERN_INSIDE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -140,6 +147,15 @@
       "var": "FLAG_GOT_NORMAL_Z_CRYSTAL",
       "var_value": "0",
       "script": "VerdantCavern_Outside_TrialRoadblock"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 18,
+      "elevation": 0,
+      "var": "FLAG_TEMP_E",
+      "var_value": "0",
+      "script": "VerdantCavern_Outside_EnterCavernTrigger"
     }
   ],
   "bg_events": []

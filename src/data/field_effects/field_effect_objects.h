@@ -49,6 +49,15 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_BallLight = {
     .callback = UpdateLightSprite,
 };
 
+const struct SpriteTemplate gFieldEffectObjectTemplate_BallPermLight = {
+    .tileTag = OBJ_EVENT_PAL_TAG_LIGHT,
+    .paletteTag = OBJ_EVENT_PAL_TAG_LIGHT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = gFieldEffectObjectPicTable_BallLight,
+    .callback = UpdatePermLightSprite,
+};
+
 const struct SpriteTemplate gFieldEffectObjectTemplate_PokeCenterLight = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NEON_LIGHT,
@@ -69,6 +78,7 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_MartLight = {
 
 const struct SpriteTemplate *const gFieldEffectLightTemplates[] = {
     &gFieldEffectObjectTemplate_BallLight,
+    &gFieldEffectObjectTemplate_BallPermLight,
     &gFieldEffectObjectTemplate_PokeCenterLight,
     &gFieldEffectObjectTemplate_MartLight,
 };

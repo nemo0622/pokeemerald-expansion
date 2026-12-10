@@ -2788,6 +2788,61 @@ void UpdateLightSprite(struct Sprite *sprite)
     Weather_SetBlendCoeffs(7, BASE_SHADOW_INTENSITY);
 }
 
+// Sprite callback for PERMANENT light sprites! These do not disable during the day
+// Good for Z-Crystals, underground torches, etc.
+// Done by setting light sprite object's Trainer Id to 1!
+void UpdatePermLightSprite(struct Sprite *sprite)
+{
+    s16 left =   gSaveBlock1Ptr->pos.x - 2;
+    s16 right =  gSaveBlock1Ptr->pos.x + 17;
+    s16 top =    gSaveBlock1Ptr->pos.y;
+    s16 bottom = gSaveBlock1Ptr->pos.y + 15;
+    s16 x = sprite->sLightXPos;
+    s16 y = sprite->sLightYPos;
+    u16 sheetTileStart;
+    u32 paletteNum;
+    if (!(x >= left && x <= right && y >= top && y <= bottom))
+    {
+        sheetTileStart = sprite->sheetTileStart;
+        paletteNum = sprite->oam.paletteNum;
+        DestroySprite(sprite);
+        FieldEffectFreeTilesIfUnused(sheetTileStart);
+        FieldEffectFreePaletteIfUnused(paletteNum);
+        Weather_SetBlendCoeffs(7, BASE_SHADOW_INTENSITY); // TODO: Restore original blend coeffs at dawn
+        return;
+    }
+
+    if(FlagGet(FLAG_TEMP_HIDE_PERM_LIGHT))
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
+
+    if (sprite->sLightType == LIGHT_TYPE_PERM_BALL)
+    {
+        if (gPaletteFade.active) // if palette fade is active, don't flicker since the timer won't be updated
+        {
+            sprite->invisible = FALSE;
+        }
+        else if (gPlayerAvatar.tileTransitionState)
+        {
+            sprite->invisible = FALSE;
+            if (GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == OBJ_EVENT_PAL_TAG_LIGHT_2)
+                LoadSpritePaletteInSlot(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)], sprite->oam.paletteNum);
+        }
+        else if ((sprite->invisible = gTimeUpdateCounter & 1))
+        {
+            sprite->invisible = FALSE;
+            if (GetSpritePaletteTagByPaletteNum(sprite->oam.paletteNum) == OBJ_EVENT_PAL_TAG_LIGHT_2)
+                LoadSpritePaletteInSlot(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(OBJ_EVENT_PAL_TAG_LIGHT)], sprite->oam.paletteNum);
+        }
+    } else {
+        sprite->invisible = FALSE;
+    }
+    // Note: Don't set window registers during hardware fade!
+    Weather_SetBlendCoeffs(7, BASE_SHADOW_INTENSITY);
+}
+
 // Spawn a light at a map coordinate
 static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
 {
@@ -2797,7 +2852,7 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
     for (i = 0; i < MAX_SPRITES; i++)
     {
         sprite = &gSprites[i];
-        if (sprite->inUse && sprite->callback == UpdateLightSprite && sprite->sLightXPos == x && sprite->sLightYPos == y)
+        if (sprite->inUse && (sprite->callback == UpdateLightSprite || sprite->callback == UpdatePermLightSprite) && sprite->sLightXPos == x && sprite->sLightYPos == y)
             return;
     }
     lightType = min(lightType, ARRAY_COUNT(gFieldEffectLightTemplates) - 1); // bounds checking
@@ -2819,6 +2874,7 @@ static void SpawnLightSprite(s16 x, s16 y, s16 camX, s16 camY, u32 lightType)
     {
     default:
     case LIGHT_TYPE_BALL:
+    case LIGHT_TYPE_PERM_BALL:
         sprite->centerToCornerVecX = -(32 >> 1);
         sprite->centerToCornerVecY = -(32 >> 1);
         sprite->oam.priority = 1;
@@ -2900,7 +2956,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 
             if (top <= npcY && bottom >= npcY && left <= npcX && right >= npcX && !FlagGet(template->flagId))
             {
-                if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)
+                if (template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE && !FlagGet(template->flagId))
                     SpawnLightSprite(npcX, npcY, cameraX, cameraY, template->trainerRange_berryTreeId); // light sprite instead
                 else
                     TrySpawnObjectEventTemplate(template, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, cameraX, cameraY);
@@ -7790,33 +7846,6 @@ static void ObjectEventSetPokeballGfx(struct ObjectEvent *objEvent)
 #define sDuration   data[3]
 #define sSpeedFlip  data[6]
 
-bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
-{
-    enum Direction direction = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
-    u16 graphicsId = objectEvent->graphicsId;
-    objectEvent->invisible = FALSE;
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
-    {
-        // If player is dashing, the pokemon must come out faster
-        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetJumpSpecialDirectionAnimNum(direction));
-        sprite->sDuration = 8;
-        sprite->sSpeedFlip = 0; // fast speed
-    }
-    else
-    {
-        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFastestAnimNum(direction));
-        sprite->sDuration = 16;
-        sprite->sSpeedFlip = 1; // normal speed
-    }
-    // If mon's right-facing sprite is h-flipped, we need to use a different affine anim
-    if (direction == DIR_EAST && sprite->anims[ANIM_STD_FACE_EAST]->frame.hFlip)
-        sprite->sSpeedFlip |= 1 << 4;
-    ObjectEventSetPokeballGfx(objectEvent);
-    objectEvent->graphicsId = graphicsId;
-    objectEvent->inanimate = FALSE;
-    return MovementAction_ExitPokeball_Step1(objectEvent, sprite);
-}
-
 static const union AffineAnimCmd sAffineAnim_PokeballExit[] =
 {
     AFFINEANIMCMD_FRAME(0x40, 0x100, 0, 0),
@@ -7861,10 +7890,58 @@ static const union AffineAnimCmd *const sAffineAnims_PokeballFollower[] =
     sAffineAnim_PokeballEnterEast,
 };
 
+bool8 MovementAction_ExitPokeball_OneStep(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+    direction = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
+    u16 graphicsId = objectEvent->graphicsId;
+    objectEvent->invisible = FALSE;
+    objectEvent->inanimate = FALSE;
+    
+    sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+    FollowerSetGraphics(objectEvent, OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+    // StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFastestAnimNum(direction));
+    sprite->sActionFuncId = 2;
+    sprite->animCmdIndex = 0;
+    sprite->animPaused = TRUE;
+    return TRUE;
+}
+
+bool8 MovementAction_ExitPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    enum Direction direction;
+    if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
+        direction = gObjectEvents[gPlayerAvatar.objectEventId].facingDirection;
+    else
+        direction = objectEvent->facingDirection;
+    u16 graphicsId = objectEvent->graphicsId;
+    objectEvent->invisible = FALSE;
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_DASH))
+    {
+        // If player is dashing, the Pokémon must come out faster
+        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetJumpSpecialDirectionAnimNum(direction));
+        sprite->sDuration = 8;
+        sprite->sSpeedFlip = 0; // fast speed
+    }
+    else
+    {
+        StartSpriteAnimInDirection(objectEvent, sprite, direction, GetMoveDirectionFastestAnimNum(direction));
+        sprite->sDuration = 16;
+        sprite->sSpeedFlip = 1; // normal speed
+    }
+    // If mon's right-facing sprite is h-flipped, we need to use a different affine anim
+    if (direction == DIR_EAST && sprite->anims[ANIM_STD_FACE_EAST]->frame.hFlip)
+        sprite->sSpeedFlip |= 1 << 4;
+    // ObjectEventSetPokeballGfx(objectEvent);
+    objectEvent->graphicsId = graphicsId;
+    objectEvent->inanimate = FALSE;
+    return MovementAction_ExitPokeball_Step1(objectEvent, sprite);
+}
+
 bool8 MovementAction_ExitPokeball_Step1(struct ObjectEvent *objectEvent, struct Sprite *sprite)
 {
     // for different speeds, anim steps occur on different frame #s
-    u32 animStepFrame = (sprite->sSpeedFlip & 1) ? 7 : 3; // 0 -> 3, 1 -> 7
+    u32 animStepFrame = (sprite->sSpeedFlip & 1) ? 16 : 8; // 0 -> 3, 1 -> 7 (originally `? 7 : 3;`)
     if (--sprite->sDuration == 0)
     {
         sprite->sActionFuncId = 2;
@@ -7895,6 +7972,18 @@ bool8 MovementAction_ExitPokeball_Step1(struct ObjectEvent *objectEvent, struct 
         FollowerSetGraphics(objectEvent, OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
     }
     return FALSE;
+}
+
+bool8 MovementAction_EnterPokeball_OneStep(struct ObjectEvent *objectEvent, struct Sprite *sprite)
+{
+    EndFollowerTransformEffect(objectEvent, sprite);
+
+    FollowerSetGraphics(objectEvent, OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+    objectEvent->invisible = TRUE;
+    sprite->sTypeFuncId = 0;
+    sprite->sSpeedFlip = 0;
+    sprite->animPaused = TRUE;
+    return TRUE;
 }
 
 bool8 MovementAction_EnterPokeball_Step0(struct ObjectEvent *objectEvent, struct Sprite *sprite)

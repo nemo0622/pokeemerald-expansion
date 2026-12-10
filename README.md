@@ -33,11 +33,13 @@ Tiles:
 - Zaebucca, Anima_Nel, and Arex's Asset Packs (all purchased on itch.io) are responsible for the majority of tiles seen in Alolan Seaglass - Huge credit goes to them, please go purchase their tile packs and other artwork to support them!
 - Oomer (TeamAquaAssetRepo): Pyukumuku Aquarium
 
+Overworld Sprites:
+- Pokémon Inclement Emerald (From TeamAquasAssetRepo): Sparkling item
+
 Pokémon & In-Battle Trainer Sprites:
 - Individual Pokémon sprite credits are available in other documentation files
     - Special shoutout to SageDeoxys for their INCREDIBLE sprites and animations, without which my projects would be impossible, and to Egg3ggEgg for the wonderful commissions they completed for this game!
 - BronzeSwagger: Professor Burnet
-
 
 UI Sprites:
 - Zezitra: Alolan Region Map
@@ -56,6 +58,8 @@ Other:
     - Explanation: This is a chopped solution to the UI running out of memory lol, but most people probably won't run into this
 - Pokédex: Orange Pokémon selection outline upper-right corner occasionally vanishes
     - Explanation: This only seems to occur on the last entry in Pokédex lists, and only when it ends partway through a row. Lowkey, if all dexes just have the right number of Pokémon this can be avoided lol #NowItsAFeature
+- Following Pokémon: Immediately appear and disappear instead of smoothly moving in and out of a Poké Ball
+    - Explanation: This is an intentional workaround for a few buggy frames caused by MovementAction_EnterPokeball_StepX and MovementAction_ExitPokeball_X, which I have replaced with MovementAction_EnterPokeball_OneStep and MovementAction_ExitPokeball_OneStep functions. I kinda think it adds to the GBC-like charm though lol
 
 
 # Code Stuff lol

@@ -73,3 +73,81 @@ script VerdantCavern_Outside_NPC_TrialGuide
     release
     end
 }
+
+script VerdantCavern_Outside_EnterCavernTrigger
+{
+    lockall
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+    waitmovement(0)
+    applymovement(5, moves(walk_in_place_right * 2, step_end))
+    waitmovement(0)
+
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        setspeaker("Trial Guide")
+        msgbox(format("Alola, Trainer! Those who have completed this Trial are always welcome to return.\pPlease remember to respect these sacred grounds. Take care!"))
+        closemessage
+        applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
+        waitmovement(0)
+        // Reset Trial-related flags!
+        clearflag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE)
+        setflag(FLAG_TRIAL_VC_HIDE_TOTEM)
+        setflag(FLAG_TRIAL_VC_DEN_3_HIDE_TEAM_SKULL)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+
+        warpcontinuescript(MAP_VERDANT_CAVERN_INSIDE, 10, 1, VerdantCavern_Inside_EnterTrialScript)
+        releaseall
+        end
+    }
+
+    setspeaker("Trial Guide")
+    msgbox(format("Hold on!\pThis is the entrance to {COLOR GREEN}Verdant Cavern{COLOR DARK_GRAY}, home to Ilima's Trial. Once you enter, you {COLOR RED}cannot leave without resetting the Trial{COLOR DARK_GRAY}."))
+    closemessage
+    setspeaker("Trial Guide")
+    msgbox(format("Are you ready to begin Ilima's Trial?"), MSGBOX_YESNO)
+    closemessage
+    if(var(VAR_RESULT) == FALSE)
+    {
+        applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+        waitmovement(0)
+        releaseall
+        end
+    }
+    else
+    {
+
+        special(CalculatePlayerLivingPartyCount)
+        if(var(VAR_RESULT) < 2)
+        {
+            emote(5, EMOTE_EXCLAM)
+            delay(15)
+            setspeaker("Trial Guide")
+            msgbox(format("Hmm... It looks like you don't have many Pokémon ready for battle.\p{COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY}, the strongest Pokémon in Trial areas, always have a pack of Pokémon around them. Come back with {COLOR GREEN}at least 2 Pokémon{COLOR DARK_GRAY} ready for battle."))
+            closemessage
+            applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+            waitmovement(0)
+            releaseall
+            end
+        }
+
+        applymovement(LOCALID_PLAYER, Common_Movement_WalkDown)
+        waitmovement(0)
+
+        // Reset Trial-related flags!
+        if(!flag(FLAG_GOT_NORMAL_Z_CRYSTAL)) // Leaves trial as complete after Z-Crystal obtained
+        {
+            clearflag(FLAG_TRIAL_VC_COMPLETE_DEN_1)
+            clearflag(FLAG_TRIAL_VC_COMPLETE_DEN_2)
+            clearflag(FLAG_TRIAL_VC_COMPLETE_DEN_3)
+        }
+        clearflag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE)
+        setflag(FLAG_TRIAL_VC_HIDE_TOTEM)
+        setflag(FLAG_TRIAL_VC_DEN_3_HIDE_TEAM_SKULL)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+
+        warpcontinuescript(MAP_VERDANT_CAVERN_INSIDE, 10, 1, VerdantCavern_Inside_EnterTrialScript)
+    }
+    releaseall
+    end
+}
+

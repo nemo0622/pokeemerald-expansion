@@ -243,6 +243,8 @@ static const u8 sText_AZ[] = _(" A-Z");
 ///////////////////////////////////////////////////////////////////////////////
 //////////////////////BEGIN SUBQUEST CUSTOMIZATION/////////////////////////////
 
+#define COMPLETE_SUBQUEST_FLAG(qid) 	 FLAG_COMPLETE_SUBQUEST_##qid
+
 bool8 IsSubquestCompletedState(s32 questId)
 {
 	// Old code, doesn't seem to work lowkey
@@ -260,81 +262,34 @@ bool8 IsSubquestCompletedState(s32 questId)
 	// MUST BE UPDATED WITH EVERY NEW SUBQUEST
 	switch (questId)
 	{
-		case 0:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_00);
-			break;
-		case 1:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_01);
-			break;
-		case 2:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_02);
-			break;
-		case 3:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_03);
-			break;
-		case 4:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_04);
-			break;
-		case 5:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_05);
-			break;
-		case 6:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_06);
-			break;
-		case 7:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_07);
-			break;
-		case 8:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_08);
-			break;
-		case 9:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_09);
-			break;
-		case 10:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_10);
-			break;
-		case 11:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_11);
-			break;
-		case 12:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_12);
-			break;
-		case 13:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_13);
-			break;
-		case 14:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_14);
-			break;
-		case 15:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_15);
-			break;
-		case 16:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_16);
-			break;
-		case 17:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_17);
-			break;
-		case 18:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_18);
-			break;
-		case 19:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_19);
-			break;
-		case 20:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_20);
-			break;
-		case 21:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_21);
-			break;
-		case 22:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_22);
-			break;
-		case 23:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_23);
-			break;
-		case 24:
-			return FlagGet(FLAG_COMPLETE_SUBQUEST_24);
-			break;
+		case 0: return FlagGet(COMPLETE_SUBQUEST_FLAG(00)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_1
+		case 1: return FlagGet(COMPLETE_SUBQUEST_FLAG(01)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_2
+		case 2: return FlagGet(COMPLETE_SUBQUEST_FLAG(02)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_3
+		case 3: return FlagGet(COMPLETE_SUBQUEST_FLAG(03)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_4
+		case 4: return FlagGet(COMPLETE_SUBQUEST_FLAG(04)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_5
+		case 5: return FlagGet(COMPLETE_SUBQUEST_FLAG(05)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_6
+
+		case 6: return FlagGet(COMPLETE_SUBQUEST_FLAG(06)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_1
+		case 7: return FlagGet(COMPLETE_SUBQUEST_FLAG(07)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_2
+		case 8: return FlagGet(COMPLETE_SUBQUEST_FLAG(08)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_3
+		case 9: return FlagGet(COMPLETE_SUBQUEST_FLAG(09)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_4
+		case 10: return FlagGet(COMPLETE_SUBQUEST_FLAG(10)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_5
+		case 11: return FlagGet(COMPLETE_SUBQUEST_FLAG(11)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_6
+		case 12: return FlagGet(COMPLETE_SUBQUEST_FLAG(12)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_7
+		case 13: return FlagGet(COMPLETE_SUBQUEST_FLAG(13)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_8
+		case 14: return FlagGet(COMPLETE_SUBQUEST_FLAG(14)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_9
+		case 15: return FlagGet(COMPLETE_SUBQUEST_FLAG(15)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_10
+		case 16: return FlagGet(COMPLETE_SUBQUEST_FLAG(16)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_11
+		case 17: return FlagGet(COMPLETE_SUBQUEST_FLAG(17)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_12
+
+		case 18: return FlagGet(COMPLETE_SUBQUEST_FLAG(18)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_1
+		case 19: return FlagGet(COMPLETE_SUBQUEST_FLAG(19)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_2
+		case 20: return FlagGet(COMPLETE_SUBQUEST_FLAG(20)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_3
+		case 21: return FlagGet(COMPLETE_SUBQUEST_FLAG(21)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_4
+
+		case 22: return FlagGet(COMPLETE_SUBQUEST_FLAG(22)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_1
+		case 23: return FlagGet(COMPLETE_SUBQUEST_FLAG(23)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_2
+		case 24: return FlagGet(COMPLETE_SUBQUEST_FLAG(24)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_3
 	}
 
 	return FALSE; // testing
@@ -352,6 +307,7 @@ bool8 IsSubquestActuallyComplete(s32 questId)
 
 	switch (questId)
 	{
+		// "Welcome to Alola" (QUEST_WELCOME_TO_ALOLA)
 		case 0: // Subquest 1: Find Samson Oak in Iki Town
 			if(FlagGet(FLAG_HIDE_STARTERS_ROUTE_01))
 				return TRUE;
@@ -376,12 +332,44 @@ bool8 IsSubquestActuallyComplete(s32 questId)
 			if(FlagGet(FLAG_HIDE_TAUROS_ALOLA_LEO))
 				return TRUE;
 			break;
-		case 22: // Subquest 22: Find Captain Ilima
+
+		// "Island Challenge" (QUEST_ISLAND_CHALLENGE)
+		case 6: // Subquest 1: Complete Ilima's Trial
+			if(FlagGet(FLAG_GOT_NORMAL_Z_CRYSTAL)) return TRUE; break;
+		case 7: // Subquest 2: Complete Hala's Grand Trial
+			if(FlagGet(FLAG_GOT_FIGHTING_Z_CRYSTAL)) return TRUE; break;
+		case 8: // Subquest 3: Complete Lana's Trial
+			if(FlagGet(FLAG_GOT_WATER_Z_CRYSTAL)) return TRUE; break;
+		case 9: // Subquest 4: Complete Kiawe's Trial
+			if(FlagGet(FLAG_GOT_FIRE_Z_CRYSTAL)) return TRUE; break;
+		case 10: // Subquest 5: Complete Mallow's Trial
+			if(FlagGet(FLAG_GOT_GRASS_Z_CRYSTAL)) return TRUE; break;
+		case 11: // Subquest 6: Complete Olivia's Grand Trial
+			if(FlagGet(FLAG_GOT_ROCK_Z_CRYSTAL)) return TRUE; break;
+		case 12: // Subquest 7: Complete Sophocles' Trial
+			if(FlagGet(FLAG_GOT_ELECTRIC_Z_CRYSTAL)) return TRUE; break;
+		case 13: // Subquest 8: Complete Acerola's Trial
+			if(FlagGet(FLAG_GOT_GHOST_Z_CRYSTAL)) return TRUE; break;
+		case 14: // Subquest 9: Complete Nanu's Grand Trial
+			if(FlagGet(FLAG_GOT_DARK_Z_CRYSTAL)) return TRUE; break;
+		case 15: // Subquest 10: Complete Ryuki's Trial
+			if(FlagGet(FLAG_GOT_DRAGON_Z_CRYSTAL)) return TRUE; break;
+		case 16: // Subquest 11: Complete Mina's Trial
+			if(FlagGet(FLAG_GOT_FAIRY_Z_CRYSTAL)) return TRUE; break;
+		case 17: // Subquest 12: Complete Hapu's Grand Trial
+			if(FlagGet(FLAG_GOT_GROUND_Z_CRYSTAL)) return TRUE; break;
+
+		// "Ilima's Trial" (QUEST_TRIAL_ILIMA)
+		case 22: // Subquest 1: Find Captain Ilima
 			if(FlagGet(FLAG_MET_ILIMA_HAUOLI))
 				return TRUE;
 			break;
-		case 23: // Subquest 23: Fight Ilima
+		case 23: // Subquest 2: Fight Ilima
 			if(FlagGet(FLAG_HIDE_ILIMA_HAUOLI))
+				return TRUE;
+			break;
+		case 24: // Subquest 3: Complete Ilima's Trial
+			if(FlagGet(FLAG_GOT_NORMAL_Z_CRYSTAL))
 				return TRUE;
 			break;
 	}
@@ -1785,81 +1773,34 @@ u8 QuestMenu_GetSetSubquestState(u8 quest, u8 caseId, u8 childQuest)
 	{
 		switch (childQuest)
 		{
-			case 0:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_00);
-				break;
-			case 1:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_01);
-				break;
-			case 2:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_02);
-				break;
-			case 3:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_03);
-				break;
-			case 4:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_04);
-				break;
-			case 5:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_05);
-				break;
-			case 6:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_06);
-				break;
-			case 7:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_07);
-				break;
-			case 8:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_08);
-				break;
-			case 9:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_09);
-				break;
-			case 10:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_10);
-				break;
-			case 11:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_11);
-				break;
-			case 12:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_12);
-				break;
-			case 13:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_13);
-				break;
-			case 14:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_14);
-				break;
-			case 15:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_15);
-				break;
-			case 16:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_16);
-				break;
-			case 17:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_17);
-				break;
-			case 18:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_18);
-				break;
-			case 19:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_19);
-				break;
-			case 20:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_20);
-				break;
-			case 21:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_21);
-				break;
-			case 22:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_22);
-				break;
-			case 23:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_23);
-				break;
-			case 24:
-				FlagSet(FLAG_COMPLETE_SUBQUEST_24);
-				break;
+			case 0: return FlagSet(COMPLETE_SUBQUEST_FLAG(00)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_1
+			case 1: return FlagSet(COMPLETE_SUBQUEST_FLAG(01)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_2
+			case 2: return FlagSet(COMPLETE_SUBQUEST_FLAG(02)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_3
+			case 3: return FlagSet(COMPLETE_SUBQUEST_FLAG(03)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_4
+			case 4: return FlagSet(COMPLETE_SUBQUEST_FLAG(04)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_5
+			case 5: return FlagSet(COMPLETE_SUBQUEST_FLAG(05)); break;			// QUEST_WELCOME_TO_ALOLA_SUBQUEST_6
+			
+			case 6: return FlagSet(COMPLETE_SUBQUEST_FLAG(06)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_1
+			case 7: return FlagSet(COMPLETE_SUBQUEST_FLAG(07)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_2
+			case 8: return FlagSet(COMPLETE_SUBQUEST_FLAG(08)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_3
+			case 9: return FlagSet(COMPLETE_SUBQUEST_FLAG(09)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_4
+			case 10: return FlagSet(COMPLETE_SUBQUEST_FLAG(10)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_5
+			case 11: return FlagSet(COMPLETE_SUBQUEST_FLAG(11)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_6
+			case 12: return FlagSet(COMPLETE_SUBQUEST_FLAG(12)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_7
+			case 13: return FlagSet(COMPLETE_SUBQUEST_FLAG(13)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_8
+			case 14: return FlagSet(COMPLETE_SUBQUEST_FLAG(14)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_9
+			case 15: return FlagSet(COMPLETE_SUBQUEST_FLAG(15)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_10
+			case 16: return FlagSet(COMPLETE_SUBQUEST_FLAG(16)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_11
+			case 17: return FlagSet(COMPLETE_SUBQUEST_FLAG(17)); break;			// QUEST_ISLAND_CHALLENGE_SUBQUEST_12
+
+			case 18: return FlagSet(COMPLETE_SUBQUEST_FLAG(18)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_1
+			case 19: return FlagSet(COMPLETE_SUBQUEST_FLAG(19)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_2
+			case 20: return FlagSet(COMPLETE_SUBQUEST_FLAG(20)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_3
+			case 21: return FlagSet(COMPLETE_SUBQUEST_FLAG(21)); break;			// QUEST_DEX_COMPLETION_SUBQUEST_4
+
+			case 22: return FlagSet(COMPLETE_SUBQUEST_FLAG(22)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_1
+			case 23: return FlagSet(COMPLETE_SUBQUEST_FLAG(23)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_2
+			case 24: return FlagSet(COMPLETE_SUBQUEST_FLAG(24)); break;			// QUEST_TRIAL_ILIMA_SUBQUEST_3
 		}
 		return 1;
 	}
@@ -2324,7 +2265,7 @@ void PrintQuestFlavorText(s32 questId)
 	{
 		QuestMenu_AddTextPrinterParameterized(1, FONT_SMALL, sText_SubquestCompleteLine, GetStringCenterAlignXOffset(FONT_SMALL, sText_SubquestCompleteLine, WindowWidthPx(1)), 50, 5, 0, 0, 4);
 	}
-	else if(!IsSubquestMode() && questId < MAJOR_QUEST_COUNT && QuestMenu_GetSetQuestState(questId, FLAG_GET_COMPLETED))
+	else if(!IsSubquestMode() && /* questId < MAJOR_QUEST_COUNT && */ QuestMenu_GetSetQuestState(questId, FLAG_GET_COMPLETED))
 	{
 		QuestMenu_AddTextPrinterParameterized(1, FONT_SMALL, sText_QuestCompleteLine, GetStringCenterAlignXOffset(FONT_SMALL, sText_QuestCompleteLine, WindowWidthPx(1)), 50, 5, 0, 0, 4);
 	}

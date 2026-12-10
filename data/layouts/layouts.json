@@ -9657,8 +9657,8 @@
     {
       "id": "LAYOUT_VERDANT_CAVERN_INSIDE",
       "name": "VerdantCavern_Inside_Layout",
-      "width": 30,
-      "height": 30,
+      "width": 38,
+      "height": 52,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_AlolaCave",
       "border_filepath": "data/layouts/VerdantCavern_Inside/border.bin",

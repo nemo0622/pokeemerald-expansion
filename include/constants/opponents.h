@@ -30,7 +30,7 @@
 #define TRAINER_SCHOOL_GIRL_MALIA              23
 #define TRAINER_BREEDER_JAY              24
 #define TRAINER_SKULL_GRUNT_BIG_WAVE_BEACH              25
-#define TRAINER_GRUNT_WEATHER_INST_4         26
+#define TRAINER_SKULL_GRUNT_VERDANT_CAVERN         26
 #define TRAINER_GRUNT_AQUA_HIDEOUT_5         27
 #define TRAINER_GRUNT_AQUA_HIDEOUT_6         28
 #define TRAINER_FREDRICK                     29

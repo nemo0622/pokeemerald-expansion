@@ -137,12 +137,12 @@ static const struct SpriteFrameImage sPicTable_SeleneDecorating[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_PokeBall[] = {
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 0),
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 1),
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 2),
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 3),
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 4),
-    overworld_frame(gObjectEventPic_PokeBall, 2, 4, 0),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 0),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 1),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 2),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 3),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 4),
+    overworld_frame(gObjectEventPic_PokeBall, 4, 4, 0),
 };
 
 extern const struct SpriteFrameImage gFieldEffectObjectPicTable_BallLight[];
@@ -642,4 +642,20 @@ static const struct SpriteFrameImage sPicTable_Alola_Trial_Guide_M[] = {
 
 static const struct SpriteFrameImage sPicTable_Alola_Trial_Guide_F[] = {
     overworld_ascending_frames(gObjectEventPic_Alola_Trial_Guide_F, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Alola_Item_Ball[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Item_Ball, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Alola_Item_Golden_Ball[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Item_Golden_Ball, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Alola_Item_Sparkle[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Item_Sparkle, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Alola_Item_Sticker[] = {
+    overworld_ascending_frames(gObjectEventPic_Alola_Item_Sticker, 2, 4),
 };

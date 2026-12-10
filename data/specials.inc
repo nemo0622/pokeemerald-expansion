@@ -642,3 +642,5 @@ gSpecials::
 	def_special RefreshAllMonStats
 	def_special ShowSpeciesInfoWindow
 	def_special CloseSpeciesInfoWindow
+	def_special GetMonOverworldVar
+	def_special CalculatePlayerLivingPartyCount

@@ -155,15 +155,19 @@
 #define OBJ_EVENT_GFX_ROADBLOCK_CUT_TREE                118
 #define OBJ_EVENT_GFX_ROADBLOCK_CRACKED_ROCK            119
 #define OBJ_EVENT_GFX_ROADBLOCK_PUSHABLE_BOULDER        120
+#define OBJ_EVENT_GFX_ITEM_BALL                         121
+#define OBJ_EVENT_GFX_ITEM_GOLDEN_BALL                  122
+#define OBJ_EVENT_GFX_ITEM_SPARKLE                      123
+#define OBJ_EVENT_GFX_ITEM_STICKER                      124
 
-#define OBJ_EVENT_GFX_TRIAL_GUIDE_M             121
-#define OBJ_EVENT_GFX_TRIAL_GUIDE_F             122
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_M             125
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_F             126
 
 
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        123
+#define NUM_OBJ_EVENT_GFX                        127
 
 
 // These are dynamic object gfx ids.
@@ -227,8 +231,9 @@
 #define TRACKS_BUG        5
 
 #define LIGHT_TYPE_BALL             0
-#define LIGHT_TYPE_PKMN_CENTER_SIGN 1
-#define LIGHT_TYPE_POKE_MART_SIGN   2
+#define LIGHT_TYPE_PERM_BALL        1
+#define LIGHT_TYPE_PKMN_CENTER_SIGN 2
+#define LIGHT_TYPE_POKE_MART_SIGN   3
 
 #define FIRST_DECORATION_SPRITE_GFX OBJ_EVENT_GFX_DECOR_PLACEHOLDER
 

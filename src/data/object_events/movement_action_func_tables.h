@@ -302,6 +302,9 @@ u8 MovementAction_SpinLeft_Step1(struct ObjectEvent *, struct Sprite *);
 u8 MovementAction_SpinRight_Step0(struct ObjectEvent *, struct Sprite *);
 u8 MovementAction_SpinRight_Step1(struct ObjectEvent *, struct Sprite *);
 
+u8 MovementAction_ExitPokeball_OneStep(struct ObjectEvent *, struct Sprite *);
+u8 MovementAction_EnterPokeball_OneStep(struct ObjectEvent *, struct Sprite *);
+
 
 u8 (*const gMovementActionFuncs_FaceDown[])(struct ObjectEvent *, struct Sprite *);
 u8 (*const gMovementActionFuncs_FaceUp[])(struct ObjectEvent *, struct Sprite *);
@@ -966,15 +969,12 @@ u8 (*const gMovementActionFuncs_WalkInPlaceFasterDown[])(struct ObjectEvent *, s
 };
 
 u8 (*const gMovementActionFuncs_ExitPokeball[])(struct ObjectEvent *, struct Sprite *) = {
-    MovementAction_ExitPokeball_Step0,
-    MovementAction_ExitPokeball_Step1,
+    MovementAction_ExitPokeball_OneStep,
     MovementAction_PauseSpriteAnim,
 };
 
 u8 (*const gMovementActionFuncs_EnterPokeball[])(struct ObjectEvent *, struct Sprite *) = {
-    MovementAction_EnterPokeball_Step0,
-    MovementAction_EnterPokeball_Step1,
-    MovementAction_EnterPokeball_Step2,
+    MovementAction_EnterPokeball_OneStep,
 };
 
 u8 (*const gMovementActionFuncs_WalkInPlaceFasterUp[])(struct ObjectEvent *, struct Sprite *) = {

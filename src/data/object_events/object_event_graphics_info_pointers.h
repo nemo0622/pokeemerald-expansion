@@ -339,6 +339,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Ship_
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Ship_2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Trial_Guide_M;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Trial_Guide_F;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Item_Ball;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Item_Golden_Ball;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Item_Sparkle;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Alola_Item_Sticker;
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_ELIO_NORMAL] =                   &gObjectEventGraphicsInfo_ElioNormal,
@@ -463,6 +467,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SHIP_2] =                          &gObjectEventGraphicsInfo_Alola_Ship_2,
     [OBJ_EVENT_GFX_TRIAL_GUIDE_M] =                   &gObjectEventGraphicsInfo_Alola_Trial_Guide_M,
     [OBJ_EVENT_GFX_TRIAL_GUIDE_F] =                   &gObjectEventGraphicsInfo_Alola_Trial_Guide_F,
+    [OBJ_EVENT_GFX_ITEM_BALL] =                       &gObjectEventGraphicsInfo_Alola_Item_Ball,
+    [OBJ_EVENT_GFX_ITEM_GOLDEN_BALL] =                &gObjectEventGraphicsInfo_Alola_Item_Golden_Ball,
+    [OBJ_EVENT_GFX_ITEM_SPARKLE] =                    &gObjectEventGraphicsInfo_Alola_Item_Sparkle,
+    [OBJ_EVENT_GFX_ITEM_STICKER] =                    &gObjectEventGraphicsInfo_Alola_Item_Sticker,
 
     [OBJ_EVENT_GFX_ROADBLOCK_CUT_TREE] =              &gObjectEventGraphicsInfo_CuttableTree,
     [OBJ_EVENT_GFX_ROADBLOCK_CRACKED_ROCK] =          &gObjectEventGraphicsInfo_BreakableRock,

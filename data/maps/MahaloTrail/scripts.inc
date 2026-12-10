@@ -411,7 +411,7 @@ MahaloTrail_Script_PlayerSavesCosmog::
 # 242 "data/maps/MahaloTrail/scripts.pory"
 	setflag FLAG_HIDE_MAP_NAME_POPUP
 # 243 "data/maps/MahaloTrail/scripts.pory"
-	warpcontinuescript MAP_IKI_TOWN, 28, 1, IkiTown_Script_SavedLillie
+	warpcontinuescript MAP_IKI_TOWN, 28, 7, IkiTown_Script_SavedLillie
 # 245 "data/maps/MahaloTrail/scripts.pory"
 	releaseall
 	end

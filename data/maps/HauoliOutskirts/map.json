@@ -276,7 +276,7 @@
       "x": 13,
       "y": 18,
       "elevation": 0,
-      "var": "FLAG_RECEIVED_Z_RING",
+      "var": "FLAG_HIDE_LILLIE_HAUOLI_OUTSKIRTS",
       "var_value": "0",
       "script": "HauoliOutskirts_Trigger_SightseerMBlocksWest"
     },
@@ -285,7 +285,7 @@
       "x": 13,
       "y": 17,
       "elevation": 0,
-      "var": "FLAG_RECEIVED_Z_RING",
+      "var": "FLAG_HIDE_LILLIE_HAUOLI_OUTSKIRTS",
       "var_value": "0",
       "script": "HauoliOutskirts_Trigger_SightseerMBlocksWest"
     },
@@ -294,7 +294,7 @@
       "x": 13,
       "y": 16,
       "elevation": 0,
-      "var": "FLAG_RECEIVED_Z_RING",
+      "var": "FLAG_HIDE_LILLIE_HAUOLI_OUTSKIRTS",
       "var_value": "0",
       "script": "HauoliOutskirts_Trigger_SightseerMBlocksWest"
     },
@@ -303,7 +303,7 @@
       "x": 13,
       "y": 15,
       "elevation": 0,
-      "var": "FLAG_RECEIVED_Z_RING",
+      "var": "FLAG_HIDE_LILLIE_HAUOLI_OUTSKIRTS",
       "var_value": "0",
       "script": "HauoliOutskirts_Trigger_SightseerMBlocksWest"
     },
@@ -312,7 +312,7 @@
       "x": 13,
       "y": 14,
       "elevation": 0,
-      "var": "FLAG_RECEIVED_Z_RING",
+      "var": "FLAG_HIDE_LILLIE_HAUOLI_OUTSKIRTS",
       "var_value": "0",
       "script": "HauoliOutskirts_Trigger_SightseerMBlocksWest"
     },

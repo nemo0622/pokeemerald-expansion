@@ -2541,6 +2541,7 @@
 	.endm
 
 	@ Hides any follower Pokémon if present, putting them into their Poké Ball; by default waits for their movement to finish.
+	@ Used to have a macro called ballfollowingmon that did this, putting this here so I can ctrl-F to find it lol
 	.macro hidefollower wait=1
 	.byte SCR_OP_HIDEFOLLOWER
 	.2byte \wait

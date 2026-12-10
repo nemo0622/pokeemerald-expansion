@@ -1,1 +1,992 @@
 mapscripts VerdantCavern_Inside_MapScripts {}
+
+script VerdantCavern_Inside_EnterTrialScript
+{
+
+    lockall
+
+    fadescreen(FADE_FROM_BLACK)
+    applymovement(LOCALID_PLAYER, moves(walk_down * 2, step_end)) // player is at x8, y3
+    delay(30)
+
+    setflag(FLAG_TEMP_NO_OWE) // Makes it so no overworld encounters happen inside the cave, as it would get messy with movement stuff! Resets automatically on leaving map
+
+    if(flag(FLAG_HIDE_INTRO_ILIMA_VC))
+    {
+        releaseall
+        end
+    }
+
+    emote(4, EMOTE_EXCLAM)
+    applymovement(4, Common_Movement_WalkUp)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("{PLAYER}! I knew you'd come!\pLet me formally welcome you to Verdant Cavern! As Captain, allow me to explain the basics of my Trial.\pWhat you should attempt to do is..."))
+    closemessage
+
+    // Camera pans to show Yungoos running into a den
+    special(SpawnCameraObject)
+    delay(5)
+    applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_down * 6, walk_right * 5))
+    waitmovement(0)
+    emote(5, EMOTE_EXCLAM)
+    delay(20)
+    playmoncry(SPECIES_YUNGOOS, CRY_MODE_NORMAL)
+    applymovement(5, moves(face_left, delay_16, face_right, delay_16, face_down, delay_16, walk_fast_up, jump_up))
+    waitmovement(0)
+    removeobject(5)
+    setflag(FLAG_HIDE_INTRO_YUNGOOS_VC)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Defeat three of the Pokémon that lurk here in their dens!"))
+    closemessage
+    applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_fast_left * 5, walk_fast_up * 6))
+    waitmovement(0)
+    special(RemoveCameraObject)
+
+    // Gumshoos' roar
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("There are 3 dens. You should complete each in order, from this den to the one deepest in the cave.\pYou'll need to be completely in sync with your Pokémon to succeed."))
+    closemessage
+    delay(10)
+    applymovement(LOCALID_PLAYER, Common_Movement_ExclamationMark)
+    setvar(VAR_0x8004, -3) // x translation of screen shake
+    setvar(VAR_0x8005, 3) // y translation of screen shake
+    setvar(VAR_0x8006, 8) // number of screen shakes
+    setvar(VAR_0x8007, 8) // duration of screen shakes
+    special(ShakeScreen)
+    playmoncry(SPECIES_GUMSHOOS, CRY_MODE_NORMAL)
+    setspeaker("???")
+    msgbox(format("Grrr!!"))
+    waitmoncry
+    closemessage
+    delay(10)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Oh! There's one more thing I forgot to mention.\p Many strong Pokémon make their home in this cave, but one stronger and more fearsome than all the rest, known as a {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY}, resides deep inside! It will be your final obstacle before you can {COLOR GREEN}claim the Z-Crystal{COLOR DARK_GRAY}."))
+    closemessage
+    delay(10)
+    applymovement(4, moves(walk_right, walk_up, face_left))
+    waitmovement(0)
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceRight)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Well, good luck! And remember, if you leave the Trial, {COLOR RED}your progress will reset{COLOR DARK_GRAY}. You can do it!"))
+    closemessage
+    applymovement(4, moves(walk_up, walk_left, walk_up))
+    waitmovement(0)
+    setflag(FLAG_HIDE_INTRO_ILIMA_VC)
+    removeobject(4)
+
+    releaseall
+    end
+
+}
+
+
+
+script VerdantCavern_Inside_InteractDen1
+{
+    lock
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+        closemessage
+        release
+        end
+    }
+
+    if(flag(FLAG_TRIAL_VC_COMPLETE_DEN_1))
+    {
+        if(flag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE) && var(VAR_TEMP_A) == 1) // Currently dealing with Den 3, but if this interaction happened, then Team Skull must not have taken their places yet
+        {
+            // Have camera pan to den 3 and show the Den 3 Pokémon, Spinda, jump out
+            // This'll be when Team Skull crashes the place and blocks the dens!
+
+            setvar(VAR_TEMP_A, 2)
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Come on out, {COLOR BLUE}Spinda{COLOR DARK_GRAY}!"))
+            closemessage
+            delay(10)
+            hidefollower
+            applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+            waitmovement(0)
+
+            delay(30)
+
+            // Load species graphics
+            setvar(VAR_0x8004, SPECIES_SPINDA)
+            special(GetMonOverworldVar)
+            copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+            clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            addobject(6)
+
+            // Den Pokémon approaches
+            applymovement(6, moves(jump_down, step_end))
+            waitmovement(0)
+            emote(6, EMOTE_EXCLAM)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Spi?"))
+            waitmoncry
+            closemessage
+            delay(30)
+            applymovement(6, moves(jump_up, step_end))
+            waitmovement(0)
+            setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            removeobject(6)
+
+            // Spinda jumps over to Den 3
+            delay(30)
+            special(SpawnCameraObject)
+            delay(5)
+            applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_down * 8, walk_right * 11))
+            waitmovement(0)
+            // Load species graphics
+            setvar(VAR_0x8004, SPECIES_SPINDA)
+            special(GetMonOverworldVar)
+            copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+            clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            addobject(8)
+            applymovement(8, moves(jump_down, step_end))
+            waitmovement(0)
+            delay(10)
+            emote(8, EMOTE_EXCLAM)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Pinda!"))
+            waitmoncry
+            closemessage
+            delay(30)
+            applymovement(8, moves(jump_up, step_end))
+            waitmovement(0)
+            setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            removeobject(8)
+            applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_fast_left * 11, walk_fast_up * 8))
+            waitmovement(0)
+            special(RemoveCameraObject)
+
+
+            // Team Skull event!
+            applymovement(LOCALID_PLAYER, moves(walk_fast_up, jump_in_place_up * 2, face_up, step_end))
+            waitmovement(0)
+            createplayerfieldmugshot(EMOTION_SAD)
+            msgbox(format("{SPEAKER NAME_PLAYER}{COLOR BLUE}Spinda{COLOR DARK_GRAY}! Ugh..."))
+            closemessage
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}I need a way to block these dens... If only there were some convenient roadblocks to-"))
+            closemessage
+            clearflag(FLAG_TRIAL_VC_DEN_3_HIDE_TEAM_SKULL)
+            addobject(9)
+            addobject(10)
+            applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+            applymovement(9, moves(walk_down * 5, walk_right * 4, face_right, step_end))
+            applymovement(10, moves(walk_down * 6, walk_right * 3, face_right, step_end))
+            waitmovement(0)
+            setspeaker("Grunt A")
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+            msgbox(format("Yo yo yo!\pIt's your Hau'oli hooligans, back again! Remember us?"))
+            closemessage
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Uhh... Sure I do! You're Grunt B?"))
+            closemessage
+            emote(9, EMOTE_EXCLAM)
+            delay(10)
+            applymovement(9, moves(walk_in_place_right * 3, step_end))
+            waitmovement(0)
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+            setspeaker("Grunt A")
+            msgbox(format("I see how it is! Just because we have no unique characteristics, you can't tell us apart?!"))
+            closemessage
+            applymovement(9, Common_Movement_FaceLeft)
+            waitmovement(0)
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_M)
+            setspeaker("Grunt B")
+            msgbox(format("Who cares about that? We're here to mess up their trial, yo!"))
+            closemessage
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+            setspeaker("Grunt A")
+            msgbox(format("Oh yeah, that's right! Let's go get that Pokémon, homie!\pYou go wait by the second den. I'll take care of this fool!"))
+            closemessage
+            applymovement(10, moves(walk_down * 2, walk_right * 2, walk_down * 5, step_end))
+            waitmovement(0)
+            applymovement(9, Common_Movement_FaceRight)
+            waitmovement(0)
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+            setspeaker("Grunt A")
+            msgbox(format("Get ready for this, yo!"))
+            closemessage
+
+            // Skull Grunt F battle!
+            trainerbattle_no_intro(TRAINER_SKULL_GRUNT_VERDANT_CAVERN, format("Is it cool for me to be in Team Skull if I'm this brittle?"))
+            
+            // Grunt B pushes you out of the way and blocks the den.
+            // Use setobjectxyperm to keep grunts in place!
+            delay(20)
+            applymovement(10, moves(walk_fast_left * 6, walk_fast_down * 5, face_up, step_end)) // should silently move Skull Grunt M
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F, EMOTION_SAD)
+            setspeaker("Grunt A")
+            msgbox(format("For real, though?! I can't get my skull around it! You're mad strong, yo!\pKid, you know there's a mad strong Pokémon lurking back here somewhere, right? I'd run if I were you..."))
+            closemessage
+            delay(10)
+            applymovement(9, moves(walk_right, face_down, step_end))
+            applymovement(LOCALID_PLAYER, moves(lock_facing_direction, jump_down, unlock_facing_direction, face_up, step_end))
+            waitmovement(0)
+            delay(10)
+            createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+            setspeaker("Grunt A")
+            msgbox(format("Heh, good thing I'm NOT you! Grunt B and I are staying put in front of these dens and snatching any Pokémon that come through!"))
+            closemessage
+            setobjectxyperm(9, 15, 8)
+            setobjectxyperm(10, 9, 20)
+
+            applymovement(9, Common_Movement_FaceUp)
+            waitmovement(0)
+
+
+            // Now Player goes to Den 3 for fight with Spinda
+
+
+        }
+        else
+        {
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+            closemessage
+            release
+            end
+        }
+    }
+    else
+    {
+        // Do Den 1 (Yungoos) event!
+
+        msgbox(format("Call for Trial Pokémon in the Den?"), MSGBOX_YESNO)
+        closemessage
+        if(var(VAR_RESULT) == 0)
+        {
+            release
+            end
+        }
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hello-o-o? Any Pokémon in here looking for a battle?"))
+        closemessage
+        delay(10)
+        hidefollower
+        applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+        waitmovement(0)
+
+        delay(30)
+
+        // Load species graphics
+        setvar(VAR_0x8004, SPECIES_YUNGOOS)
+        special(GetMonOverworldVar)
+        copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+        clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        addobject(6)
+
+        // Den Pokémon approaches
+        applymovement(6, moves(jump_down, step_end))
+        waitmovement(0)
+        emote(6, EMOTE_EXCLAM)
+        delay(10)
+        playmoncry(SPECIES_YUNGOOS, CRY_MODE_NORMAL)
+        setspeaker("Yungoos")
+        msgbox(format("Grr-rah!"))
+        waitmoncry
+        closemessage
+
+        // Battle!
+        setflag(FLAG_PREVENT_RUNNING)
+        setflag(FLAG_PREVENT_CATCHING)
+        setflag(FLAG_SMART_WILD_MONS)
+        setwildbattle(SPECIES_YUNGOOS, 10)
+        dowildbattle
+
+        // Post-battle
+        clearflag(FLAG_PREVENT_RUNNING)
+        clearflag(FLAG_PREVENT_CATCHING)
+        clearflag(FLAG_SMART_WILD_MONS)
+        delay(10)
+        playmoncry(SPECIES_YUNGOOS, CRY_MODE_NORMAL)
+        setspeaker("Yungoos")
+        msgbox(format("Gyaah...!"))
+        waitmoncry
+        closemessage
+        delay(10)
+        applymovement(6, moves(jump_up, step_end))
+        waitmovement(0)
+        removeobject(6)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        delay(10)
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}First Pokémon down, two to go!"))
+        closemessage
+
+        setflag(FLAG_TRIAL_VC_COMPLETE_DEN_1)
+    }
+    release
+    end
+}
+
+script VerdantCavern_Inside_InteractDen2
+{
+    lock
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+        closemessage
+        release
+        end
+    }
+
+    if(!flag(FLAG_TRIAL_VC_COMPLETE_DEN_1))
+    {
+        // Need to do first den first!
+        createfieldmugshot(MUGSHOT_ROTOM_DEX)
+        setspeaker("Rotom")
+        msgbox(format("Kzzt! Hold on, {PLAYER}! Didn't Ilima mention something about completing the dens in order?"))
+        closemessage
+        createplayerfieldmugshot(EMOTION_SAD)
+        msgbox(format("{SPEAKER NAME_PLAYER}Gah, you're right... That {COLOR BLUE}Yungoos{COLOR DARK_GRAY} gives me the creeps, though!"))
+        closemessage
+        release
+        end
+    }
+
+    if(flag(FLAG_TRIAL_VC_COMPLETE_DEN_2))
+    {
+        if(flag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE) && var(VAR_TEMP_A) == 0) // Currently dealing with Den 3, but if this interaction happened, then Team Skull must not have taken their places yet
+        {
+            // Have camera pan to den 1 and show the Den 3 Pokémon, Spinda, jump out
+            setvar(VAR_TEMP_A, 1)
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Yoo-hoo! Anyone home?"))
+            closemessage
+            delay(10)
+            hidefollower
+            applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+            waitmovement(0)
+
+            delay(30)
+
+            // Load species graphics
+            setvar(VAR_0x8004, SPECIES_SPINDA)
+            special(GetMonOverworldVar)
+            copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+            clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            addobject(7)
+
+            // Den Pokémon approaches
+            applymovement(7, moves(jump_down, step_end))
+            waitmovement(0)
+            emote(7, EMOTE_EXCLAM)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Spee-hee!"))
+            waitmoncry
+            closemessage
+            delay(30)
+            applymovement(7, moves(jump_up, step_end))
+            waitmovement(0)
+            setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            removeobject(7)
+
+            // Spinda jumps over to Den 1
+            delay(30)
+            special(SpawnCameraObject)
+            delay(5)
+            applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_right * 6, walk_up * 13))
+            waitmovement(0)
+            // Load species graphics
+            setvar(VAR_0x8004, SPECIES_SPINDA)
+            special(GetMonOverworldVar)
+            copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+            clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            addobject(6)
+            applymovement(6, moves(jump_down, step_end))
+            waitmovement(0)
+            delay(10)
+            emote(6, EMOTE_EXCLAM)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Pin-na!"))
+            waitmoncry
+            closemessage
+            delay(30)
+            applymovement(6, moves(jump_up, step_end))
+            waitmovement(0)
+            setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            removeobject(6)
+            applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_fast_down * 13, walk_fast_left * 6))
+            waitmovement(0)
+            special(RemoveCameraObject)
+        }
+        else
+        {
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+            closemessage
+            release
+            end
+        }
+    }
+    else
+    {
+        // Do Den 2 (Rattata) event!
+
+        msgbox(format("Call for Trial Pokémon in the Den?"), MSGBOX_YESNO)
+        closemessage
+        if(var(VAR_RESULT) == 0)
+        {
+            release
+            end
+        }
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Yoo-hoo! Anyone home?"))
+        closemessage
+        delay(10)
+        hidefollower
+        applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+        waitmovement(0)
+
+        delay(30)
+
+        // Load species graphics
+        setvar(VAR_0x8004, SPECIES_RATTATA_ALOLA)
+        special(GetMonOverworldVar)
+        copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+        clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        addobject(7)
+
+        // Den Pokémon approaches
+        applymovement(7, moves(jump_down, step_end))
+        waitmovement(0)
+        emote(7, EMOTE_EXCLAM)
+        delay(10)
+        playmoncry(SPECIES_RATTATA_ALOLA, CRY_MODE_NORMAL)
+        setspeaker("Rattata")
+        msgbox(format("Ch-ch-ah!"))
+        waitmoncry
+        closemessage
+
+        // Battle!
+        setflag(FLAG_PREVENT_RUNNING)
+        setflag(FLAG_PREVENT_CATCHING)
+        setflag(FLAG_SMART_WILD_MONS)
+        setwildbattle(SPECIES_RATTATA_ALOLA, 11)
+        dowildbattle
+
+        // Post-battle
+        clearflag(FLAG_PREVENT_RUNNING)
+        clearflag(FLAG_PREVENT_CATCHING)
+        clearflag(FLAG_SMART_WILD_MONS)
+        delay(10)
+        playmoncry(SPECIES_RATTATA_ALOLA, CRY_MODE_NORMAL)
+        setspeaker("Rattata")
+        msgbox(format("Ree-ch!"))
+        waitmoncry
+        closemessage
+        delay(10)
+        applymovement(7, moves(jump_up, step_end))
+        waitmovement(0)
+        removeobject(7)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        delay(10)
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}That's two... Just one more!"))
+        closemessage
+
+        setflag(FLAG_TRIAL_VC_COMPLETE_DEN_2)
+    }
+    release
+    end
+}
+
+script VerdantCavern_Inside_InteractDen3
+{
+    lock
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+        closemessage
+        release
+        end
+    }
+
+    // Gotta do other dens first!
+    if(!flag(FLAG_TRIAL_VC_COMPLETE_DEN_1))
+    {
+        // Need to do first den first!
+        createfieldmugshot(MUGSHOT_ROTOM_DEX)
+        setspeaker("Rotom")
+        msgbox(format("Kzzt! Hold on, {PLAYER}! Didn't Ilima mention something about completing the dens in order?"))
+        closemessage
+        createplayerfieldmugshot(EMOTION_SAD)
+        msgbox(format("{SPEAKER NAME_PLAYER}Gah, you're right... That {COLOR BLUE}Yungoos{COLOR DARK_GRAY} gives me the creeps, though!"))
+        closemessage
+        release
+        end
+    }
+    elif(!flag(FLAG_TRIAL_VC_COMPLETE_DEN_2))
+    {
+        // Need to do second den first!
+        createfieldmugshot(MUGSHOT_ROTOM_DEX)
+        setspeaker("Rotom")
+        msgbox(format("Kzzt! Hold on, {PLAYER}! Didn't Ilima mention something about completing the dens in order?"))
+        closemessage
+        createplayerfieldmugshot(EMOTION_SAD)
+        msgbox(format("{SPEAKER NAME_PLAYER}Ack, the one near the mushrooms? Alright..."))
+        closemessage
+        release
+        end
+    }
+
+    // Already did the third den!
+    if(flag(FLAG_TRIAL_VC_COMPLETE_DEN_3))
+    {
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hmm... Nope! Nothing inside."))
+        closemessage
+        release
+        end
+    }
+
+
+    // Everything below is DURING the trial!
+
+    // Haven't interacted with den yet, start events!
+    if(!flag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE))
+    {
+        msgbox(format("Call for Trial Pokémon in the Den?"), MSGBOX_YESNO)
+        closemessage
+        if(var(VAR_RESULT) == 0)
+        {
+            release
+            end
+        }
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Alo-o-ola! Come on out!"))
+        closemessage
+        delay(10)
+        hidefollower
+        applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+        waitmovement(0)
+
+        delay(30)
+
+        // Load species graphics
+        setvar(VAR_0x8004, SPECIES_SPINDA)
+        special(GetMonOverworldVar)
+        copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+        clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        addobject(8)
+
+        // Den Pokémon approaches
+        applymovement(8, moves(jump_down, step_end))
+        waitmovement(0)
+        emote(8, EMOTE_EXCLAM)
+        delay(10)
+        playmoncry(SPECIES_RATTATA_ALOLA, CRY_MODE_NORMAL)
+        setspeaker("Spinda")
+        msgbox(format("Spinnn...?"))
+        waitmoncry
+        closemessage
+
+        applymovement(8, moves(face_left, delay_16, face_up, delay_16, face_right, delay_16, face_down, delay_16))
+        waitmovement(0)
+        applymovement(8, moves(jump_up, step_end))
+        waitmovement(0)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        removeobject(8)
+        emote(LOCALID_PLAYER, EMOTE_EXCLAM)
+        delay(15)
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Wh-What?"))
+        closemessage
+        applymovement(LOCALID_PLAYER, moves(walk_fast_up, jump_in_place_up * 2, face_up, step_end))
+        waitmovement(0)
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}Hey, where you going?!"))
+        closemessage
+        delay(30)
+
+        // Spinda jumps over to Den 2
+        applymovement(LOCALID_PLAYER, Common_Movement_FaceLeft)
+        waitmovement(0)
+        delay(10)
+        special(SpawnCameraObject)
+        delay(5)
+        applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_left * 17, walk_down * 3))
+        waitmovement(0)
+        // Load species graphics
+        setvar(VAR_0x8004, SPECIES_SPINDA)
+        special(GetMonOverworldVar)
+        copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+        clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        addobject(7)
+        applymovement(7, moves(jump_down, step_end))
+        waitmovement(0)
+        delay(10)
+        emote(7, EMOTE_EXCLAM)
+        delay(10)
+        playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+        setspeaker("Spinda")
+        msgbox(format("Pin-na!"))
+        waitmoncry
+        closemessage
+        delay(30)
+        applymovement(7, moves(jump_up, step_end))
+        waitmovement(0)
+        setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+        removeobject(7)
+        applymovement(OBJ_EVENT_ID_CAMERA, moves(walk_fast_up * 3, walk_fast_right * 17))
+        waitmovement(0)
+        special(RemoveCameraObject)
+
+
+        setflag(FLAG_TRIAL_VC_DEN_3_EVENTS_ACTIVE)
+    }
+    else
+    {
+        // Events active!
+        // Check if Player has gone back and looked at Dens 2 and 1
+        if(var(VAR_TEMP_A) < 2) // Tracks if other dens have been checked
+        {
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Looks like {COLOR BLUE}Spinda{COLOR DARK_GRAY} isn't in here. Maybe another den?"))
+            closemessage
+            release
+            end
+        }
+        else
+        {
+            // At this point, the other two dens should've been checked, and Team Skull should be blocking them
+            // Now it's time for the Spinda battle!
+
+            msgbox(format("Call for Trial Pokémon in the Den?"), MSGBOX_YESNO)
+            closemessage
+            if(var(VAR_RESULT) == 0)
+            {
+                release
+                end
+            }
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Alo-o-ola! It's time, {COLOR BLUE}Spinda{COLOR DARK_GRAY}!"))
+            closemessage
+            delay(10)
+            hidefollower
+            applymovement(LOCALID_PLAYER, moves(lock_facing_direction, walk_slow_down, unlock_facing_direction, face_up, step_end))
+            waitmovement(0)
+
+            delay(30)
+
+            // Load species graphics
+            setvar(VAR_0x8004, SPECIES_SPINDA)
+            special(GetMonOverworldVar)
+            copyvar(VAR_OBJ_GFX_ID_0, VAR_RESULT)
+            clearflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            addobject(8)
+
+            // Den Pokémon approaches
+            applymovement(8, moves(jump_down, step_end))
+            waitmovement(0)
+            emote(8, EMOTE_EXCLAM)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Pii!"))
+            waitmoncry
+            closemessage
+
+            // Battle!
+            setflag(FLAG_PREVENT_RUNNING)
+            setflag(FLAG_PREVENT_CATCHING)
+            setflag(FLAG_SMART_WILD_MONS)
+            setwildbattle(SPECIES_SPINDA, 11)
+            dowildbattle
+
+            // Post-battle
+            clearflag(FLAG_PREVENT_RUNNING)
+            clearflag(FLAG_PREVENT_CATCHING)
+            clearflag(FLAG_SMART_WILD_MONS)
+            delay(10)
+            playmoncry(SPECIES_SPINDA, CRY_MODE_NORMAL)
+            setspeaker("Spinda")
+            msgbox(format("Dahh..."))
+            waitmoncry
+            closemessage
+            delay(10)
+            applymovement(8, moves(jump_up, step_end))
+            waitmovement(0)
+            removeobject(8)
+            setflag(FLAG_TRIAL_VC_HIDE_DEN_POKEMON)
+            delay(10)
+            createplayerfieldmugshot(EMOTION_LAUGH)
+            msgbox(format("{SPEAKER NAME_PLAYER}Let's go, that's all three done!"))
+            closemessage
+            createplayerfieldmugshot
+            msgbox(format("{SPEAKER NAME_PLAYER}Now on to the {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY}!"))
+            closemessage
+
+            setflag(FLAG_TRIAL_VC_COMPLETE_DEN_3)
+        }
+    }
+
+    release
+    end
+
+}
+
+script VerdantCavern_Inside_NPC_SkullGruntB
+{
+    lock
+    faceplayer
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_F)
+    setspeaker("Grunt B")
+    msgbox(format("Back off, yo! I saw those powerful Pokémon in these dens. We'll catch 'em and take this whole Trial down!"))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceUp)
+    waitmovement(0)
+    release
+    end
+}
+
+script VerdantCavern_Inside_NPC_SkullGruntA
+{
+    lock
+    faceplayer
+    createfieldmugshot(MUGSHOT_SKULL_GRUNT_M)
+    setspeaker("Grunt A")
+    msgbox(format("Whoa, gimme some space, kid!\pI'm not gonna fight you again. I'm not a total fool, fool!"))
+    closemessage
+    applymovement(VAR_LAST_TALKED, Common_Movement_FaceUp)
+    waitmovement(0)
+    release
+    end
+}
+
+script VerdantCavern_Inside_Script_BlockInnerDen
+{
+    lockall
+    applymovement(LOCALID_PLAYER, Common_Movement_ExclamationMark)
+    setvar(VAR_0x8004, -3) // x translation of screen shake
+    setvar(VAR_0x8005, 3) // y translation of screen shake
+    setvar(VAR_0x8006, 8) // number of screen shakes
+    setvar(VAR_0x8007, 8) // duration of screen shakes
+    special(ShakeScreen)
+    playmoncry(SPECIES_GUMSHOOS, CRY_MODE_NORMAL)
+    setspeaker("???")
+    msgbox(format("Grrr!!"))
+    waitmoncry
+    closemessage
+    delay(10)
+    createfieldmugshot(MUGSHOT_ROTOM_DEX)
+    setspeaker("Rotom")
+    msgbox(format("Uhm... {PLAYER}? Maybe we could come back after we finish all 3 dens..."))
+    closemessage
+    applymovement(LOCALID_PLAYER, Common_Movement_WalkUp)
+    waitmovement(0)
+    releaseall
+    end
+}
+
+script VerdantCavern_Inside_NPC_TrialGuide
+{
+    lock
+    faceplayer
+    setspeaker("Trial Guide")
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        msgbox(format("Welcome back, Trial-goer! I hope you enjoy exploring this sacred space."))
+    }
+    else
+    {
+        msgbox(format("Hi there, Trainer! This is your first Trial, yeah? How are you holding up?\pRemember, it's Alolan tradition to bring {COLOR BLUE}at least 2 Pokémon{COLOR DARK_GRAY} to challenge the {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY}. Good luck!"))
+    }
+    closemessage
+    release
+    end
+}
+
+
+
+
+// -------------------------------------------- TOTEM BATTLE -------------------------------------
+
+script VerdantCavern_Inside_InteractZCrystalPedestal
+{
+
+    // Script called by interacting with Z-Crystal Pedestal
+
+    lockall
+    if(flag(FLAG_GOT_NORMAL_Z_CRYSTAL))
+    {
+        createplayerfieldmugshot
+        msgbox(format("{SPEAKER NAME_PLAYER}This is where I got the Normal {COLOR GREEN}Z-Crystal{COLOR DARK_GRAY}. What a battle!"))
+        closemessage
+        release
+        end
+    }
+    else
+    {
+        goto(VerdantCavern_Inside_BeginTotemBattle)
+    }
+
+    release
+    end
+
+}
+
+script VerdantCavern_Inside_BeginTotemBattle
+{
+
+    lockall
+    msgbox(format("You feel a piercing gaze that seems to cut right through you... But from where?\pReach out to touch the {COLOR GREEN}Z-Crystal{COLOR DARK_GRAY}?"), MSGBOX_YESNO)
+    closemessage
+    if(var(VAR_RESULT) == 0)
+    {
+        releaseall
+        end
+    }
+
+    special(CalculatePlayerLivingPartyCount)
+    if(var(VAR_RESULT) < 2)
+    {
+        // Not 2 or more Pokémon; can't do it!
+        createplayerfieldmugshot(EMOTION_SAD)
+        msgbox(format("{SPEAKER NAME_PLAYER}Hmm... The Trial Guides mentioned that {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY} are never alone. I should make sure I have {COLOR BLUE}at least 2 Pokémon{COLOR DARK_GRAY} ready to battle."))
+        closemessage
+        releaseall
+        end
+    }
+
+    // Begin encounter sequence!
+
+    setvar(VAR_0x8004, -3) // x translation of screen shake
+    setvar(VAR_0x8005, 3) // y translation of screen shake
+    setvar(VAR_0x8006, 8) // number of screen shakes
+    setvar(VAR_0x8007, 8) // duration of screen shakes
+    special(ShakeScreen)
+    playmoncry(SPECIES_GUMSHOOS, CRY_MODE_NORMAL)
+    setspeaker("???")
+    msgbox(format("SHRAAHHH!!"))
+    waitmoncry
+    closemessage
+    delay(10)
+    clearflag(FLAG_TRIAL_VC_HIDE_TOTEM)
+    addobject(11)
+    hidefollower
+    applymovement(LOCALID_PLAYER, Common_Movement_FaceDown)
+    applymovement(11, moves(walk_slow_up * 3, face_up, step_end))
+    waitmovement(0)
+
+    delay(60)
+    applymovement(11, moves(walk_right, walk_up, face_left, step_end))
+    applymovement(LOCALID_PLAYER, moves(walk_left, walk_down * 2, face_right, step_end))
+    waitmovement(0)
+    createplayerfieldmugshot
+    msgbox(format("{SPEAKER NAME_PLAYER}Great {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY}, I challenge you!"))
+    closemessage
+
+    // Totem battle!
+    totemboost_def1(B_POSITION_OPPONENT_LEFT)
+    setwilddoubleflag
+    setflag(FLAG_PREVENT_RUNNING)
+    setflag(FLAG_PREVENT_CATCHING)
+    setflag(FLAG_SMART_WILD_MONS)
+    createmon(1, 0, SPECIES_GUMSHOOS, 12, item = ITEM_PECHA_BERRY, move1 = MOVE_SUPER_FANG, move2 = MOVE_BITE, move3 = MOVE_TACKLE, move4 = MOVE_SCARY_FACE) // Create mon on Enemy side slot 0
+    createmon(1, 1, SPECIES_RATTATA_ALOLA, 10, move1 = MOVE_TACKLE, move2 = MOVE_TAIL_WHIP, move3 = MOVE_QUICK_ATTACK, move4 = MOVE_PURSUIT) // Create mon on Enemy side slot 1
+    dowildbattle
+
+    // Post-battle
+    clearflag(FLAG_PREVENT_RUNNING)
+    clearflag(FLAG_PREVENT_CATCHING)
+    clearflag(FLAG_SMART_WILD_MONS)
+    delay(20)
+    playmoncry(SPECIES_GUMSHOOS, CRY_MODE_NORMAL)
+    setspeaker("Gumshoos")
+    msgbox(format("Ghah...!"))
+    waitmoncry
+    closemessage
+    delay(20)
+    fadescreen(FADE_TO_BLACK)
+    delay(20)
+    removeobject(11)
+    setflag(FLAG_TRIAL_VC_HIDE_TOTEM)
+    delay(20)
+    fadescreen(FADE_FROM_BLACK)
+    delay(30)
+    msgbox(format("{COLOR BLUE}Gumshoos{COLOR DARK_GRAY}, the {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY} of Verdant Cavern, disappeared back into the cave..."))
+    closemessage
+    delay(20)
+    applymovement(LOCALID_PLAYER, moves(walk_right, walk_up * 2, face_up, step_end))
+    waitmovement(0)
+    delay(10)
+
+    removeobject(1)
+    setflag(FLAG_TEMP_HIDE_PERM_LIGHT)
+    setflag(FLAG_GOT_NORMAL_Z_CRYSTAL)
+    giveitem(ITEM_NORMALIUM_Z)
+    closemessage
+
+    // Ilima appears to congratulate you and explain Z-Crystals!
+    delay(40)
+    setflag(FLAG_TRIAL_VC_DEN_3_HIDE_TEAM_SKULL) // remove skull grunts
+    removeobject(9)
+    removeobject(10)
+    emote(LOCALID_PLAYER, EMOTE_EXCLAM)
+    clearflag(FLAG_HIDE_INTRO_ILIMA_VC)
+    addobject(16)
+    applymovement(16, moves(walk_down * 3, step_end))
+    waitmovement(0)
+    delay(10)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Incredible! I rushed back after taking care of those Team Skull Grunts, but you're already done battling!\pTo think, you defeated the {COLOR BLUE}Totem Pokémon{COLOR DARK_GRAY} I had trained up to such a powerful state...\pYou just picked up the {COLOR GREEN}Normalium Z{COLOR DARK_GRAY} Crystal. If you give a Pokémon that item to hold, they will be able to transform a Normal-type move into a {COLOR BLUE}Z-Move{COLOR DARK_GRAY}. They can only be used once per battle, but their power is extraordinary. Only Pokémon with a {COLOR BLUE}close bond to you{COLOR DARK_GRAY} can utilize Z-Moves!"))
+    closemessage
+    delay(10)
+    applymovement(16, Common_Movement_FaceRight)
+    waitmovement(0)
+    delay(10)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Phew... That was a mouthful!"))
+    closemessage
+    delay(10)
+    applymovement(16, Common_Movement_FaceDown)
+    waitmovement(0)
+    createfieldmugshot(MUGSHOT_ILIMA)
+    setspeaker("Ilima")
+    msgbox(format("Now, I encourage you to continue east around Melemele Island. You'll be free to explore Route 3 and Route 4, which lead back down to Iki Town.\pUpon your return to Iki Town, you should find {COLOR BLUE}Kahuna Hala{COLOR DARK_GRAY}. He will conduct your Grand Trial - your final Trial on Melemele Island!"))
+    closemessage
+    delay(10)
+    applymovement(16, moves(walk_up * 4, step_end))
+    waitmovement(0)
+
+    removeobject(16)
+    setflag(FLAG_HIDE_INTRO_ILIMA_VC)
+    delay(20)
+
+    completesubquest(QUEST_TRIAL_ILIMA, QUEST_TRIAL_ILIMA_SUBQUEST_3)
+    completesubquest(QUEST_ISLAND_CHALLENGE, QUEST_ISLAND_CHALLENGE_SUBQUEST_1)
+    completequest(QUEST_TRIAL_ILIMA)
+    startsubquest(QUEST_ISLAND_CHALLENGE, QUEST_ISLAND_CHALLENGE_SUBQUEST_2)
+
+    delay(10)
+    releaseall
+    end
+
+}
+
+

@@ -5467,7 +5467,7 @@ static void InitPartyMenuCursorMove(u8 spriteId, s16 targetX, s16 targetY)
         ReleaseComfyAnim(sPartyMenuInternal->comfyAnimY);
 
     InitComfyAnimConfig_Easing(&config);
-    config.durationFrames = 20;
+    config.durationFrames = 0;
     config.easingFunc = ComfyAnimEasing_EaseOutCubic;
 
     // X
@@ -5560,26 +5560,26 @@ static void CreateHoverSprite(struct PartyMenuBox *menuBox, u8 slot)
         {
             InitPartyMenuCursorMove(sHoverCursorSpriteId, x, y);
         }
-        else
-        {
-            sHoverCursorSpriteId = CreateSprite(&sSpriteTemplate_HoverCursor, x, y, 1);
+        // else
+        // {
+        //     sHoverCursorSpriteId = CreateSprite(&sSpriteTemplate_HoverCursor, x, y, 1);
 
-            if (sHoverCursorSpriteId != MAX_SPRITES)
-            {
-                gSprites[sHoverCursorSpriteId].oam.priority = 1;
-                gSprites[sHoverCursorSpriteId].subpriority = 2;
-                if (sPartyMenuInternal->comfyAnimX != INVALID_COMFY_ANIM)
-                {
-                    ReleaseComfyAnim(sPartyMenuInternal->comfyAnimX);
-                    sPartyMenuInternal->comfyAnimX = INVALID_COMFY_ANIM;
-                }
-                if (sPartyMenuInternal->comfyAnimY != INVALID_COMFY_ANIM)
-                {
-                    ReleaseComfyAnim(sPartyMenuInternal->comfyAnimY);
-                    sPartyMenuInternal->comfyAnimY = INVALID_COMFY_ANIM;
-                }
-            }
-        }
+        //     if (sHoverCursorSpriteId != MAX_SPRITES)
+        //     {
+        //         gSprites[sHoverCursorSpriteId].oam.priority = 1;
+        //         gSprites[sHoverCursorSpriteId].subpriority = 2;
+        //         if (sPartyMenuInternal->comfyAnimX != INVALID_COMFY_ANIM)
+        //         {
+        //             ReleaseComfyAnim(sPartyMenuInternal->comfyAnimX);
+        //             sPartyMenuInternal->comfyAnimX = INVALID_COMFY_ANIM;
+        //         }
+        //         if (sPartyMenuInternal->comfyAnimY != INVALID_COMFY_ANIM)
+        //         {
+        //             ReleaseComfyAnim(sPartyMenuInternal->comfyAnimY);
+        //             sPartyMenuInternal->comfyAnimY = INVALID_COMFY_ANIM;
+        //         }
+        //     }
+        // }
     }
 }
 
@@ -5671,25 +5671,25 @@ static void CreateItemMoveSprite(u8 fromSlot, u8 toSlot, enum Item item)
 
     DestroyHoverSprite();
     // Create stationary cursor at fromSlot
-    sHoverCursorSpriteId = CreateSprite(&sSpriteTemplate_HoverCursor,
-                                        sPartyMenuBoxes[fromSlot].spriteCoords[0] - 18,
-                                        sPartyMenuBoxes[fromSlot].spriteCoords[1] + 3,
-                                        1);
-    if (sHoverCursorSpriteId != MAX_SPRITES)
-    {
-        gSprites[sHoverCursorSpriteId].oam.priority = 1;
-        gSprites[sHoverCursorSpriteId].subpriority = 2;
-        if (sPartyMenuInternal->comfyAnimX != INVALID_COMFY_ANIM)
-        {
-            ReleaseComfyAnim(sPartyMenuInternal->comfyAnimX);
-            sPartyMenuInternal->comfyAnimX = INVALID_COMFY_ANIM;
-        }
-        if (sPartyMenuInternal->comfyAnimY != INVALID_COMFY_ANIM)
-        {
-            ReleaseComfyAnim(sPartyMenuInternal->comfyAnimY);
-            sPartyMenuInternal->comfyAnimY = INVALID_COMFY_ANIM;
-        }
-    }
+    // sHoverCursorSpriteId = CreateSprite(&sSpriteTemplate_HoverCursor,
+    //                                     sPartyMenuBoxes[fromSlot].spriteCoords[0] - 18,
+    //                                     sPartyMenuBoxes[fromSlot].spriteCoords[1] + 3,
+    //                                     1);
+    // if (sHoverCursorSpriteId != MAX_SPRITES)
+    // {
+    //     gSprites[sHoverCursorSpriteId].oam.priority = 1;
+    //     gSprites[sHoverCursorSpriteId].subpriority = 2;
+    //     if (sPartyMenuInternal->comfyAnimX != INVALID_COMFY_ANIM)
+    //     {
+    //         ReleaseComfyAnim(sPartyMenuInternal->comfyAnimX);
+    //         sPartyMenuInternal->comfyAnimX = INVALID_COMFY_ANIM;
+    //     }
+    //     if (sPartyMenuInternal->comfyAnimY != INVALID_COMFY_ANIM)
+    //     {
+    //         ReleaseComfyAnim(sPartyMenuInternal->comfyAnimY);
+    //         sPartyMenuInternal->comfyAnimY = INVALID_COMFY_ANIM;
+    //     }
+    // }
 
     // 2. Prep sprites
     // clear existing specific icons before creating animation sprites to make sure

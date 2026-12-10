@@ -1086,7 +1086,7 @@ static enum Direction GetAdjustedInitialDirection(struct InitialPlayerAvatarStat
     else if ((playerStruct->transitionFlags == PLAYER_AVATAR_FLAG_UNDERWATER  && transitionFlags == PLAYER_AVATAR_FLAG_SURFING)
           || (playerStruct->transitionFlags == PLAYER_AVATAR_FLAG_SURFING && transitionFlags == PLAYER_AVATAR_FLAG_UNDERWATER))
         return playerStruct->direction;
-    else if (MetatileBehavior_IsLadder(metatileBehavior) == TRUE)
+    else if (MetatileBehavior_IsLadder(metatileBehavior) == TRUE || MetatileBehavior_IsCaveWarp(metatileBehavior) == TRUE)
         return playerStruct->direction;
     else
         return DIR_SOUTH;

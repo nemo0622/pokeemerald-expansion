@@ -131,6 +131,7 @@ EventScript_ResetAllMapFlags::
 	setflag FLAG_HIDE_HAUS_POPPLIO_HALAS_HOME
 	setflag FLAG_HIDE_LILLIE_ALOLA_LEO_SCHOOL_2
 	setflag FLAG_HIDE_PICNICKER_HAUOLI_BEACHFRONT
+	setflag FLAG_TRIAL_VC_HIDE_DEN_POKEMON
 	call EventScript_ResetAllBerries
 	end
 

@@ -192,7 +192,7 @@ Route_02_NPC_SkullGruntBlockingPath::
 # 131 "data/maps/Route_02/scripts.pory"
 	closemessage
 # 132 "data/maps/Route_02/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_FaceUp
+	applymovement 14, Common_Movement_FaceUp
 # 133 "data/maps/Route_02/scripts.pory"
 	waitmovement 0
 # 134 "data/maps/Route_02/scripts.pory"

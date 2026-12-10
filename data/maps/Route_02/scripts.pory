@@ -129,7 +129,7 @@ script Route_02_NPC_SkullGruntBlockingPath
     setspeaker("Grunt A")
     msgbox(format("Wait, maybe you could help! I know you're against Team Skull or whatever, but you should help me out anyway.\p My buddy Grunt B should be around here to {COLOR RED}harass the surfers on Big Wave Beach{COLOR DARK_GRAY}. If you see him, tell him to get on it!"))
     closemessage
-    applymovement(VAR_LAST_TALKED, Common_Movement_FaceUp)
+    applymovement(14, Common_Movement_FaceUp)
     waitmovement(0)
     release
     end

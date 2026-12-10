@@ -267,7 +267,6 @@
 #define METATILE_General_MuddySlope_Frame1   0x0E9
 #define METATILE_General_MuddySlope_Frame2   0x0EA
 #define METATILE_General_MuddySlope_Frame3   0x0EB
-#define METATILE_General_ReflectiveWater     0x0A1
 #define METATILE_General_RockWall_GrassBase  0x079
 #define METATILE_General_RockWall_RockBase   0x07C
 #define METATILE_General_RockWall_SandBase   0x091

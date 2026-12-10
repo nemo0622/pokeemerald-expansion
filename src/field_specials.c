@@ -1279,7 +1279,7 @@ void EndLotteryCornerComputerEffect(void)
 void SetTrickHouseNuggetFlag(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET;
+    u16 flag = FLAG_HIDDEN_ITEM_002;
     *specVar = flag;
     FlagSet(flag);
 }
@@ -1287,7 +1287,7 @@ void SetTrickHouseNuggetFlag(void)
 void ResetTrickHouseNuggetFlag(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET;
+    u16 flag = FLAG_HIDDEN_ITEM_002;
     *specVar = flag;
     FlagClear(flag);
 }
@@ -1433,7 +1433,7 @@ u16 GetSlotMachineId(void)
 bool8 FoundAbandonedShipRoom1Key(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY;
+    u16 flag = FLAG_HIDDEN_ITEM_032;
     *specVar = flag;
     if (!FlagGet(flag))
         return FALSE;
@@ -1444,7 +1444,7 @@ bool8 FoundAbandonedShipRoom1Key(void)
 bool8 FoundAbandonedShipRoom2Key(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY;
+    u16 flag = FLAG_HIDDEN_ITEM_033;
     *specVar = flag;
     if (!FlagGet(flag))
         return FALSE;
@@ -1455,7 +1455,7 @@ bool8 FoundAbandonedShipRoom2Key(void)
 bool8 FoundAbandonedShipRoom4Key(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY;
+    u16 flag = FLAG_HIDDEN_ITEM_034;
     *specVar = flag;
     if (!FlagGet(flag))
         return FALSE;
@@ -1466,7 +1466,7 @@ bool8 FoundAbandonedShipRoom4Key(void)
 bool8 FoundAbandonedShipRoom6Key(void)
 {
     u16 *specVar = &gSpecialVar_0x8004;
-    u16 flag = FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_6_KEY;
+    u16 flag = FLAG_HIDDEN_ITEM_035;
     *specVar = flag;
     if (!FlagGet(flag))
         return FALSE;
@@ -1610,7 +1610,7 @@ static void StopCameraShake(u8 taskId)
 
 bool8 FoundBlackGlasses(void)
 {
-    return FlagGet(FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES);
+    return FlagGet(FLAG_HIDDEN_ITEM_095);
 }
 
 void SetRoute119Weather(void)
@@ -5584,7 +5584,7 @@ void ShakeScreen(void)
     gTasks[taskId].tDuration = gSpecialVar_0x8007;
     gTasks[taskId].tYtrans = gSpecialVar_0x8004;
     SetCameraPanningCallback(NULL);
-    PlaySE(SE_M_STRENGTH);
+    // PlaySE(SE_M_STRENGTH);
 }
 
 static void Task_ShakeScreen(u8 taskId)
@@ -5767,4 +5767,33 @@ void CloseSpeciesInfoWindow(void)
     ClearWindowTilemap(sDexHeaderBoxWindowId);
     CopyWindowToVram(sDexHeaderBoxWindowId, COPYWIN_GFX);
     RemoveWindow(sDexHeaderBoxWindowId);
+}
+
+void GetMonOverworldVar(void)
+{
+    // First, set VAR_0x8004 to whatever 'SPECIES_xxx' you want to show
+    // Next call 'special(GetMonOverworldVar)', which sets VAR_RESULT
+    // Then copy VAR_RESULT's value to VAR_OBJ_GFX_ID_x
+    gSpecialVar_Result = gSpecialVar_0x8004 + OBJ_EVENT_MON;
+}
+
+static u8 CalculateLivingPartyCount(struct Pokemon *party)
+{
+    u32 partyCount = 0;
+
+    while (partyCount < PARTY_SIZE
+        && GetMonData(&party[partyCount], MON_DATA_SPECIES) != SPECIES_NONE 
+        && GetMonData(&party[partyCount], MON_DATA_HP) > 0)
+    {
+        partyCount++;
+    }
+
+    return partyCount;
+}
+
+void CalculatePlayerLivingPartyCount(void)
+{
+    u32 count = CalculateLivingPartyCount(gPlayerParty);
+    
+    gSpecialVar_Result = count;
 }
