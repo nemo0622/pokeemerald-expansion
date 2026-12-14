@@ -25,6 +25,7 @@ Feature Branches:
 - Bivurnum: Overworld Encounters (in collaboration with HashtagMarky and rest of Expansion Team), Fishing Minigame
 - PSF: Quest Menu (in collaboration with Skeli and GhoulSlash)
 - Archie & Mudskip: Full Screen Start Menu, Field Mugshot System
+- Mudskip: BW Battle UI
 - HashtagMarky: Rotom Phone Start Menu
 - Pokédex code adapted from Pokabbie's Pokémon Emerald Rogue
 - grunt-lucas: Sample UI code, used as a base for the Region Map and PokéRide UI

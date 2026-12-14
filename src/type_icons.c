@@ -39,21 +39,21 @@ const struct Coords16 sTypeIconPositions[][2] =
 {
     [B_POSITION_PLAYER_LEFT] =
     {
-        [FALSE] = {225, 86},
-        [TRUE] = {137, 71},
+        [FALSE] = {124, 86},
+        [TRUE] = {124, 71},
     },
     [B_POSITION_OPPONENT_LEFT] =
     {
-        [FALSE] = {16, 26},
-        [TRUE] = {105, 14},
+        [FALSE] = {117, 26},
+        [TRUE] = {113, 14},
     },
     [B_POSITION_PLAYER_RIGHT] =
     {
-        [TRUE] = {147, 96},
+        [TRUE] = {124, 96},
     },
     [B_POSITION_OPPONENT_RIGHT] =
     {
-        [TRUE] = {93, 39},
+        [TRUE] = {113, 39},
     },
 };
 
@@ -195,22 +195,22 @@ const struct OamData sOamData_TypeIcons =
 {
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
-    .shape = SPRITE_SHAPE(8x16),
-    .size = SPRITE_SIZE(8x16),
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
     .priority = 1,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = (16*16) * 9,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16) * 10,
+    .size = (16*16) * 10,
     .tag = TYPE_ICON_TAG,
 };
 
@@ -388,7 +388,7 @@ static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
 static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCoords, u32 typeNum)
 {
     *x = sTypeIconPositions[position][useDoubleBattleCoords].x;
-    *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (11 * typeNum);
+    *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (12 * typeNum);
 }
 
 static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y, u32 position, enum BattlerId battler, bool32 useDoubleBattleCoords)
@@ -415,9 +415,9 @@ static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enu
     enum BattleSide side = (useDoubleBattleCoords) ? B_SIDE_OPPONENT : B_SIDE_PLAYER;
 
     if (GetBattlerSide(GetBattlerAtPosition(position)) != side)
-        return FALSE;
+        return TRUE;
 
-    return !gTypesInfo[typeId].isSpecialCaseType;
+    return gTypesInfo[typeId].isSpecialCaseType;
 }
 
 static void SpriteCB_TypeIcon(struct Sprite *sprite)
@@ -435,7 +435,8 @@ static void SpriteCB_TypeIcon(struct Sprite *sprite)
     if (ShouldHideTypeIcon(battlerId))
     {
         sprite->x += GetTypeIconHideMovement(useDoubleBattleCoords, position);
-        ++sprite->tHideIconTimer;
+        // ++sprite->tHideIconTimer;
+        DestroyTypeIcon(sprite); // NEMO: Remove type icon slide out
         return;
     }
 
@@ -512,19 +513,21 @@ static s32 GetTypeIconHideMovement(bool32 useDoubleBattleCoords, u32 position)
     if (useDoubleBattleCoords)
     {
         if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_PLAYER_RIGHT)
-            return 1;
-        else
             return -1;
+        else
+            return 1;
     }
 
     if (position == B_POSITION_PLAYER_LEFT)
-        return -1;
-    else
         return 1;
+    else
+        return -1;
 }
 
 static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, s32 xPos)
 {
+    return 0; // NEMO: Remove type icon slide in
+
     if (useDoubleBattleCoords)
     {
         switch (position)

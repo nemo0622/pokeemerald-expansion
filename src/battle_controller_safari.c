@@ -5,6 +5,7 @@
 #include "battle_interface.h"
 #include "battle_message.h"
 #include "bg.h"
+#include "bw_battle_ui.h" // bwBattleUI
 #include "data.h"
 #include "item_menu.h"
 #include "link.h"
@@ -207,6 +208,7 @@ static void SafariOpenPokeblockCase(enum BattlerId battler)
 {
     if (!gPaletteFade.active)
     {
+        BattleUI_SetCursorMode(NUM_BUI_CURSOR_MODES); // bwBattleUI
         gBattlerControllerFuncs[battler] = CompleteWhenChosePokeblock;
         FreeAllWindowBuffers();
         OpenPokeblockCaseInBattle();

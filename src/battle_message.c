@@ -7,6 +7,10 @@
 #include "battle_setup.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
+// start bwBattleUI
+#include "bw_battle_ui.h"
+#include "config/bw_battle_ui.h"
+// end bwBattleUI
 #include "data.h"
 #include "event_data.h"
 #include "frontier_util.h"
@@ -1412,7 +1416,7 @@ const u8 gText_WhatWillPkmnDo[] = _("What will\n{B_BUFF1} do?");
 const u8 gText_WhatWillPkmnDo2[] = _("What will\n{B_PLAYER_NAME} do?");
 const u8 gText_WhatWillWallyDo[] = _("What will\nWALLY do?");
 const u8 gText_LinkStandby[] = _("{PAUSE 16}Link standby…");
-const u8 gText_BattleMenu[] = _("Battle{CLEAR_TO 56}Bag\nPokémon{CLEAR_TO 56}Run");
+const u8 gText_BattleMenu[] = _("{CLEAR_TO 1}Fight{CLEAR_TO 56}Bag\nParty{CLEAR_TO 56}Run");
 const u8 gText_SafariZoneMenu[] = _("Ball{CLEAR_TO 56}{POKEBLOCK}\nGo Near{CLEAR_TO 56}Run");
 const u8 gText_SafariZoneMenuFrlg[] = _("{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW 13 14 15}BALL{CLEAR_TO 56}BAIT\nROCK{CLEAR_TO 56}RUN");
 const u8 gText_MoveInterfacePP[] = _("PP ");
@@ -1518,25 +1522,25 @@ static const u8 sText_EmptyStatus[] = _("$$$$$$$");
 static const struct BattleWindowText sTextOnWindowsInfo_Normal[] =
 {
     [B_WIN_MSG] = {
-        .fillValue = PIXEL_FILL(0xF),
+        .fillValue = PIXEL_FILL(0x1),
         .fontId = FONT_NORMAL,
         .x = 0,
         .y = 1,
         .speed = 1,
         .color.foreground = 9,
         .color.background = 1,
-        .color.accent = 15,
+        .color.accent = 1,
         .color.shadow = 6,
     },
     [B_WIN_ACTION_PROMPT] = {
-        .fillValue = PIXEL_FILL(0xF),
+        .fillValue = PIXEL_FILL(0x1),
         .fontId = FONT_NORMAL,
         .x = 1,
         .y = 1,
         .speed = 0,
         .color.foreground = 9,
         .color.background = 1,
-        .color.accent = 15,
+        .color.accent = 1,
         .color.shadow = 6,
     },
     [B_WIN_ACTION_MENU] = {
@@ -2067,34 +2071,35 @@ static const struct BattleWindowText sTextOnWindowsInfo_KantoTutorial[] =
         .letterSpacing = 0,
         .lineSpacing = 1,
         .speed = 1,
-        .fgColor = 2,
-        .bgColor = 1,
-        .shadowColor = 3,
+        .color.foreground = 2,
+        .color.background = 1,
+        .color.accent = 1,
+        .color.shadow = 3,
     },
 };
 
 static const struct BattleWindowText sTextOnWindowsInfo_Arena[] =
 {
     [B_WIN_MSG] = {
-        .fillValue = PIXEL_FILL(0xF),
+        .fillValue = PIXEL_FILL(0x1),
         .fontId = FONT_NORMAL,
         .x = 0,
         .y = 1,
         .speed = 1,
         .color.foreground = 1,
         .color.background = 15,
-        .color.accent = 15,
+        .color.accent = 1,
         .color.shadow = 6,
     },
     [B_WIN_ACTION_PROMPT] = {
-        .fillValue = PIXEL_FILL(0xF),
+        .fillValue = PIXEL_FILL(0x1),
         .fontId = FONT_NORMAL,
         .x = 1,
         .y = 1,
         .speed = 0,
         .color.foreground = 1,
         .color.background = 15,
-        .color.accent = 15,
+        .color.accent = 1,
         .color.shadow = 6,
     },
     [B_WIN_ACTION_MENU] = {
@@ -3870,6 +3875,28 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
     bool32 copyToVram;
     struct TextPrinterTemplate printerTemplate;
     u8 speed;
+
+    // start bwBattleUI
+    if (BW_BATTLE_UI_TEXTBOX && BW_BATTLE_UI_MOVEBOX)
+    {
+        switch (windowId)
+        {
+        case B_WIN_ACTION_MENU:
+            if(BW_BATTLE_UI_INPUTBOX)
+                BattleUI_PopulateActionBox();
+            else
+                break;
+            // fallthrough
+        case B_WIN_PP:
+        case B_WIN_PP_REMAINING:
+        case B_WIN_SWITCH_PROMPT:
+        case B_WIN_MOVE_TYPE:
+            return;
+        default:
+            break;
+        }
+    }
+    // end bwBattleUI
 
     if (windowId & B_WIN_COPYTOVRAM)
     {
