@@ -147,7 +147,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Dartrix,
         .frontPicSize = MON_COORDS_SIZE(34, 47),
-        .frontPicYOffset = 8,
+        .frontPicYOffset = 9,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 8),
@@ -171,7 +171,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Dartrix,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(0, 5, SHADOW_SIZE_S)
+        SHADOW(0, 2, SHADOW_SIZE_S)
         FOOTPRINT(Dartrix)
         OVERWORLD(
             sPicTable_Dartrix,
@@ -236,7 +236,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 1,
         .frontPic = gMonFrontPic_Decidueye,
         .frontPicSize = MON_COORDS_SIZE(45, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 2,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 10),
@@ -263,7 +263,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Decidueye,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(-1, 13, SHADOW_SIZE_S)
+        SHADOW(7, 9, SHADOW_SIZE_M)
         FOOTPRINT(Decidueye)
         OVERWORLD(
             sPicTable_Decidueye,
@@ -396,7 +396,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Litten,
         .frontPicSize = MON_COORDS_SIZE(48, 40),
-        .frontPicYOffset = 12,
+        .frontPicYOffset = 10,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 5),
@@ -485,7 +485,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Torracat,
         .frontPicSize = MON_COORDS_SIZE(56, 64),
-        .frontPicYOffset = 2,
+        .frontPicYOffset = 7,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 10),
@@ -509,7 +509,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Torracat,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
-        SHADOW(5, 7, SHADOW_SIZE_M)
+        SHADOW(3, 3, SHADOW_SIZE_M)
         FOOTPRINT(Torracat)
         OVERWORLD(
             sPicTable_Torracat,
@@ -573,7 +573,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 1,
         .frontPic = gMonFrontPic_Incineroar,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 2,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 10),
@@ -600,7 +600,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Incineroar,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(4, 14, SHADOW_SIZE_L)
+        SHADOW(2, 9, SHADOW_SIZE_M)
         FOOTPRINT(Incineroar)
         OVERWORLD(
             sPicTable_Incineroar,
@@ -784,7 +784,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Brionne,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
-        SHADOW(-5, 6, SHADOW_SIZE_M)
+        SHADOW(2, 5, SHADOW_SIZE_M)
         FOOTPRINT(Brionne)
         OVERWORLD(
             sPicTable_Brionne,
@@ -849,7 +849,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .trainerOffset = 1,
         .frontPic = gMonFrontPic_Primarina,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
+        .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 8),
@@ -875,7 +875,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .iconSprite = gMonIcon_Primarina,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(-6, 11, SHADOW_SIZE_L)
+        SHADOW(3, 9, SHADOW_SIZE_L)
         FOOTPRINT(Primarina)
         OVERWORLD(
             sPicTable_Primarina,

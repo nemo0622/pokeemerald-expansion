@@ -2,7 +2,7 @@
 
 // textbox
 static const u32 sBWBattleUI_TextboxTiles[] = INCGFX_U32("graphics/battle_interface/bw/textbox.png", ".4bpp.smol");
-static const u16 sBWBattleUI_TextboxPalette[] = INCBIN_U16("graphics/battle_interface/bw/textbox.gbapal");
+static const u16 sBWBattleUI_TextboxPalette[] = INCGFX_U16("graphics/battle_interface/bw/textbox.png", ".gbapal");
 static const u32 sBWBattleUI_TextboxTilemap[] = INCBIN_U32("graphics/battle_interface/bw/textbox.bin.smolTM");
 
 // inputbox->actionbox

@@ -3811,7 +3811,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .iconSprite = gMonIcon_Malamar,
         .iconPalIndex = 2,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(5, 14, SHADOW_SIZE_M)
+        SHADOW(2, 11, SHADOW_SIZE_M)
         FOOTPRINT(Malamar)
         OVERWORLD(
             sPicTable_Malamar,

@@ -37,14 +37,18 @@ Tiles:
 Overworld Sprites:
 - Pokémon Inclement Emerald (From TeamAquasAssetRepo): Sparkling item
 
-Pokémon & In-Battle Trainer Sprites:
+Pokémon & In-Battle Sprites:
 - Individual Pokémon sprite credits are available in other documentation files
     - Special shoutout to SageDeoxys for their INCREDIBLE sprites and animations, without which my projects would be impossible, and to Egg3ggEgg for the wonderful commissions they completed for this game!
+- Battle Backgrounds:
+    - Combined spritework of CDRX73 and PurrfectDoodle, RavePossum, & Ruki
+    - Some background elements (such as rocks or trees) based on tiles by Zaebucca and Anima_Nel
+    - Color reduction by Nemo622
 - BronzeSwagger: Professor Burnet
 
 UI Sprites:
 - Zezitra: Alolan Region Map
-- LuigiTKO: Party Menu sprites!
+- LuigiTKO: Party Menu sprites (Also formed basis for many Pokémon overworld sprites!)
 
 Other:
 - Many Alolan Pokémon overworld sprites based on work by the PokéWilds team, primarily by Galenorla (w/ permission!)
@@ -61,6 +65,8 @@ Other:
     - Explanation: This only seems to occur on the last entry in Pokédex lists, and only when it ends partway through a row. Lowkey, if all dexes just have the right number of Pokémon this can be avoided lol #NowItsAFeature
 - Following Pokémon: Immediately appear and disappear instead of smoothly moving in and out of a Poké Ball
     - Explanation: This is an intentional workaround for a few buggy frames caused by MovementAction_EnterPokeball_StepX and MovementAction_ExitPokeball_X, which I have replaced with MovementAction_EnterPokeball_OneStep and MovementAction_ExitPokeball_OneStep functions. I kinda think it adds to the GBC-like charm though lol
+- Battle: Single frame of garbled text at the start of battle sometimes
+    - Explanation: This is a consequence of messing with mudskip's BW Battle UI. Can't seem to get it to go away, but I think using the fancy new UI is a worthy tradeoff
 
 
 # Code Stuff lol
