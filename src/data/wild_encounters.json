@@ -36907,6 +36907,36 @@
                 "species": "SPECIES_NONE"
               }
             ]
+          },
+          "water_mons": {
+            "encounter_rate": 2,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_WINGULL"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_REMORAID"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 5,
+                "max_level": 5,
+                "species": "SPECIES_PELIPPER"
+              }
+            ]
           }
         },
         {
@@ -36992,7 +37022,7 @@
               {
                 "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_SKITTY"
+                "species": "SPECIES_APPLIN"
               },
               {
                 "min_level": 5,
@@ -37002,7 +37032,7 @@
               {
                 "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_MAGNEMITE"
+                "species": "SPECIES_TYNAMO"
               },
               {
                 "min_level": 5,
@@ -37061,7 +37091,7 @@
               {
                 "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_SKITTY"
+                "species": "SPECIES_APPLIN"
               },
               {
                 "min_level": 5,
@@ -37071,7 +37101,7 @@
               {
                 "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_MAGNEMITE"
+                "species": "SPECIES_TYNAMO"
               },
               {
                 "min_level": 5,
@@ -37204,7 +37234,7 @@
               {
                 "min_level": 6,
                 "max_level": 9,
-                "species": "SPECIES_MAGNEMITE"
+                "species": "SPECIES_TYNAMO"
               },
               {
                 "min_level": 6,
@@ -37660,7 +37690,7 @@
               {
                 "min_level": 6,
                 "max_level": 9,
-                "species": "SPECIES_ZORUA_HISUI"
+                "species": "SPECIES_CHINGLING"
               },
               {
                 "min_level": 6,

@@ -2428,18 +2428,44 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 2,
         .weight = 5,
         .description = COMPOUND_STRING(
-            "It spends its entire life inside an\n"
-            "apple. It hides from its natural enemies,\n"
-            "bird Pokémon, by pretending it's just an\n"
-            "apple and nothing more."),
+            "Applin are actually tiny, wormlike\n"
+            "creatures - the apple that makes up\n"
+            "most of their body is something it\n"
+            "picks up from the environment.\n"
+            "\n"
+            "The apple is more than protection to\n"
+            "Applin. They slowly drink the juice\n"
+            "to help them grow strong."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Perhaps unsurprisingly, Applin are\n"
+            "found wherever fruit grows. Many\n"
+            "Trainers report finding Applin in\n"
+            "piles of Berries all around Alola.\n"
+            "\n"
+            "These Pokémon are also common in\n"
+            "trees around Paniola Town on Akala\n"
+            "Island."
+        ),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Applin,
         .frontPicSize = MON_COORDS_SIZE(32, 40),
-        .frontPicYOffset = 16,
-        .frontAnimFrames = sAnims_TwoFramePlaceHolder,
+        .frontPicYOffset = 11,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(0, 5),
+        ),
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Applin,
         .backPicSize = MON_COORDS_SIZE(40, 48),
@@ -2450,7 +2476,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .iconSprite = gMonIcon_Applin,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
-        SHADOW(-1, -3, SHADOW_SIZE_S)
+        SHADOW(-1, -1, SHADOW_SIZE_S)
         FOOTPRINT(Applin)
         OVERWORLD(
             sPicTable_Applin,
@@ -2499,19 +2525,45 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 3,
         .weight = 10,
         .description = COMPOUND_STRING(
-            "It ate a sour apple, and that induced its\n"
-            "evolution. In its cheeks, it stores an acid\n"
-            "capable of causing chemical burns."),
+            "Flapple stores a strong acid in its\n"
+            "cheeks created from the tart apple\n"
+            "juice. It frantically flaps its wings\n"
+            "to fly over foes and rain the acid\n"
+            "down.\n"
+            "If acid isn't working, Flapple will\n"
+            "ball itself up and drop straight on\n"
+            "other Pokémon, dealing a nasty blow."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Because of their natural camoflauge,\n"
+            "Flapple are hard to find. They\n"
+            "spend most of their time folded in\n"
+            "their apple, resting on trees or\n"
+            "near Berry piles."
+        ),
         .pokemonScale = 530,
         .pokemonOffset = 13,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Flapple,
         .frontPicSize = MON_COORDS_SIZE(56, 48),
-        .frontPicYOffset = 9,
-        .frontAnimFrames = sAnims_TwoFramePlaceHolder,
+        .frontPicYOffset = 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(0, 5),
+        ),
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .enemyMonElevation = 9,
+        .enemyMonElevation = 11,
         .backPic = gMonBackPic_Flapple,
         .backPicSize = MON_COORDS_SIZE(48, 56),
         .backPicYOffset = 8,
@@ -2521,7 +2573,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .iconSprite = gMonIcon_Flapple,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(-6, 11, SHADOW_SIZE_S)
+        SHADOW(0, 13, SHADOW_SIZE_S)
         FOOTPRINT(Flapple)
         OVERWORLD(
             sPicTable_Flapple,
@@ -2623,9 +2675,22 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 4,
         .weight = 130,
         .description = COMPOUND_STRING(
-            "Eating a sweet apple caused its evolution.\n"
-            "A nectarous scent wafts from its body,\n"
-            "luring in the bug Pokémon it preys on."),
+            "Appletun smell of sweet fruit and pie\n"
+            "due to juice secreted from its sweet\n"
+            "apple. It leaves a trail of shed\n"
+            "nectar and dough-like skin from its\n"
+            "back, which are candied and eaten.\n"
+            "\n"
+            "On the rare occasion it battles, it\n"
+            "uses sugary acid to deter foes."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Despite losing their apple disguise\n"
+            "upon evolution, Appletun are a rare\n"
+            "site in Alola. Those in the wild are\n"
+            "widely beloved due to their friendly\n"
+            "disposition and sweet, fruity smell."
+        ),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -2633,7 +2698,16 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .frontPic = gMonFrontPic_Appletun,
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 5,
-        .frontAnimFrames = sAnims_TwoFramePlaceHolder,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(2, 20),
+            ANIMCMD_FRAME(3, 15),
+            ANIMCMD_FRAME(2, 15),
+            ANIMCMD_FRAME(3, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 5),
+        ),
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Appletun,
         .backPicSize = MON_COORDS_SIZE(64, 56),
@@ -2644,7 +2718,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .iconSprite = gMonIcon_Appletun,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
-        SHADOW(5, 6, SHADOW_SIZE_L)
+        SHADOW(3, 5, SHADOW_SIZE_M)
         FOOTPRINT(Appletun)
         OVERWORLD(
             sPicTable_Appletun,
@@ -2747,17 +2821,40 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 4,
         .weight = 44,
         .description = COMPOUND_STRING(
-            "Dipplin is two creatures in one Pokémon.\n"
-            "Its evolution was triggered by a special\n"
-            "apple grown only in one place."),
+            "Syrupy Apples were recently brought\n"
+            "to Alola, allowing local Applin the\n"
+            "chance to evolve into Dipplin.\n"
+            "\n"
+            "This Pokémon is actually composed of\n"
+            "two 'wyrms' - one pokes its head out\n"
+            "of the apple during battle, while the\n"
+            "other remains coiled inside."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Syrupy Apples are not common in Alola\n"
+            "due to their recent introduction. As\n"
+            "such, there are not many Dipplin in\n"
+            "the wild."
+        ),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Dipplin,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 5,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontPicYOffset = 7,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(2, 10),
+            ANIMCMD_FRAME(3, 10),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 5),
+        ),
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Dipplin,
         .backPicSize = MON_COORDS_SIZE(64, 64),
@@ -2768,7 +2865,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .iconSprite = gMonIcon_Dipplin,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
-        SHADOW(-4, 8, SHADOW_SIZE_S)
+        SHADOW(-1, 4, SHADOW_SIZE_M)
         FOOTPRINT(Dipplin)
         OVERWORLD(
             sPicTable_Dipplin,
@@ -2810,22 +2907,49 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 18,
         .weight = 930,
         .description = COMPOUND_STRING(
-            "These capricious syrpents have\n"
-            "banded together. On the rare\n"
-            "occasion that their moods align,\n"
-            "their true power is unleashed."),
+            "Seven 'syrpents' make up Hydrapple,\n"
+            "with 3 to 5 poking their heads out\n"
+            "at a time.\n"
+            "\n"
+            "Each syrpent has a unique personality\n"
+            "and temperament. Their full power\n"
+            "is unleashed when all seven commit\n"
+            "to battle, but this is rare."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Very few Dipplin ever evolve into\n"
+            "Hydrapple. The use of the move\n"
+            "Dragon Cheer triggers evolution, but\n"
+            "most wild Dipplin never seem to\n"
+            "master the move.\n"
+            "Although not found in the wild, they\n"
+            "are happiest in tropical areas."
+        ),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Hydrapple,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 0,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 5),
+        ),
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_Hydrapple,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 2,
+        .backPicYOffset = 0,
         //.backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_Hydrapple,
         .shinyPalette = gMonShinyPalette_Hydrapple,
@@ -2836,7 +2960,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         FOOTPRINT(Hydrapple)
         OVERWORLD(
             sPicTable_Hydrapple,
-            SIZE_64x64,
+            SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
@@ -4273,10 +4397,24 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 4,
         .weight = 34,
         .description = COMPOUND_STRING(
-            "Via the protrusion on its head, it senses\n"
-            "other creatures' emotions. If you don't\n"
-            "have a calm disposition, it will never\n"
-            "warm up to you."),
+            "Hatenna sense the feelings of other\n"
+            "Pokémon with the appendage on their\n"
+            "head. If they live in an area with\n"
+            "high predation, the stress of the\n"
+            "prey species takes a toll on Hatenna\n"
+            "and tires them out.\n"
+            "Curiously, these Pokémon are alln"
+            "female."),
+        .habitat = COMPOUND_STRING(
+            "It tends to avoid areas with tough\n"
+            "Pokémon or constantly-afraid prey\n"
+            "species, as negative emotions will\n"
+            "tire them out.\n"
+            "\n"
+            "Hatenna have been found in Hau'oli\n"
+            "City's Shopping District, gaining\n"
+            "strength from happy tourists."
+        ),
         .pokemonScale = 491,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4350,9 +4488,20 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 6,
         .weight = 48,
         .description = COMPOUND_STRING(
-            "No matter who you are, if you bring strong\n"
-            "emotions near this Pokémon, it will silence\n"
-            "you violently."),
+            "Its blue hair looks like a witch hat,\n"
+            "making Hattrem popular with people\n"
+            "who believe in magic.\n"
+            "\n"
+            "It uses its 'ponytail'-like hair as\n"
+            "powerful arms, capable of carrying\n"
+            "its body weight and controlling magic\n"
+            "energy."),
+        .habitat = COMPOUND_STRING(
+            "Hattrem are not common in the wild.\n"
+            "They typically inhabit remote areas\n"
+            "with few people, and they can detect\n"
+            "Trainers' intent to capture them."
+        ),
         .pokemonScale = 422,
         .pokemonOffset = 12,
         .trainerScale = 256,
@@ -4422,9 +4571,20 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .height = 21,
         .weight = 51,
         .description = COMPOUND_STRING(
-            "It emits psychic power strong enough to\n"
-            "cause headaches as a deterrent to the\n"
-            "approach of others."),
+            "Hatterene were once thought to be\n"
+            "nothing more than folklore about\n"
+            "the mysterious 'Forest Witch'.\n"
+            "It took years of collecting hair\n"
+            "samples from their forest habitat\n"
+            "to convince researchers it was\n"
+            "real."),
+        .habitat = COMPOUND_STRING(
+            "This Pokémon is almost never found\n"
+            "in the wild. They seem to prefer\n"
+            "remote forests with no humans nearby,\n"
+            "and they simply teleport away from\n"
+            "Trainers who enter their territory."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 365,

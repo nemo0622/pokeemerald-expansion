@@ -571,9 +571,11 @@ Bonsly
 Level: 8
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 
-Magnemite
+Tynamo
 Level: 8
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Tackle
+- Thunder Wave
 
 === TRAINER_LASS_HIROMI ===
 Name: Hiromi
@@ -594,13 +596,12 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Leafage
 - Block
 
-Magnemite
+Tynamo
 Level: 9
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder Shock
-- Sonic Boom
+- Tackle
 - Thunder Wave
-- Magnet Bomb
+- Spark
 
 === TRAINER_SCHOOL_GIRL_MIA ===
 Name: Mia

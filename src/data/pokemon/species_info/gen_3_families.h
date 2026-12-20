@@ -2542,10 +2542,23 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 95,
         .description = COMPOUND_STRING(
-            "It makes its nest on a sheer cliff at the\n"
-            "edge of the sea. It has trouble keeping\n"
-            "its wings flapping in flight. Instead, it\n"
-            "soars on updrafts."),
+            "Fishers keep an eye out for Wingull.\n"
+            "They can lead boats to areas with\n"
+            "many fish Pokémon, however, they're\n"
+            "sure to take a few for themselves!\n"
+            "\n"
+            "Its body is so light, it can raise\n"
+            "up on ocean breezes and fly without\n"
+            "flapping its wings."),
+        .habitat = COMPOUND_STRING(
+            "Wingull are common sights on beaches\n"
+            "and while exploring the sea. In fact,\n"
+            "some people in Alola see them as\n"
+            "pests!\n"
+            "\n"
+            "Some locations include Hau'oli\n"
+            "Outskirts and (???)."
+        ),
         .pokemonScale = 295,
         .pokemonOffset = -2,
         .trainerScale = 256,
@@ -2633,10 +2646,23 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 280,
         .description = COMPOUND_STRING(
-            "It skims the tops of waves as it flies.\n"
-            "When it spots prey, it uses its large beak\n"
-            "to scoop up the victim with water.\n"
-            "It protects its eggs in its beak."),
+            "Pelipper have been recognized for\n"
+            "their giant bill for many years.\n"
+            "Some towns employ Pelipper as mail\n"
+            "couriers, storing letters and gifts\n"
+            "in their bills.\n"
+            "Wild individuals use their massive\n"
+            "mouths to eat hordes of fish Pokémon\n"
+            "in a single swallow."),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon are commonly found\n"
+            "soaring above the ocean surrounding\n"
+            "Alola. Some can even be seen floating\n"
+            "in thw water to rest their wings.\n"
+            "\n"
+            "They can be found in (???)\n"
+            "and (???)."
+        ),
         .pokemonScale = 288,
         .pokemonOffset = 1,
         .trainerScale = 256,
@@ -3334,10 +3360,25 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 4,
         .weight = 45,
         .description = COMPOUND_STRING(
-            "It loves to eat damp, composted soil in\n"
-            "forests. If you enter a forest after a\n"
-            "long rain, you can see many Shroomish\n"
-            "feasting on composted soil."),
+            "These strange Pokémon tend to bury\n"
+            "themselves in fallen leaves on the\n"
+            "forest floor, basking in the warmth\n"
+            "of the decomposing matter.\n"
+            "\n"
+            "Shroomish release toxic spores in a\n"
+            "frantic burst when scared. Traners\n"
+            "should approach with caution."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Shroomish thrive in tropical forests.\n"
+            "Areas with lots of tall grass and\n"
+            "high forest cover are where they're\n"
+            "typically found.\n"
+            "\n"
+            "Many Trainers catch a Shroomish to\n"
+            "help them on their first trial, just\n"
+            "outside Verdant Cavern."
+        ),
         .pokemonScale = 513,
         .pokemonOffset = 22,
         .trainerScale = 256,
@@ -3417,10 +3458,25 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 12,
         .weight = 392,
         .description = COMPOUND_STRING(
-            "It scatters spores from holes in the cap\n"
-            "on its head. It loves warm and humid\n"
-            "climates. It feeds on trees and plants in\n"
-            "fields and forests."),
+            "Breloom is an odd Pokémon, preferring\n"
+            "to hop around instead of walking. It\n"
+            "stretches its tiny arms to deliver\n"
+            "powerful punches, adding to its weird\n"
+            "look.\n"
+            "Some Breloom seem to benefit from\n"
+            "the effects of poison, turning the\n"
+            "chemicals into their own power."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Like Shroomish, Breloom do best in\n"
+            "tropical forests, feeding on decaying\n"
+            "plant material and fungi.\n"
+            "\n"
+            "People on Poni Island say that the\n"
+            "best way to find a Breloom is to\n"
+            "follow a path of punched, broken\n"
+            "trees."
+        ),
         .pokemonScale = 324,
         .pokemonOffset = 6,
         .trainerScale = 256,
@@ -10236,17 +10292,30 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 2,
         .weight = 6,
         .description = COMPOUND_STRING(
-            "There is an orb inside its mouth.\n"
-            "When it hops, the orb bounces all\n"
-            "over and makes a ringing sound.\n"
-            "It can cry for an awfully long time."),
+            "Wild Chingling use the orb in their\n"
+            "mouths to deter threatening foes\n"
+            "with loud ringing, jingling noises.\n"
+            "\n"
+            "When they feel calm, Chingling float\n"
+            "softly in the air, quietly jingling\n"
+            "as it bobs up and down."),
+        .habitat = COMPOUND_STRING(
+            "Chingling make their homes in rural\n"
+            "areas, often near mountains or foggy\n"
+            "valleys. Like many other Psychic-type\n"
+            "Pokémon, they are drawn to burial\n"
+            "sites.\n"
+            "\n"
+            "Reported locations include Hau'oli\n"
+            "Cemetery and Route 2."
+        ),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Chingling,
         .frontPicSize = MON_COORDS_SIZE(40, 40),
-        .frontPicYOffset = -4,
+        .frontPicYOffset = 3,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 30),
             ANIMCMD_FRAME(1, 8),
@@ -10296,7 +10365,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .baseSpeed     = 65,
         .baseSpAttack  = 95,
         .baseSpDefense = P_UPDATED_STATS >= GEN_7 ? 90 : 80,
-        .types = MON_TYPES(TYPE_PSYCHIC),
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_STEEL),
         .catchRate = 45,
     #if P_UPDATED_EXP_YIELDS >= GEN_7
         .expYield = 159,
@@ -10322,10 +10391,22 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .height = 6,
         .weight = 10,
         .description = COMPOUND_STRING(
-            "They fly about very actively when the hot\n"
-            "season arrives. They communicate among\n"
-            "themselves using seven different and\n"
-            "distinguishing cries."),
+            "Chimecho softly jingle in the wind\n"
+            "while they calmly float around. In\n"
+            "warm weather, this relaxed demeanor\n"
+            "vanishes, replaced with energetic\n"
+            "flight along wind gusts.\n"
+            "\n"
+            "It uses seven distinct chime sounds\n"
+            "to communicate wants or emotions."),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon are mostly found in\n"
+            "rural areas, where they regularly\n"
+            "bond with local people who see them\n"
+            "as a sign of good fortune.\n"
+            "As such, there are relatively few\n"
+            "Chimecho that are truly 'wild'."
+        ),
         .pokemonScale = 505,
         .pokemonOffset = 0,
         .trainerScale = 256,

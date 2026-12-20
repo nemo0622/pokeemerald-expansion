@@ -7315,10 +7315,24 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 4,
         .weight = 42,
         .description = COMPOUND_STRING(
-            "It's accustomed to luxury because it used\n"
-            "to live with Alolan royalty. Highly smart\n"
-            "and proud, it's famously difficult to\n"
-            "handle, but that also makes it popular."),
+            "Meowth was introduced to Alola from\n"
+            "foreign lands as a gift to the royal\n"
+            "family. This pampering made Meowth\n"
+            "arrogant and prideful.\n"
+            "\n"
+            "These Pokémon needs lots of attention\n"
+            "from Trainers to grow close to them.\n"
+            "Once bonded, they are very loyal."),
+        .habitat = COMPOUND_STRING(
+            "A few Alolan Meowth escaped the royal\n"
+            "palace, quickly becoming one of the\n"
+            "most common feral Pokémon on the\n"
+            "islands. They are found in most urban\n"
+            "areas, and many fields and forests.\n"
+            "\n"
+            "Large packs of Meowth roam Hau'oli\n"
+            "City and the surrounding grasslands."
+        ),
         .pokemonScale = 480,
         .pokemonOffset = 19,
         .trainerScale = 256,
@@ -7396,10 +7410,23 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 11,
         .weight = 330,
         .description = COMPOUND_STRING(
-            "It looks down on everyone other than\n"
-            "itself. In contrast to its lovely face, it\n"
-            "is so brutal that it tortures its weakened\n"
-            "prey rather than finishing them off."),
+            "Persian in Alola are extremely smart.\n"
+            "This intelligence makes them all the\n"
+            "more prideful, using cruel tactics\n"
+            "in battle and toying with foes.\n"
+            "\n"
+            "The round faces of Alolan Persian are\n"
+            "seen as status symbols. Those with\n"
+            "larger faces are considered lucky."),
+        .habitat = COMPOUND_STRING(
+            "Unlike Meowth, Persian are not a\n"
+            "regular sight in the wild. Alolan\n"
+            "Meowth typically evolve to protect\n"
+            "loved ones - usually, their Trainer.\n"
+            "\n"
+            "Despite this, there are reports of\n"
+            "wild Persian in (???)."
+        ),
         .pokemonScale = 320,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -7425,7 +7452,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .backPic = gMonBackPic_PersianAlola,
         .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 8,
+        .backPicYOffset = 13,
         //.backAnimId = BACK_ANIM_NONE,
         .palette = gMonPalette_PersianAlola,
         .shinyPalette = gMonShinyPalette_PersianAlola,
@@ -11963,10 +11990,23 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 7,
         .weight = 420,
         .description = COMPOUND_STRING(
-            "There are a hundred or so of them living\n"
-            "in Alola's waste-disposal site. They're all\n"
-            "hard workers who eat a lot of trash. Grimer\n"
-            "seems to relish any and all kinds of trash."),
+            "It may seem strange, but Grimer in\n"
+            "Alola are widely beloved, unlike its\n"
+            "unpopular cousin in Kanto. This is\n"
+            "because Alolan Grimer is better at\n"
+            "breaking down trash before it starts\n"
+            "to stink.\n"
+            "Grimer's 'teeth' are crystallized\n"
+            "toxins, and they pack a punch!"),
+        .habitat = COMPOUND_STRING(
+            "Alolan Grimer congregate in groups\n"
+            "of up to 100 individuals around trash\n"
+            "disposal sites. They're also found\n"
+            "wherever litter is available to eat.\n"
+            "\n"
+            "Many young Trainers catch Grimer at\n"
+            "Alola Leo School on Melemele Island."
+        ),
         .pokemonScale = 258,
         .pokemonOffset = 10,
         .trainerScale = 256,
@@ -13416,10 +13456,24 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 5,
         .weight = 130,
         .description = COMPOUND_STRING(
-            "It resembles an ancient Poké Ball design.\n"
-            "When excited, it discharges the electric\n"
-            "current it has stored in its belly, then\n"
-            "lets out a great, uproarious laugh."),
+            "Voltorb in Alola seem to be related\n"
+            "to those of Kanto, however, they\n"
+            "resemble those of ancient Hisui.\n"
+            "\n"
+            "Unlike other regions, these Voltorb\n"
+            "are very friendly. By basking in the\n"
+            "sun, they build electric energy to\n"
+            "release when excited."),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon are typically found in\n"
+            "the sunniest locations in Alola.\n"
+            "Of course, they also love areas with\n"
+            "electric activity.\n"
+            "\n"
+            "Many can be found along Mahalo Trail\n"
+            "on Melemele Island, thriving near\n"
+            "Tapu Koko's traditional home."
+        ),
         .pokemonScale = 364,
         .pokemonOffset = -8,
         .trainerScale = 256,
@@ -13498,10 +13552,21 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .height = 12,
         .weight = 710,
         .description = COMPOUND_STRING(
-            "The tissue on the surface of its body is\n"
-            "similar in composition to an Apricorn.\n"
-            "When irritated, it lets loose an electric\n"
-            "current equal to 20 lightning bolts."),
+            "Electrode in Alola resemble those\n"
+            "from ancient Hisui, with a body made\n"
+            "from a wood-like Berry material.\n"
+            "\n"
+            "It converts solar energy into huge\n"
+            "stores of electricity. If something\n"
+            "threatens the Voltorb it looks over,\n"
+            "Electrode releases it all at once."),
+        .habitat = COMPOUND_STRING(
+            "Wild Electrode are rare, but a few\n"
+            "have been reported over the years.\n"
+            "They seem to prefer environments with\n"
+            "many Voltorb, naturally taking the\n"
+            "role of protector to young ones."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 256,

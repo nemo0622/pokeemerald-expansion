@@ -23934,7 +23934,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_GIGANTAMAX_FORMS
 
 #if P_GEN_9_CROSS_EVOS
-    const u32 gMonFrontPic_Dipplin[] = INCGFX_U32("graphics/pokemon/dipplin/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Dipplin[] = INCGFX_U32("graphics/pokemon/dipplin/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Dipplin[] = INCGFX_U16("graphics/pokemon/dipplin/normal.pal", ".gbapal");
     const u32 gMonBackPic_Dipplin[] = INCGFX_U32("graphics/pokemon/dipplin/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Dipplin[] = INCGFX_U16("graphics/pokemon/dipplin/shiny.pal", ".gbapal");
@@ -23950,7 +23950,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
-    const u32 gMonFrontPic_Hydrapple[] = INCGFX_U32("graphics/pokemon/hydrapple/front.png", ".4bpp.smol");
+    const u32 gMonFrontPic_Hydrapple[] = INCGFX_U32("graphics/pokemon/hydrapple/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Hydrapple[] = INCGFX_U16("graphics/pokemon/hydrapple/normal.pal", ".gbapal");
     const u32 gMonBackPic_Hydrapple[] = INCGFX_U32("graphics/pokemon/hydrapple/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Hydrapple[] = INCGFX_U16("graphics/pokemon/hydrapple/shiny.pal", ".gbapal");
@@ -23959,7 +23959,7 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Hydrapple[] = INCGFX_U8("graphics/pokemon/hydrapple/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
-    const u32 gObjectEventPic_Hydrapple[] = INCGFX_COMP("graphics/pokemon/hydrapple/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+    const u32 gObjectEventPic_Hydrapple[] = INCGFX_COMP("graphics/pokemon/hydrapple/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Hydrapple[] = INCGFX_U16("graphics/pokemon/hydrapple/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Hydrapple[] = INCGFX_U16("graphics/pokemon/hydrapple/overworld_shiny.pal", ".gbapal");

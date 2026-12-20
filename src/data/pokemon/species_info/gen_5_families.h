@@ -9688,10 +9688,24 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 2,
         .weight = 3,
         .description = COMPOUND_STRING(
-            "These Pokémon move in schools.\n"
-            "One alone can emit only a trickle of\n"
-            "electricity, so a group of them gathers\n"
-            "to unleash a powerful electric shock."),
+            "Researchers use Tynamo and Wishiwashi\n"
+            "as examples of Convergent Evolution:\n"
+            "both small fish have gray-white color\n"
+            "and exhibit schooling behavior, but\n"
+            "they are not closely related.\n"
+            "\n"
+            "Their electricity is weak on its own,\n"
+            "but groups of Tynamo can be strong."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Tynamo is amphibious, meaning it can\n"
+            "live both in and out of water. It\n"
+            "generally prefers to keep its skin\n"
+            "moist.\n"
+            "\n"
+            "Tourists love watching Tynamo float\n"
+            "around in Hau'oli City."
+        ),
         .pokemonScale = 682,
         .pokemonOffset = 24,
         .trainerScale = 256,
@@ -9700,21 +9714,18 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(40, 24),
         .frontPicYOffset = 22,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 25),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
-            ANIMCMD_FRAME(0, 5),
-            ANIMCMD_FRAME(1, 5),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 7),
+            ANIMCMD_FRAME(0, 7),
+            ANIMCMD_FRAME(1, 7),
+            ANIMCMD_FRAME(0, 7),
+            ANIMCMD_FRAME(1, 7),
+            ANIMCMD_FRAME(0, 7),
+            ANIMCMD_FRAME(1, 7),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(2, 8),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_V_SLIDE_WOBBLE_SMALL,
@@ -9771,10 +9782,24 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 12,
         .weight = 220,
         .description = COMPOUND_STRING(
-            "These Pokémon have a big appetite.\n"
-            "It wraps itself around its prey and\n"
-            "paralyzes it with electricity from the\n"
-            "round spots on its sides. Then it chomps."),
+            "Evolving from tiny Tynamo, Eelektrik\n"
+            "is a strikingly fearsome Pokémon.\n"
+            "Its long body and sharp teeth are\n"
+            "built for wrapping around prey and\n"
+            "chomping down, delivering a deadly\n"
+            "electric shock.\n"
+            "Due to its Levitate ability, it has\n"
+            "no natural weaknesses."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Like its previous form, Eelektrik is\n"
+            "amphibious. It tends to live in spots\n"
+            "where it can hide in shadows and wait\n"
+            "for prey.\n"
+            "\n"
+            "These Pokémon have been found in\n"
+            "underwater caves near (???)."
+        ),
         .pokemonScale = 282,
         .pokemonOffset = 4,
         .trainerScale = 256,
@@ -9783,11 +9808,15 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(48, 64),
         .frontPicYOffset = 6,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 25),
-            ANIMCMD_FRAME(0, 4),
-            ANIMCMD_FRAME(1, 25),
-            ANIMCMD_FRAME(0, 4),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
         .enemyMonElevation = 8,
@@ -9842,10 +9871,22 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 21,
         .weight = 805,
         .description = COMPOUND_STRING(
-            "They crawl out of the ocean using their\n"
-            "arms. They will attack prey on shore and\n"
-            "immediately drag it into the ocean, with\n"
-            "their sucker mouths."),
+            "Eelektross is an apex predator.\n"
+            "It can use its long body to wrap\n"
+            "around prey, sinking sharp teeth and\n"
+            "claws so deep they can't be pulled\n"
+            "out.\n"
+            "Parents tell kids scary stories about\n"
+            "Eelektross to keep them from going\n"
+            "too deep while swimming."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Eelektross are found in submarine\n"
+            "caves, coming ashore to chase prey.\n"
+            "Very few are found in the wild, as\n"
+            "Eelektrik need a power boost from\n"
+            "a rare Thunder Stone to evolve."
+        ),
         .pokemonScale = 256,
         .pokemonOffset = 1,
         .trainerScale = 365,
@@ -9854,11 +9895,18 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .frontPicSize = MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 6,
         .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 27),
-            ANIMCMD_FRAME(0, 27),
-            ANIMCMD_FRAME(1, 24),
-            ANIMCMD_FRAME(0, 25),
-            ANIMCMD_FRAME(1, 27),
+            ANIMCMD_FRAME(0, 30),
+            ANIMCMD_FRAME(1, 8),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(3, 5),
+            ANIMCMD_FRAME(2, 5),
+            ANIMCMD_FRAME(3, 5),
+            ANIMCMD_FRAME(2, 5),
+            ANIMCMD_FRAME(3, 5),
+            ANIMCMD_FRAME(2, 5),
+            ANIMCMD_FRAME(3, 5),
+            ANIMCMD_FRAME(2, 8),
+            ANIMCMD_FRAME(1, 10),
             ANIMCMD_FRAME(0, 5),
         ),
         .frontAnimId = ANIM_BOUNCE_ROTATE_TO_SIDES_SMALL_SLOW,

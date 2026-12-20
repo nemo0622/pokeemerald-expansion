@@ -4728,10 +4728,24 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 15,
         .weight = 140,
         .description = COMPOUND_STRING(
-            "Its drill-tipped tail is used to burrow into\n"
-            "the ground backwards. This Pokémon is\n"
-            "known to make its nest in complex shapes\n"
-            "deep under the ground."),
+            "Dunsparce are considered to be\n"
+            "ecosystem engineers by ecologists.\n"
+            "They burrow deep, winding nests into\n"
+            "hard stone that most other Pokémon\n"
+            "can't naturally break.\n"
+            "These burrows become the home of many\n"
+            "other Pokémon, like Diglett and Nacli.\n"
+            "Dunsparce is always kind to them."
+        ),
+        .habitat = COMPOUND_STRING(
+            "These Pokémon lie motionless for\n"
+            "months in pitch black caves. Some\n"
+            "have been seen emerging and burrowing\n"
+            "in the sandy beaches of Alola.\n"
+            "\n"
+            "Dunsparce nests have been found along\n"
+            "Route 2 and in (???)."
+        ),
         .pokemonScale = 316,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4809,10 +4823,20 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 36,
         .weight = 392,
         .description = COMPOUND_STRING(
-            "This Pokémon uses its hard tail to\n"
-            "make its nest by boring holes into\n"
-            "bedrock deep underground. The nest\n"
-            "can reach lengths of over six miles."),
+            "Dudunsparce is longer than its first\n"
+            "form, with a far harder tail. It\n"
+            "uses this strength to burrow nests\n"
+            "deep into Alola's volcanic rock,\n"
+            "often being the first Pokémon to\n"
+            "recolonize areas recently covered in\n"
+            "lava."
+        ),
+        .habitat = COMPOUND_STRING(
+            "Dudunsparce is a rare sight. They\n"
+            "spend the majority of their lives\n"
+            "deep underground, always expanding\n"
+            "their nests further into the bedrock."
+        ),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
@@ -4883,10 +4907,23 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 45,
         .weight = 474,
         .description = COMPOUND_STRING(
-            "A recent study uncovered that the\n"
-            "number of segments a Dudunsparce's\n"
-            "body has is determined by the\n"
-            "Pokémon's genes."),
+            "Dudunsparce with three segments were\n"
+            "thought to be baseless rumors until\n"
+            "a few years ago, when a Trainer took\n"
+            "one right to Professor Kukui and\n"
+            "ended the debate then and there.\n"
+            "\n"
+            "Only one in one hundred Dunsparce\n"
+            "carry the gene to grow 3 segments."
+        ),
+        .habitat = COMPOUND_STRING(
+            "If standard Dudunsparce is rare, then\n"
+            "the three-segment variant is almost\n"
+            "mythical. Trainers who hope to have\n"
+            "one should prepare to raise dozens of\n"
+            "Dunsparce before finding one with the\n"
+            "right genetic combination."
+        ),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
