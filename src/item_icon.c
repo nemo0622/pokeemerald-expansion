@@ -6,7 +6,9 @@
 #include "item_icon.h"
 #include "malloc.h"
 #include "move.h"
+#include "palette.h"
 #include "sprite.h"
+#include "window.h"
 #include "constants/items.h"
 
 // EWRAM vars
@@ -118,6 +120,61 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, enum Item itemId)
 
         return spriteId;
     }
+}
+
+// Changed from 'BlitItemIconToWindow'
+u8 BlitSelectWheelIconToWindow(u16 iconId, u8 windowId, u16 x, u16 y, void * paletteDest) {
+    if (!AllocItemIconTemporaryBuffers())
+        return 16;
+
+    u16 itemId = ITEM_NONE;
+    
+    switch(iconId)
+    {
+        case 1:
+            itemId = ITEM_SEL_WHEEL_RIDE_PAGER;
+            break;
+        case 2:
+            itemId = ITEM_SEL_WHEEL_REFRESH;
+            break;
+        case 3:
+        default:
+            itemId = gSaveBlock1Ptr->registeredItem;
+            break;
+        case 4:
+            itemId = ITEM_SEL_WHEEL_ROTOM_REALITY;
+            break;
+        case 5:
+            itemId = ITEM_SEL_WHEEL_TAUROS_CHARGE;
+            break;
+        case 6:
+            itemId = ITEM_SEL_WHEEL_DODRIO_GRAZE;
+            break;
+        case 7:
+            itemId = ITEM_SEL_WHEEL_ARCHEOPS_GLIDE;
+            break;
+        case 8:
+            itemId = ITEM_SEL_WHEEL_BEWEAR_SHOVE;
+            break;
+    }
+
+    DecompressDataWithHeaderWram(GetItemIconPic(itemId), gItemIconDecompressionBuffer);
+    CopyItemIconPicTo4x4Buffer(gItemIconDecompressionBuffer, gItemIcon4x4Buffer);
+    BlitBitmapToWindow(windowId, gItemIcon4x4Buffer, x, y, 32, 32);
+
+    // // if paletteDest is nonzero, copies the decompressed palette directly into it
+    // // otherwise, loads the compressed palette into the windowId's BG palette ID
+    // if (paletteDest) {
+    //     DecompressDataWithHeaderWram((u32 *)GetItemIconPalette(itemId), gItemIconDecompressionBuffer);
+    //     CpuFastCopy(gItemIconDecompressionBuffer, paletteDest, PLTT_SIZE_4BPP);
+    // } else {
+    //     LoadPalette(GetItemIconPalette(itemId), BG_PLTT_ID(gWindows[windowId].window.paletteNum), PLTT_SIZE_4BPP);
+    // }
+
+    LoadPalette(GetItemIconPalette(itemId), BG_PLTT_ID(gWindows[windowId].window.paletteNum), PLTT_SIZE_4BPP);
+    FreeItemIconTemporaryBuffers();
+    
+    return 0;
 }
 
 u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u16 tilesTag, u16 paletteTag, enum Item itemId)

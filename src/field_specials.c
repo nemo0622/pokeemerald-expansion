@@ -1006,15 +1006,16 @@ void FieldShowRegionMap(void)
     SetMainCallback2(CB2_FieldShowRegionMap);
 }
 
-static void CB2_FieldUseRidePager(void)
-{
-    NemoPRUI_Init(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-}
+// Unused with new Pokeride system
+// static void CB2_FieldUseRidePager(void)
+// {
+//     NemoPRUI_Init(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+// }
 
-void FieldUseRidePager(void)
-{
-    SetMainCallback2(CB2_FieldUseRidePager);
-}
+// void FieldUseRidePager(void)
+// {
+//     SetMainCallback2(CB2_FieldUseRidePager);
+// }
 
 static bool32 IsBuildingPCTile(u32 tileId)
 {

@@ -1638,27 +1638,28 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
     }
 }
 
-// Called by `ItemUseOutOfBattle_RidePager`, which is what the Ride Pager item calls!
-static void ItemUseOnFieldCB_RidePager(u8 taskId)
-{    
-    LockPlayerFieldControls();
-    ScriptContext_SetupScript(EventScript_RidePager);
-    DestroyTask(taskId);
-}
+// Now unused, if all goes according to plan lol
+// // Called by `ItemUseOutOfBattle_RidePager`, which is what the Ride Pager item calls!
+// static void ItemUseOnFieldCB_RidePager(u8 taskId)
+// {    
+//     LockPlayerFieldControls();
+//     ScriptContext_SetupScript(EventScript_RidePager);
+//     DestroyTask(taskId);
+// }
 
-void ItemUseOutOfBattle_RidePager(u8 taskId)
-{
-    if (!gTasks[taskId].tUsingRegisteredKeyItem)
-    {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_RidePager;
-        gFieldCallback = FieldCB_UseItemOnField;
-        gBagMenu->newScreenCallback = CB2_ReturnToField;
-        Task_FadeAndCloseBagMenu(taskId);
-    }
-    else
-    {
-        gTasks[taskId].func = ItemUseOnFieldCB_RidePager;
-    }
-}
+// void ItemUseOutOfBattle_RidePager(u8 taskId)
+// {
+//     if (!gTasks[taskId].tUsingRegisteredKeyItem)
+//     {
+//         sItemUseOnFieldCB = ItemUseOnFieldCB_RidePager;
+//         gFieldCallback = FieldCB_UseItemOnField;
+//         gBagMenu->newScreenCallback = CB2_ReturnToField;
+//         Task_FadeAndCloseBagMenu(taskId);
+//     }
+//     else
+//     {
+//         gTasks[taskId].func = ItemUseOnFieldCB_RidePager;
+//     }
+// }
 
 #undef tUsingRegisteredKeyItem

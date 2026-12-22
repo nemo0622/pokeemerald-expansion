@@ -1,12 +1,14 @@
 #include "global.h"
 #include "battle_setup.h"
 #include "bike.h"
+#include "bg.h"
 #include "coord_event_weather.h"
 #include "daycare.h"
 #include "debug.h"
 #include "dexnav.h"
 #include "faraway_island.h"
 #include "event_data.h"
+#include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
@@ -20,11 +22,18 @@
 #include "field_specials.h"
 #include "fldeff_misc.h"
 #include "follower_npc.h"
+#include "gpu_regs.h"
+#include "graphics.h"
+#include "item.h"
+#include "item_icon.h"
 #include "item_menu.h"
 #include "link.h"
+#include "map_name_popup.h"
 #include "match_call.h"
+#include "menu.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "palette.h"
 #include "pokemon.h"
 #include "rotom_start_menu.h"
 #include "safari_zone.h"
@@ -42,6 +51,7 @@
 #include "constants/field_poison.h"
 #include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
@@ -86,6 +96,451 @@ static void SetMsgSignPostAndVarFacing(enum Direction playerDirection);
 static void SetUpWalkIntoSignScript(const u8 *script, enum Direction playerDirection);
 static u32 GetFacingSignpostType(u16 metatileBehvaior, enum Direction direction);
 static const u8 *GetSignpostScriptAtMapPosition(struct MapPosition *position);
+
+// Control Wheel stuff
+// Immune to blending; doesn't conflict with tags in event_object_movement
+#define PAL_TAG_SELECT_WHEEL  0x9000
+static void Task_SelectWheel(u8 taskId);
+
+// Note - other graphics referenced in item_icon.c!
+static const u32 sSelectWheelBoxGfx[] = INCGFX_U32("graphics/select_wheel/select_wheel_box.png", ".4bpp");
+static const u16 sSelectWheelBoxPal[] = INCGFX_U16("graphics/select_wheel/select_wheel_box.png", ".gbapal");
+static const struct SpritePalette sSpritePalette_SelectWheelBox = {
+    .data = sSelectWheelBoxPal,
+    .tag = PAL_TAG_SELECT_WHEEL,
+};
+
+static const struct SpriteFrameImage sPicTable_SelectWheelBox[] = {
+    obj_frame_tiles(sSelectWheelBoxGfx),
+};
+
+const struct OamData sOam_SelectWheelBox = {
+    .shape = SPRITE_SHAPE(32x32),
+    .size = SPRITE_SIZE(32x32),
+    .priority = 1,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .affineMode = ST_OAM_AFFINE_DOUBLE,
+};
+
+const struct OamData sOam_SelectWheelBoxWin = {
+    .shape = SPRITE_SHAPE(32x32),
+    .size = SPRITE_SIZE(32x32),
+    .priority = 1,
+    .objMode = ST_OAM_OBJ_WINDOW,
+    .affineMode = ST_OAM_AFFINE_OFF,
+};
+
+static const union AnimCmd sSpriteAnim_SelectWheelBox[] =
+{
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+
+static const union AnimCmd *const sSpriteAnimTable_SelectWheelBox[] =
+{
+    sSpriteAnim_SelectWheelBox
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBox0[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBox1[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0xC0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBox2[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x80, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBox3[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x40, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBoxGrow0[] =
+{
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0, 0),
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x120, 0, 0),
+    AFFINEANIMCMD_FRAME(0x120, 0x120, 0, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x110, 0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBoxGrow1[] =
+{
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x120, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x120, 0x120, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x110, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0xC0, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0xC0, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBoxGrow2[] =
+{
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x120, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x120, 0x120, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x110, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x80, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x80, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_SelectWheelBoxGrow3[] =
+{
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0xC0, 0xC0, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0xE0, 0xE0, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x120, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x120, 0x120, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x110, 0x110, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x40, 0),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0x40, 0),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_SelectWheelBox[] =
+{
+    sAffineAnim_SelectWheelBox0,
+    sAffineAnim_SelectWheelBox1,
+    sAffineAnim_SelectWheelBox2,
+    sAffineAnim_SelectWheelBox3,
+    sAffineAnim_SelectWheelBoxGrow0,
+    sAffineAnim_SelectWheelBoxGrow1,
+    sAffineAnim_SelectWheelBoxGrow2,
+    sAffineAnim_SelectWheelBoxGrow3,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_SelectWheelBox = {
+    .tileTag = PAL_TAG_SELECT_WHEEL,
+    .paletteTag = PAL_TAG_SELECT_WHEEL,
+    .oam = &sOam_SelectWheelBox,
+    .anims = sSpriteAnimTable_SelectWheelBox,
+    .images = sPicTable_SelectWheelBox,
+    .affineAnims = sAffineAnims_SelectWheelBox,
+    .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_SelectWheelBoxWin = {
+    .tileTag = PAL_TAG_SELECT_WHEEL,
+    .paletteTag = PAL_TAG_SELECT_WHEEL,
+    .oam = &sOam_SelectWheelBoxWin,
+    .anims = sSpriteAnimTable_SelectWheelBox,
+    .images = sPicTable_SelectWheelBox,
+    .affineAnims = sAffineAnims_SelectWheelBox,
+    .callback = SpriteCallbackDummy,
+};
+
+static const u8 sSelectWheelBoxXPos[4] = {(DISPLAY_WIDTH / 2), (DISPLAY_WIDTH / 2) + 32, (DISPLAY_WIDTH / 2), (DISPLAY_WIDTH / 2) - 32};
+static const u8 sSelectWheelBoxYPos[4] = {(DISPLAY_HEIGHT / 2) - 32, (DISPLAY_HEIGHT / 2), (DISPLAY_HEIGHT / 2) + 32, (DISPLAY_HEIGHT / 2)};
+
+// static EWRAM_DATA u16 ALIGNED(4) sSelectWheelExtraPalette[16] = {0}; // Not used anymore I dont think
+EWRAM_DATA bool8 selectWheelPageTwo = FALSE; // FALSE = Page 1, TRUE = Page 2 (PokéRide options)
+
+#define tUsingRegisteredKeyItem data[3] // See usage in item_use.c
+
+// Returns [1-4] based on dpad, or 0 otherwise
+static u32 DpadInputToRegisteredItemIndex() {
+    u32 i = 0;
+    if (JOY_NEW(DPAD_UP))
+        i = 1;
+    else if (JOY_NEW(DPAD_RIGHT))
+        i = 2;
+    else if (JOY_NEW(DPAD_DOWN))
+        i = 3;
+    else if (JOY_NEW(DPAD_LEFT))
+        i = 4;
+    
+    return i;
+}
+
+bool8 UseSelectWheelOnField(void)
+{
+
+    u32 taskId;
+
+    HideMapNamePopUpWindow();
+    ChangeBgY_ScreenOff(0, 0, BG_COORD_SET);
+
+    selectWheelPageTwo = FALSE;
+
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    PlayerFreeze();
+    StopPlayerAvatar();
+    taskId = CreateTask(Task_SelectWheel, 8);
+    gTasks[taskId].tUsingRegisteredKeyItem = TRUE;
+
+    return TRUE;
+
+}
+
+// static void HBlankCB_SelectWheel(void) {
+//     u32 vCount = REG_VCOUNT;
+//     if (vCount >= DISPLAY_HEIGHT) {
+//         sSelectWheelExtraPalette[0] = 0;
+//         return;
+//     }
+//     // Copy item 3
+//     if (vCount >= 64 && sSelectWheelExtraPalette[0] == 0) {
+//         CpuFastCopy(sSelectWheelExtraPalette, (void *)(BG_PLTT + PLTT_ID(13) * 2), PLTT_SIZE_4BPP);
+//         sSelectWheelExtraPalette[0] = 0x8000;
+//     }
+// }
+
+#define tState data[0]
+// 4 box sprites
+#define tBoxSprite (data + 1)
+#define tBoxWinSprite (data + 5)
+// 4 icon windows
+#define tIconWindow (data + 9)
+
+// Free Select Wheel gfx using sprites & windows from task data
+static void FreeSelectWheelGfx(s16 *data) {
+    u32 i;
+    struct Sprite *sprite;
+    FreeSpriteTilesByTag(PAL_TAG_SELECT_WHEEL);
+    FreeSpritePaletteByTag(PAL_TAG_SELECT_WHEEL);
+    // free box sprites
+    for (i = 0; i < 8; i++) {
+        if (tBoxSprite[i] >= MAX_SPRITES)
+            continue;
+        sprite = &gSprites[tBoxSprite[i]];
+        FreeSpriteOamMatrix(sprite);
+        DestroySprite(sprite);
+    }
+    // free item windows
+    for (i = 0; i < 4; i++) {
+        if (tIconWindow[i] == WINDOW_NONE)
+            continue;
+        FillWindowPixelBuffer(tIconWindow[i], 0);
+        // CopyWindowToVram(tIconWindow[i], COPYWIN_GFX);
+        ClearStdWindowAndFrame(tIconWindow[i], TRUE); // Clears window and prevents artifacting bug
+        RemoveWindow(tIconWindow[i]);
+    }
+    SetHBlankCallback(NULL);
+}
+
+static void Task_SelectWheel(u8 taskId) {
+    u32 i, j;
+    s16 *data = gTasks[taskId].data;
+    struct Sprite *sprite;
+    switch (tState)
+    {
+    case 0:
+    {
+        LoadSpritePalette(&sSpritePalette_SelectWheelBox);
+        LoadSpriteSheetByTemplate(&sSpriteTemplate_SelectWheelBox, 0, 0);
+
+        for (i = 0; i < 4; i++) {
+            // Create box sprite
+            tBoxSprite[i] = j = CreateSprite(&sSpriteTemplate_SelectWheelBox, sSelectWheelBoxXPos[i], sSelectWheelBoxYPos[i], 0);
+            if (j < MAX_SPRITES)
+                StartSpriteAffineAnim(&gSprites[j], i);
+            tBoxWinSprite[i] = MAX_SPRITES;
+            
+            // For each registered item the player has, create a window and blit its icon to it
+            tIconWindow[i] = WINDOW_NONE;
+            tIconWindow[i] = j = AddWindowParameterized(0, sSelectWheelBoxXPos[i] / 8 - 2, sSelectWheelBoxYPos[i] / 8 - 2, 4, 4, i == 3 ? 13 : 13 + i, 16*(i+9));
+            if (j == WINDOW_NONE)
+                continue;
+            PutWindowTilemap(j);
+
+            // Depending on which box we're loading, load different gfx
+            // The modified BlitSelectWheelIconToWindow function in item_icon.c handles this
+            if(!selectWheelPageTwo)
+            {
+                // Page 1 - Basic Select options
+                switch(j)
+                {
+                    case 1: // Up arrow - PokéRide
+                        BlitSelectWheelIconToWindow(1, j, 4, 4, NULL);
+                        break;
+                    case 2: // Right arrow - Pokémon Refresh
+                        BlitSelectWheelIconToWindow(2, j, 4, 4, NULL);
+                        break;
+                    case 3: // Down arrow - Selected Item (if any)
+                        BlitSelectWheelIconToWindow(3, j, 4, 4, NULL);
+                        break;
+                    case 4: // Left arrow - Rotom Reality?
+                    default:
+                        BlitSelectWheelIconToWindow(4, j, 4, 4, NULL);
+                        break;
+                }
+            }
+            else
+            {
+                // Page 2 - PokéRide options
+                switch(j)
+                {
+                    case 1: // Up arrow - Tauros Charge
+                        BlitSelectWheelIconToWindow(5, j, 4, 4, NULL);
+                        break;
+                    case 2: // Right arrow - Dodrio Graze
+                        BlitSelectWheelIconToWindow(6, j, 4, 4, NULL);
+                        break;
+                    case 3: // Down arrow - Archeops Glide
+                        BlitSelectWheelIconToWindow(7, j, 4, 4, NULL);
+                        break;
+                    case 4: // Left arrow - Bewear Shove
+                    default:
+                        BlitSelectWheelIconToWindow(8, j, 4, 4, NULL);
+                        break;
+                }
+            }
+
+            CopyWindowToVram(j, COPYWIN_FULL);
+        }
+        // SetHBlankCallback(HBlankCB_SelectWheel);
+        // EnableInterrupts(INTR_FLAG_VBLANK | INTR_FLAG_HBLANK); // This fixes a flickering bug when commented out... ok
+        PlaySE(SE_WIN_OPEN);
+        // in dark caves, we need to spawn OBJWIN sprites to show the boxes
+        tState = (gSaveBlock1Ptr->flashLevel > 1) ? 4 : 1;
+        break;
+    }
+    case 1: // process input
+    {
+        if (JOY_NEW(B_BUTTON) || JOY_NEW(SELECT_BUTTON)) {
+            PlaySE(SE_SELECT);
+            tState = 3; // destroy and unfreeze
+            break;
+        }
+
+        i = DpadInputToRegisteredItemIndex();
+
+        if (i == 0 || data[i] == MAX_SPRITES)
+            break;
+
+        if(!selectWheelPageTwo)
+        {
+            switch(i)
+            {
+                case 1: // Up arrow - PokéRide
+                    selectWheelPageTwo = TRUE;
+                    PlaySE(SE_SELECT);
+                    StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                    data[15] = data[i];
+                    tState = 5; // Wait for PokéRide page switch animation
+                    return;
+                    break;
+                case 2: // Right arrow - Pokémon Refresh
+                    break;
+                case 3: // Down arrow - Selected Item (if any)
+                    if(gSaveBlock1Ptr->registeredItem != ITEM_NONE)
+                    {
+                        // Get selected item from saveblock and store in special var
+                        gSpecialVar_ItemId = gSaveBlock1Ptr->registeredItem;
+                    }
+                    else
+                    {
+                        // No selected item, just close select menu
+                        PlaySE(SE_SELECT);
+                        tState = 3; // destroy and unfreeze
+                    }
+                    break;
+                case 4: // Left arrow - Rotom Reality?
+                default:
+                    selectWheelPageTwo = TRUE;
+                    PlaySE(SE_SELECT);
+                    StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                    data[15] = data[i];
+                    tState = 6; // Wait for Rotom Reality fade animation
+                    return;
+                    break;
+            }
+        }
+        else
+        {
+            switch(i)
+            {
+                case 1: // Up arrow - Tauros Charge
+                    break;
+                case 2: // Right arrow - Dodrio Graze
+                    break;
+                case 3: // Down arrow - Archeops Glide
+                    break;
+                case 4: // Left arrow - Bewear Shove
+                default:
+                    break;
+            }
+        }
+
+        PlaySE(SE_SELECT);
+        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+        data[15] = data[i];
+        tState = 2; // wait for anim to Item Use code
+        break;
+    }
+    case 2:
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        FreeSelectWheelGfx(data);
+        // NEMO TODO:
+        // Create task here based on which option is selected!
+        // OLD LINE: i = CreateTask(GetItemFieldFunc(gSaveBlock1Ptr->registeredItemCompat), 8);
+        i = CreateTask(GetItemFieldFunc(gSpecialVar_ItemId), 8);
+        gTasks[i].tUsingRegisteredKeyItem = TRUE;
+        DestroyTask(taskId);
+        break;
+    case 3:
+        FreeSelectWheelGfx(data);
+        ScriptUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        DestroyTask(taskId);
+        break;
+    case 4:
+        // Enable sprites to be shown inside WINOBJ
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+        SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WINOBJ_OBJ);
+        // Create box sprites, but in OBJWIN mode
+        for (i = 0; i < 4; i++)
+            tBoxWinSprite[i] = CreateSprite(&sSpriteTemplate_SelectWheelBoxWin, sSelectWheelBoxXPos[i], sSelectWheelBoxYPos[i], 0);
+        tState = 1;
+        break;
+    case 5: // Waits for PokéRide page switch animation
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        FreeSelectWheelGfx(data);
+        tState = 0;
+        break;
+    case 6: // Waits for Rotom Reality open animation
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        FreeSelectWheelGfx(data);
+        DestroyTask(taskId);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
+        CreateTask(Task_RotomPhone_RotomRealityMenu_Open, 8);
+        break;
+    }
+}
+
+#undef tState
+#undef tBoxSprite
+#undef tIconWindow
+#undef tUsingRegisteredKeyItem
+
 
 void FieldClearPlayerInput(struct FieldInput *input)
 {
@@ -237,7 +692,8 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->tookStep && TryFindHiddenPokemon())
         return TRUE;
 
-    if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
+    // if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
+    if (input->pressedSelectButton && UseSelectWheelOnField() == TRUE)
         return TRUE;
 
     if (input->pressedRButton && TryStartDexNavSearch())

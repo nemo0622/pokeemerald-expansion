@@ -127,7 +127,7 @@ static void RotomPhone_OverworldMenu_PrintAdventure(u8 taskId);
 static void RotomPhone_OverworldMenu_UpdateMenuPrompt(u8 taskId);
 
 
-static void Task_RotomPhone_RotomRealityMenu_Open(u8 taskId);
+// static void Task_RotomPhone_RotomRealityMenu_Open(u8 taskId);
 static void RotomPhone_RotomRealityMenu_Init(void);
 static void RotomPhone_RotomRealityMenu_SetupCB(void);
 
@@ -2587,7 +2587,7 @@ static void Task_RotomPhone_OverworldMenu_CloseForSafari(u8 taskId)
 
 
 // Rotom Phone Rotom Reality Menu
-static void Task_RotomPhone_RotomRealityMenu_Open(u8 taskId)
+void Task_RotomPhone_RotomRealityMenu_Open(u8 taskId)
 {
     if (!gPaletteFade.active)
     {

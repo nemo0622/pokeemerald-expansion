@@ -1052,7 +1052,13 @@ enum __attribute__((packed)) Item
     ITEM_GLIMMORANITE = 873,
 
     // Custom items for Alola
-    ITEM_RIDE_PAGER = 874,
+    ITEM_SEL_WHEEL_RIDE_PAGER = 874,        // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_REFRESH = 875,           // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_ROTOM_REALITY = 876,     // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_TAUROS_CHARGE = 877,     // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_DODRIO_GRAZE = 878,      // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_ARCHEOPS_GLIDE = 879,    // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_BEWEAR_SHOVE = 880,      // Icon used for Select Wheel options
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

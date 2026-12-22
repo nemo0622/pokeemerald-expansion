@@ -244,4 +244,6 @@ enum RotomPhone_Colours
 
 void RotomPhone_StartMenu_Open(bool32 firstInit);
 
+void Task_RotomPhone_RotomRealityMenu_Open(u8 taskId);
+
 #endif // GUARD_ROTOM_START_MENU_H

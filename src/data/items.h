@@ -15829,7 +15829,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
 
-    [ITEM_RIDE_PAGER] =
+    [ITEM_SEL_WHEEL_RIDE_PAGER] =
     {
         .name = ITEM_NAME("Ride Pager"),
         .price = 0,
@@ -15840,9 +15840,109 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_RidePager,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_RidePager,
         .iconPalette = gItemIconPalette_RidePager,
+    },
+
+    [ITEM_SEL_WHEEL_REFRESH] =
+    {
+        .name = ITEM_NAME("RefreshPager"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to begin\n"
+            "Pokémon Refresh.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Refresh,
+        .iconPalette = gItemIconPalette_Refresh,
+    },
+
+    [ITEM_SEL_WHEEL_ROTOM_REALITY] =
+    {
+        .name = ITEM_NAME("RotomReality"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to open\n"
+            "Rotom Reality.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RotomReality,
+        .iconPalette = gItemIconPalette_RotomReality,
+    },
+
+    [ITEM_SEL_WHEEL_TAUROS_CHARGE] =
+    {
+        .name = ITEM_NAME("Ride Tauros"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to begin\n"
+            "Tauros Charge.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_TaurosCharge,
+        .iconPalette = gItemIconPalette_TaurosCharge,
+    },
+    [ITEM_SEL_WHEEL_DODRIO_GRAZE] =
+    {
+        .name = ITEM_NAME("Ride Dodrio"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to begin\n"
+            "Dodrio Graze.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DodrioGraze,
+        .iconPalette = gItemIconPalette_DodrioGraze,
+    },
+    [ITEM_SEL_WHEEL_ARCHEOPS_GLIDE] =
+    {
+        .name = ITEM_NAME("RideArcheops"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to begin\n"
+            "Archeops Glide.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_ArcheopsGlide,
+        .iconPalette = gItemIconPalette_ArcheopsGlide,
+    },
+    [ITEM_SEL_WHEEL_BEWEAR_SHOVE] =
+    {
+        .name = ITEM_NAME("Ride Bewear"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Used to begin\n"
+            "Bewear Shove.\n"
+            ""),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BewearShove,
+        .iconPalette = gItemIconPalette_BewearShove,
     },
 };
 

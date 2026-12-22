@@ -76,7 +76,8 @@ u16 NemoPokedex_GetSpeciesCurrentNum(u16 species);
 
 // ----------------------------------- PokéRide ----------------------------------
 
-void Task_OpenNemoPRUI(u8 taskId);
-void NemoPRUI_Init(MainCallback callback);
+// Old functions
+// void Task_OpenNemoPRUI(u8 taskId);
+// void NemoPRUI_Init(MainCallback callback);
 
 #endif

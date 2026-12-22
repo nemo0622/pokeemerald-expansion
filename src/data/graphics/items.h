@@ -2113,5 +2113,17 @@ const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon
 
 
 
-const u32 gItemIcon_RidePager[] = INCGFX_U32("graphics/items/icons/ride_pager.png", ".4bpp.smol");
-const u16 gItemIconPalette_RidePager[] = INCGFX_U16("graphics/items/icons/ride_pager.png", ".gbapal");
+const u32 gItemIcon_RidePager[] = INCGFX_U32("graphics/select_wheel/icon_ride_pager.png", ".4bpp.smol");
+const u16 gItemIconPalette_RidePager[] = INCGFX_U16("graphics/select_wheel/icon_ride_pager.png", ".gbapal");
+const u32 gItemIcon_Refresh[] = INCGFX_U32("graphics/select_wheel/icon_refresh.png", ".4bpp.smol");
+const u16 gItemIconPalette_Refresh[] = INCGFX_U16("graphics/select_wheel/icon_refresh.png", ".gbapal");
+const u32 gItemIcon_RotomReality[] = INCGFX_U32("graphics/select_wheel/icon_rotom_reality.png", ".4bpp.smol");
+const u16 gItemIconPalette_RotomReality[] = INCGFX_U16("graphics/select_wheel/icon_rotom_reality.png", ".gbapal");
+const u32 gItemIcon_TaurosCharge[] = INCGFX_U32("graphics/select_wheel/icon_tauros_charge.png", ".4bpp.smol");
+const u16 gItemIconPalette_TaurosCharge[] = INCGFX_U16("graphics/select_wheel/icon_tauros_charge.png", ".gbapal");
+const u32 gItemIcon_DodrioGraze[] = INCGFX_U32("graphics/select_wheel/icon_dodrio_graze.png", ".4bpp.smol");
+const u16 gItemIconPalette_DodrioGraze[] = INCGFX_U16("graphics/select_wheel/icon_dodrio_graze.png", ".gbapal");
+const u32 gItemIcon_ArcheopsGlide[] = INCGFX_U32("graphics/select_wheel/icon_archeops_glide.png", ".4bpp.smol");
+const u16 gItemIconPalette_ArcheopsGlide[] = INCGFX_U16("graphics/select_wheel/icon_archeops_glide.png", ".gbapal");
+const u32 gItemIcon_BewearShove[] = INCGFX_U32("graphics/select_wheel/icon_bewear_shove.png", ".4bpp.smol");
+const u16 gItemIconPalette_BewearShove[] = INCGFX_U16("graphics/select_wheel/icon_bewear_shove.png", ".gbapal");

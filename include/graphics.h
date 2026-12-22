@@ -1790,6 +1790,18 @@ extern const u16 gItemIconPalette_TwiceSpicedRadish[];
 
 extern const u32 gItemIcon_RidePager[];
 extern const u16 gItemIconPalette_RidePager[];
+extern const u32 gItemIcon_Refresh[];
+extern const u16 gItemIconPalette_Refresh[];
+extern const u32 gItemIcon_RotomReality[];
+extern const u16 gItemIconPalette_RotomReality[];
+extern const u32 gItemIcon_TaurosCharge[];
+extern const u16 gItemIconPalette_TaurosCharge[];
+extern const u32 gItemIcon_DodrioGraze[];
+extern const u16 gItemIconPalette_DodrioGraze[];
+extern const u32 gItemIcon_ArcheopsGlide[];
+extern const u16 gItemIconPalette_ArcheopsGlide[];
+extern const u32 gItemIcon_BewearShove[];
+extern const u16 gItemIconPalette_BewearShove[];
 
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];
