@@ -71,7 +71,7 @@
 #define FLAG_GOT_PSYCHIC_Z_CRYSTAL      0x30
 #define FLAG_GOT_STEEL_Z_CRYSTAL        0x31
 
-#define FLAG_UNLOCKED_ROTOM_PHONE       0x32
+#define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag
 #define FLAG_UNUSED_0x034    0x34 // Unused Flag
 #define FLAG_UNUSED_0x035    0x35 // Unused Flag
@@ -1390,7 +1390,7 @@
 #define FLAG_VISITED_SEAFOLK_VILLAGE                (SYSTEM_FLAGS + 0x1A)
 #define FLAG_VISITED_EXEGGUTOR_ISLAND               (SYSTEM_FLAGS + 0x1B)
 #define FLAG_VISITED_BATTLE_TREE                    (SYSTEM_FLAGS + 0x1C)
-#define FLAG_VISITED_LOCATION_15                    (SYSTEM_FLAGS + 0x1D)
+#define FLAG_VISITED_VERDANT_CAVERN                 (SYSTEM_FLAGS + 0x1D)
 #define FLAG_VISITED_LOCATION_16                    (SYSTEM_FLAGS + 0x1E)
 
 #define FLAG_IS_CHAMPION                            (SYSTEM_FLAGS + 0x1F) // Seems to be related to linking.
@@ -1516,12 +1516,12 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNLOCKED_POKERIDE_TAUROS               (SYSTEM_FLAGS + 0x85)
-#define FLAG_UNLOCKED_POKERIDE_STOUTLAND            (SYSTEM_FLAGS + 0x86)
-#define FLAG_UNLOCKED_POKERIDE_LAPRAS               (SYSTEM_FLAGS + 0x87)
-#define FLAG_UNLOCKED_POKERIDE_DODRIO               (SYSTEM_FLAGS + 0x88)
-#define FLAG_UNLOCKED_POKERIDE_FLYGON               (SYSTEM_FLAGS + 0x89)
-#define FLAG_UNLOCKED_POKERIDE_BEWEAR               (SYSTEM_FLAGS + 0x8A)
+#define FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE        (SYSTEM_FLAGS + 0x85)
+#define FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE         (SYSTEM_FLAGS + 0x86)
+#define FLAG_UNLOCKED_POKERIDE_DEWGONG_PADDLE       (SYSTEM_FLAGS + 0x87)
+#define FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE       (SYSTEM_FLAGS + 0x88)
+#define FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE       (SYSTEM_FLAGS + 0x89)
+#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
 #define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
 #define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
 #define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag

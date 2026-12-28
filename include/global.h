@@ -252,6 +252,12 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+struct PokeRide
+{
+    u16 monGfxId;           // Current mon graphicsId
+    u16 desiredMonGfxId;    // Desired mon graphicsId
+};
+
 // quest menu
 #include "constants/quests.h"
 
@@ -282,6 +288,8 @@ struct SaveBlock3
     u8 subQuests[SUB_FLAGS_COUNT];
 
     u8 nemoPokedexVariant; // Which dex (Alolan, Melemele-Poni, or Ultra) is loaded
+    struct PokeRide PokeRide;
+    u8 pokeRideId; // 1 = Tauros, 2 = Dodrio, 3 = Mudsdale
 
 }; /* max size 1624 bytes */
 

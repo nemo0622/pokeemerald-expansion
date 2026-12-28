@@ -36,6 +36,7 @@
 #include "party_menu.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "pokeride.h"
 #include "script.h"
 #include "sound.h"
 #include "strings.h"
@@ -76,11 +77,13 @@ static void Task_StartUseRepel(u8);
 static void Task_StartUseLure(u8 taskId);
 static void Task_UseRepel(u8);
 static void Task_UseLure(u8 taskId);
-static void Task_CloseCantUseKeyItemMessage(u8);
+// static void Task_CloseCantUseKeyItemMessage(u8);
 static void SetDistanceOfClosestHiddenItem(u8, s16, s16);
 static void CB2_OpenPokeblockFromBag(void);
 static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
+
+static void ItemUseOnFieldCB_RideCapsule(u8);
 
 static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
@@ -212,7 +215,7 @@ static void DisplayCannotDismountBikeMessage(u8 taskId, bool8 isUsingRegisteredK
     DisplayCannotUseItemMessage(taskId, isUsingRegisteredKeyItemOnField, sText_CantDismountBike);
 }
 
-static void Task_CloseCantUseKeyItemMessage(u8 taskId)
+void Task_CloseCantUseKeyItemMessage(u8 taskId)
 {
     ClearDialogWindowAndFrame(0, TRUE);
     DestroyTask(taskId);
@@ -310,6 +313,53 @@ static void ItemUseOnFieldCB_Bike(u8 taskId)
     FollowerNPC_HandleBike();
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_RideCapsule(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s16 coordsY;
+    s16 coordsX;
+    u8 behavior;
+    PlayerGetDestCoords(&coordsX, &coordsY);
+    behavior = MapGridGetMetatileBehaviorAt(coordsX, coordsY);
+    if (FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE || MetatileBehavior_IsVerticalRail(behavior) == TRUE || MetatileBehavior_IsHorizontalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedHorizontalRail(behavior) == TRUE)
+    {
+        DisplayCannotDismountBikeMessage(taskId, tUsingRegisteredKeyItem);
+    }
+    else
+    {
+        if (Overworld_IsBikingAllowed() && !IsBikingDisallowedByPlayer() && FollowerNPCCanBike())
+        {
+            sItemUseOnFieldCB = ItemUseOnFieldCB_RideCapsule;
+            SetUpItemUseOnFieldCallback(taskId);
+        }
+        else
+        {
+            DisplayDadsAdviceCannotUseItemMessage(taskId, tUsingRegisteredKeyItem);
+        }
+    }
+}
+
+static void ItemUseOnFieldCB_RideCapsule(u8 taskId)
+{
+    bool8 wasRiding = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING);
+
+    GetOnOffPokeRide();
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+
+    bool8 isRiding = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING);
+
+    if (wasRiding != isRiding)
+    {
+        if (isRiding)
+            StartPokeRideMountFieldEffect();
+        else
+            StartPokeRideUnmountFieldEffect();
+    }
+
     DestroyTask(taskId);
 }
 

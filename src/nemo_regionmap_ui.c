@@ -15,6 +15,7 @@
 #include "gba/macro.h"
 #include "menu_helpers.h"
 #include "menu.h"
+#include "metaprogram.h"
 #include "scanline_effect.h"
 #include "sprite.h"
 #include "constants/rgb.h"
@@ -207,57 +208,60 @@ static void NemoRMUI_GetMapPosFromMapHeader(void);
 static void NemoRMUI_DisplayPlayerHead(void);
 static void NemoRMUI_BufferLocationInfo(void);
 
+// 20 tiles tall x 30 tiles wide
+// MUST BE UPDATED WITH EVERY NEW MAPSEC
+static const u8 sRegionMapSecMatrix[20][30] = {
+
+    //                      x=0                             1                               2                               3                               4                               5                               6                               7                               8                               9                               10                              11                              12                              13                              14                              15                              16                              17                              18                              19                              20                              21                              22                              23                              24                              25                              26                              27                              28                              29
+    /*y0*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 1*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 2*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 3*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 4*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_ROUTE_2,            MAPSEC_VERDANT_CAVERN,               MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 5*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_ROUTE_2,                 MAPSEC_NONE,                MAPSEC_MAHALO_TRAIL,                MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 6*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_ROUTE_2,                 MAPSEC_NONE,                  MAPSEC_IKI_TOWN,                  MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 7*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_ROUTE_2,                 MAPSEC_NONE,                  MAPSEC_ROUTE_1,                 MAPSEC_ROUTE_1,                  MAPSEC_ROUTE_1,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 8*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_HAUOLI_CITY,         MAPSEC_HAUOLI_CITY,             MAPSEC_ALOLA_LEO_SCHOOL,        MAPSEC_ALOLA_LEO_SCHOOL,      MAPSEC_HAUOLI_OUTSKIRTS,              MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /* 9*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*10*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*11*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*12*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*13*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*14*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*15*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*16*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*17*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*18*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+    
+    /*19*/             {MAPSEC_NONE,                   MAPSEC_NONE,                     MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE,                    MAPSEC_NONE},
+
+};
+
 // HELPER FUNCTIONS FOR REGION MAP CODE
 // Takes in the given X and Y positions and returns a map header (MAPSEC)
-// MUST BE UPDATED WITH EVERY NEW MAPSEC
+// Draws from sRegionMapSecMatrix!
 static u8 NemoRMUI_GetMapHeaderFromCursorXY(u8 x, u8 y)
 {
 
-    switch(x)
-    {
-        case 6:
-            if(y == 8)
-                return MAPSEC_HAUOLI_CITY;
-            else
-                return MAPSEC_NONE;
-        case 7:
-            if(y == 8)
-                return MAPSEC_HAUOLI_CITY;
-            else
-                return MAPSEC_NONE;
-        case 8:
-            if(y == 5)
-                return MAPSEC_MAHALO_TRAIL;
-            else if(y == 6)
-                return MAPSEC_IKI_TOWN;
-            else if(y == 7)
-                return MAPSEC_ROUTE_1;
-            else if(y == 8)
-                return MAPSEC_ALOLA_LEO_SCHOOL;
-            else
-                return MAPSEC_NONE;
-        case 9:
-            if(y == 7)
-                return MAPSEC_ROUTE_1;
-            else if(y == 8)
-                return MAPSEC_ALOLA_LEO_SCHOOL;
-            else
-                return MAPSEC_NONE;
-        case 10:
-            if(y == 7)
-                return MAPSEC_ROUTE_1;
-            else if(y == 8)
-                return MAPSEC_HAUOLI_OUTSKIRTS;
-            else
-                return MAPSEC_NONE;
-            break;
-        default:
-            return MAPSEC_NONE; // Should make text box blank
-            break;
-    }
-
-    // Fallback: just returns current map header
-    return gMapHeader.regionMapSectionId;
+    return sRegionMapSecMatrix[y][x];
 
 }
 
@@ -292,6 +296,14 @@ static void NemoRMUI_GetMapPosFromMapHeader(void)
         case MAPSEC_MAHALO_TRAIL:
             gSpecialVar_0x8000 = 8;     // x
             gSpecialVar_0x8001 = 5;     // y
+            break;
+        case MAPSEC_ROUTE_2:
+            gSpecialVar_0x8000 = 6;     // x
+            gSpecialVar_0x8001 = 6;     // y
+            break;
+        case MAPSEC_VERDANT_CAVERN:
+            gSpecialVar_0x8000 = 7;     // x
+            gSpecialVar_0x8001 = 4;     // y
             break;
         default:
             gSpecialVar_0x8000 = 4;
@@ -332,6 +344,12 @@ static void NemoRMUI_BufferLocationInfo(void)
         case MAPSEC_MAHALO_TRAIL:
             StringCopy(gStringVar2, COMPOUND_STRING("This ancient path leads uphill to\nthe Ruins of Conflict, where the\nlegendary Tapu Koko is said to rest.\nOnly the Island Kahuna and certain\nTrainers are allowed access."));
             break;
+        case MAPSEC_ROUTE_2:
+            StringCopy(gStringVar2, COMPOUND_STRING("Plenty of folks travel Route 2\nheaded south to Hau'oli City.\nBig Wave Beach is a major attraction\nhere, allowing Trainers and skilled\nsurfers to ride Mantine."));
+            break;
+        case MAPSEC_VERDANT_CAVERN:
+            StringCopy(gStringVar2, COMPOUND_STRING("Verdant Cavern is the first Trial\nlocation on Melemele Island for\nTrainers undergoing the Island\nChallenge. It has been considered\nsacred for centuries."));
+            break;
         default: // Fallback
             StringCopy(gStringVar2, COMPOUND_STRING("This area of Alola has been little\nexplored. There is always more to learn!"));
             break;
@@ -368,6 +386,9 @@ static void NemoRMUI_DisplayPlayerHead(void)
         case MAPSEC_HAUOLI_CITY:
             playerSprite_xOffset = 8; // 4 additional pixels to the right to center it
             break;
+        case MAPSEC_ROUTE_2:
+            playerSprite_yOffset = 0; // 4 fewer pixels (so 4 pixels up) to center it
+            break;
     }
 
     playerSprite_xPos = (gSpecialVar_0x8000 * 8) + playerSprite_xOffset;
@@ -378,13 +399,13 @@ static void NemoRMUI_DisplayPlayerHead(void)
     {
         LoadCompressedSpriteSheet(&sSpriteSheet_PlayerSprite_Elio);
         LoadSpritePalette(&sSpritePal_MapOverlaySpritePal);
-        sNemoRMUIState->playerSpriteId = CreateSprite(&sSpriteTemplate_PlayerSprite_Elio, playerSprite_xPos, (gSpecialVar_0x8001 * 8) + 4, 0);
+        sNemoRMUIState->playerSpriteId = CreateSprite(&sSpriteTemplate_PlayerSprite_Elio, playerSprite_xPos, playerSprite_yPos, 0);
     }
     else
     {
         LoadCompressedSpriteSheet(&sSpriteSheet_PlayerSprite_Selene);
         LoadSpritePalette(&sSpritePal_MapOverlaySpritePal);
-        sNemoRMUIState->playerSpriteId = CreateSprite(&sSpriteTemplate_PlayerSprite_Selene, playerSprite_yPos, (gSpecialVar_0x8001 * 8) + 4, 0);
+        sNemoRMUIState->playerSpriteId = CreateSprite(&sSpriteTemplate_PlayerSprite_Selene, playerSprite_xPos, playerSprite_yPos, 0);
     }
 }
 
@@ -401,6 +422,8 @@ static u8 GetMapsecType(u16 mapSecId)
             return FlagGet(FLAG_VISITED_IKI_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
         case MAPSEC_HAUOLI_CITY:
             return FlagGet(FLAG_VISITED_HAUOLI_CITY) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+        case MAPSEC_VERDANT_CAVERN:
+            return FlagGet(FLAG_VISITED_VERDANT_CAVERN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
         default:
             return MAPSECTYPE_ROUTE;
     }
@@ -968,6 +991,8 @@ static const u8 sMapHealLocations[][3] =
     [MAPSEC_ALOLA_LEO_SCHOOL] = {MAP_GROUP(MAP_ALOLA_LEO_ROAD), MAP_NUM(MAP_ALOLA_LEO_ROAD), HEAL_LOCATION_ALOLA_LEO_ROAD},
     [MAPSEC_HAUOLI_CITY] = {MAP_GROUP(MAP_HAUOLI_SHOPPING_DISTRICT), MAP_NUM(MAP_HAUOLI_SHOPPING_DISTRICT), HEAL_LOCATION_HAUOLI_SHOPPING_DISTRICT},
     [MAPSEC_MAHALO_TRAIL] = {MAP_GROUP(MAP_MAHALO_TRAIL), MAP_NUM(MAP_MAHALO_TRAIL), HEAL_LOCATION_NONE},
+    [MAPSEC_ROUTE_2] = {MAP_GROUP(MAP_ROUTE_02), MAP_NUM(MAP_ROUTE_02), HEAL_LOCATION_NONE},
+    [MAPSEC_VERDANT_CAVERN] = {MAP_GROUP(MAP_VERDANT_CAVERN_OUTSIDE), MAP_NUM(MAP_VERDANT_CAVERN_OUTSIDE), HEAL_LOCATION_VERDANT_CAVERN_OUTSIDE},
 };
 
 static void SetAlolaFlyDestination(u8 mapSecId)

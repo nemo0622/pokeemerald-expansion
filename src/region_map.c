@@ -1459,7 +1459,7 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     // case MAPSEC_MOSSDEEP_CITY:
     //     return FlagGet(FLAG_VISITED_BATTLE_TREE) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     // case MAPSEC_SOOTOPOLIS_CITY:
-    //     return FlagGet(FLAG_VISITED_LOCATION_15) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    //     return FlagGet(FLAG_VISITED_VERDANT_CAVERN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     // case MAPSEC_EVER_GRANDE_CITY:
     //     return FlagGet(FLAG_VISITED_LOCATION_16) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     // case MAPSEC_BATTLE_FRONTIER:
@@ -2217,7 +2217,7 @@ static const struct FlyLocation sFlyLocations[] =
     // {
     //     .regionMapType = REGION_MAP_HOENN,
     //     .mapsec = MAPSEC_SOOTOPOLIS_CITY,
-    //     .flag = FLAG_VISITED_LOCATION_15,
+    //     .flag = FLAG_VISITED_VERDANT_CAVERN,
     // },
     // {
     //     .regionMapType = REGION_MAP_HOENN,

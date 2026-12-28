@@ -2512,7 +2512,7 @@
 #define FLAG_VISITED_SEAFOLK_VILLAGE                   0
 #define FLAG_VISITED_EXEGGUTOR_ISLAND                  0
 #define FLAG_VISITED_BATTLE_TREE                  0
-#define FLAG_VISITED_LOCATION_15                0
+#define FLAG_VISITED_VERDANT_CAVERN                0
 #define FLAG_VISITED_LOCATION_16               0
 
 #define FLAG_SYS_WEATHER_CTRL                       0
@@ -2590,12 +2590,12 @@
 #define FLAG_UNUSED_0x8E3                           0 // Unused Flag
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            0
 
-#define FLAG_UNLOCKED_POKERIDE_TAUROS                           0
-#define FLAG_UNLOCKED_POKERIDE_STOUTLAND                           0
-#define FLAG_UNLOCKED_POKERIDE_LAPRAS                           0
-#define FLAG_UNLOCKED_POKERIDE_DODRIO                           0
-#define FLAG_UNLOCKED_POKERIDE_FLYGON                           0
-#define FLAG_UNLOCKED_POKERIDE_BEWEAR                           0
+#define FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE                           0
+#define FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE                           0
+#define FLAG_UNLOCKED_POKERIDE_LAPRAS_PADDLE                           0
+#define FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE                           0
+#define FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE                           0
+#define FLAG_UNUSED_0x8EA                           0
 #define FLAG_UNUSED_0x8EB                           0
 #define FLAG_UNUSED_0x8EC                           0
 #define FLAG_UNUSED_0x8ED                           0

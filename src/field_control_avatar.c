@@ -7,6 +7,7 @@
 #include "debug.h"
 #include "dexnav.h"
 #include "faraway_island.h"
+#include "field_specials.h"
 #include "event_data.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
@@ -27,14 +28,17 @@
 #include "item.h"
 #include "item_icon.h"
 #include "item_menu.h"
+#include "item_use.h"
 #include "link.h"
 #include "map_name_popup.h"
 #include "match_call.h"
 #include "menu.h"
 #include "metatile_behavior.h"
+#include "nemo_ui_helper.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokemon.h"
+#include "pokeride.h"
 #include "rotom_start_menu.h"
 #include "safari_zone.h"
 #include "script.h"
@@ -404,7 +408,7 @@ static void Task_SelectWheel(u8 taskId) {
                     case 3: // Down arrow - Archeops Glide
                         BlitSelectWheelIconToWindow(7, j, 4, 4, NULL);
                         break;
-                    case 4: // Left arrow - Bewear Shove
+                    case 4: // Left arrow - Mudsdale Shove
                     default:
                         BlitSelectWheelIconToWindow(8, j, 4, 4, NULL);
                         break;
@@ -438,6 +442,13 @@ static void Task_SelectWheel(u8 taskId) {
             switch(i)
             {
                 case 1: // Up arrow - PokéRide
+                    if(!FlagGet(FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE)) // No Tauros yet, then no PokéRide!
+                    {
+                        PlaySE(SE_WALL_HIT); StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1); data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
+                    // Only reach here if Tauros unlocked - begin switching to PokéRide page!
                     selectWheelPageTwo = TRUE;
                     PlaySE(SE_SELECT);
                     StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
@@ -455,14 +466,21 @@ static void Task_SelectWheel(u8 taskId) {
                     }
                     else
                     {
-                        // No selected item, just close select menu
-                        PlaySE(SE_SELECT);
-                        tState = 3; // destroy and unfreeze
+                        // No selected item, just affine anim and keep waiting
+                        PlaySE(SE_WALL_HIT); StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1); data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
                     }
                     break;
                 case 4: // Left arrow - Rotom Reality?
                 default:
-                    selectWheelPageTwo = TRUE;
+                    if(!FlagGet(FLAG_SYS_POKEDEX_GET))
+                    {
+                        // No Rotom Phone yet... dang girl play the game!
+                        PlaySE(SE_WALL_HIT); StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1); data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
                     PlaySE(SE_SELECT);
                     StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
                     data[15] = data[i];
@@ -476,12 +494,68 @@ static void Task_SelectWheel(u8 taskId) {
             switch(i)
             {
                 case 1: // Up arrow - Tauros Charge
+                    if(FlagGet(FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE))
+                    {
+                        gSaveBlock3Ptr->pokeRideId = 1;
+                        gSpecialVar_ItemId = ITEM_SEL_WHEEL_TAUROS_CHARGE;
+                    }
+                    else
+                    {
+                        PlaySE(SE_WALL_HIT);
+                        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                        data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
                     break;
                 case 2: // Right arrow - Dodrio Graze
+                    if(FlagGet(FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE))
+                    {
+                        gSaveBlock3Ptr->pokeRideId = 2;
+                        gSpecialVar_ItemId = ITEM_SEL_WHEEL_DODRIO_GRAZE;
+                    }
+                    else
+                    {
+                        PlaySE(SE_WALL_HIT);
+                        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                        data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
                     break;
                 case 3: // Down arrow - Archeops Glide
+                    if(FlagGet(FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE))
+                    {
+                        PlaySE(SE_SELECT);
+                        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                        data[15] = data[i];
+                        tState = 8; // Wait for window animation before fly
+                        return;
+                    }
+                    else
+                    {
+                        PlaySE(SE_WALL_HIT);
+                        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                        data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
                     break;
-                case 4: // Left arrow - Bewear Shove
+                case 4: // Left arrow - Mudsdale Shove
+                    if(FlagGet(FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE))
+                    {
+                        gSaveBlock3Ptr->pokeRideId = 3;
+                        gSpecialVar_ItemId = ITEM_SEL_WHEEL_MUDSDALE_SHOVE;
+                    }
+                    else
+                    {
+                        PlaySE(SE_WALL_HIT);
+                        StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                        data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
+                    break;
                 default:
                     break;
             }
@@ -532,6 +606,27 @@ static void Task_SelectWheel(u8 taskId) {
         DestroyTask(taskId);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
         CreateTask(Task_RotomPhone_RotomRealityMenu_Open, 8);
+        break;
+    case 7: // Haven't unlocked PokéRide yet!
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        tState = (gSaveBlock1Ptr->flashLevel > 1) ? 4 : 1;
+        break;
+    case 8: // Prepare to use Archeops Glide (Fly)
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        FreeSelectWheelGfx(data);
+        if(TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING)) // Dismount current PokeRide
+            GetOnOffPokeRide();
+        HideFollowerForFieldEffect();
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        tState = 9;
+        break;
+    case 9:
+        if(gPaletteFade.active)
+            break;
+        DestroyTask(taskId);
+        FieldShowRegionMapFly();
         break;
     }
 }
@@ -635,6 +730,9 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (TryRunOnFrameMapScript() == TRUE)
         return TRUE;
 
+    if (PokeRide_ProcessInput() == TRUE)
+        return TRUE;
+
     if (input->pressedBButton && TrySetupDiveEmergeScript() == TRUE)
         return TRUE;
     if (input->tookStep)
@@ -661,7 +759,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->heldDirection && input->dpadDirection == playerDirection)
     {
         if (TryArrowWarp(&position, metatileBehavior, playerDirection) == TRUE)
+        {
+            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING))
+                PokeRide_OnWarp();
             return TRUE;
+        }
     }
 
     GetInFrontOfPlayerPosition(&position);
@@ -676,7 +778,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
     {
         if (TryDoorWarp(&position, metatileBehavior, playerDirection) == TRUE)
+        {
+            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING))
+                PokeRide_OnWarp();
             return TRUE;
+        }
     }
     if (input->pressedAButton && TrySetupDiveDownScript() == TRUE)
         return TRUE;
@@ -1084,7 +1190,7 @@ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metati
 {
     if (MetatileBehavior_IsFastWater(metatileBehavior) == TRUE && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
         return EventScript_CurrentTooFast;
-    if (IsFieldMoveUnlocked(FIELD_MOVE_SURF) && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE
+    if (FlagGet(FLAG_UNLOCKED_POKERIDE_DEWGONG_PADDLE) && IsPlayerFacingSurfableFishableWater() == TRUE
      && CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF)
      )
         return EventScript_UseSurf;
@@ -1132,7 +1238,11 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
+    {
+        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING))
+            PokeRide_OnWarp();
         return TRUE;
+    }
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)
         return TRUE;
     if (TryStartStepCountScript(metatileBehavior) == TRUE)

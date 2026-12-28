@@ -1,10 +1,10 @@
 gText_WantToUseSurf::
-	.string "The water is dyed a deep blue…\n"
-	.string "Would you like to SURF?$"
+	.string "The water shines in the Alolan light.\n"
+	.string "Use {COLOR BLUE}Dewgong Paddle{COLOR DARK_GRAY}?$"
 
 gText_PlayerUsedSurf::
 	.string "{STR_VAR_1} used SURF!$"
 
 Text_CurrentTooFast::
 	.string "The current is much too fast!\n"
-	.string "SURF can't be used here…$"
+	.string "{COLOR BLUE}Dewgong Paddle{COLOR DARK_GRAY} can't be used here.$"

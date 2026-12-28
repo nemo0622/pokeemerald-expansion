@@ -1058,7 +1058,7 @@ enum __attribute__((packed)) Item
     ITEM_SEL_WHEEL_TAUROS_CHARGE = 877,     // Icon used for Select Wheel options
     ITEM_SEL_WHEEL_DODRIO_GRAZE = 878,      // Icon used for Select Wheel options
     ITEM_SEL_WHEEL_ARCHEOPS_GLIDE = 879,    // Icon used for Select Wheel options
-    ITEM_SEL_WHEEL_BEWEAR_SHOVE = 880,      // Icon used for Select Wheel options
+    ITEM_SEL_WHEEL_MUDSDALE_SHOVE = 880,      // Icon used for Select Wheel options
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

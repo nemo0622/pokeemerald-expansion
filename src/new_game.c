@@ -31,6 +31,7 @@
 #include "apprentice.h"
 #include "frontier_util.h"
 #include "pokedex.h"
+#include "pokeride.h"
 #include "save.h"
 #include "link_rfu.h"
 #include "main.h"
@@ -230,6 +231,7 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    ClearPokeRideData();
     QuestMenu_ResetMenuSaveData();
     FlagSet(FLAG_SYS_QUEST_MENU_GET);
 }

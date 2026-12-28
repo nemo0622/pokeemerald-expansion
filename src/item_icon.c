@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle_main.h"
 #include "decompress.h"
+#include "event_data.h"
 #include "graphics.h"
 #include "item.h"
 #include "item_icon.h"
@@ -132,7 +133,10 @@ u8 BlitSelectWheelIconToWindow(u16 iconId, u8 windowId, u16 x, u16 y, void * pal
     switch(iconId)
     {
         case 1:
-            itemId = ITEM_SEL_WHEEL_RIDE_PAGER;
+            if(FlagGet(FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE)) // PokéRide only unlocks with Tauros!
+                itemId = ITEM_SEL_WHEEL_RIDE_PAGER;
+            else
+                itemId = ITEM_NONE;
             break;
         case 2:
             itemId = ITEM_SEL_WHEEL_REFRESH;
@@ -142,19 +146,34 @@ u8 BlitSelectWheelIconToWindow(u16 iconId, u8 windowId, u16 x, u16 y, void * pal
             itemId = gSaveBlock1Ptr->registeredItem;
             break;
         case 4:
-            itemId = ITEM_SEL_WHEEL_ROTOM_REALITY;
+            if(FlagGet(FLAG_SYS_POKEDEX_GET))
+                itemId = ITEM_SEL_WHEEL_ROTOM_REALITY;
+            else
+                itemId = ITEM_NONE;
             break;
         case 5:
-            itemId = ITEM_SEL_WHEEL_TAUROS_CHARGE;
+            if(FlagGet(FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE))
+                itemId = ITEM_SEL_WHEEL_TAUROS_CHARGE;
+            else
+                itemId = ITEM_NONE;
             break;
         case 6:
-            itemId = ITEM_SEL_WHEEL_DODRIO_GRAZE;
+            if(FlagGet(FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE))
+                itemId = ITEM_SEL_WHEEL_DODRIO_GRAZE;
+            else
+                itemId = ITEM_NONE;
             break;
         case 7:
-            itemId = ITEM_SEL_WHEEL_ARCHEOPS_GLIDE;
+            if(FlagGet(FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE))
+                itemId = ITEM_SEL_WHEEL_ARCHEOPS_GLIDE;
+            else
+                itemId = ITEM_NONE;
             break;
         case 8:
-            itemId = ITEM_SEL_WHEEL_BEWEAR_SHOVE;
+            if(FlagGet(FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE))
+                itemId = ITEM_SEL_WHEEL_MUDSDALE_SHOVE;
+            else
+                itemId = ITEM_NONE;
             break;
     }
 

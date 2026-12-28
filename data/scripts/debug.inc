@@ -60,7 +60,7 @@ Debug_CheatStart::
 	setflag FLAG_VISITED_SEAFOLK_VILLAGE
 	setflag FLAG_VISITED_EXEGGUTOR_ISLAND
 	setflag FLAG_VISITED_BATTLE_TREE
-	setflag FLAG_VISITED_LOCATION_15
+	setflag FLAG_VISITED_VERDANT_CAVERN
 	setflag FLAG_VISITED_LOCATION_16
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	setflag FLAG_LANDMARK_BATTLE_FRONTIER
@@ -208,8 +208,19 @@ Debug_EventScript_Script_1::
 	end
 
 Debug_EventScript_Script_2::
+	setflag FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE
+	setflag FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE
+	setflag FLAG_UNLOCKED_POKERIDE_DEWGONG_PADDLE
+	setflag FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE
+	setflag FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE
+	msgbox Debug_EventScript_Text_UnlockedPokeRide, MSGBOX_DEFAULT
+	waitmessage
+	closemessage
 	release
 	end
+
+Debug_EventScript_Text_UnlockedPokeRide:
+	.string "PokéRide Unlocked$"
 
 Debug_EventScript_Script_3::
 	release

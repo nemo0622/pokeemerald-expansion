@@ -1,5 +1,7 @@
 mapscripts HauoliBeachfront_MapScripts {
-
+	MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_HAUOLI_CITY)
+    }
 }
 
 // ------------------------------------------ EVENT SCRIPTS ---------------------------------------

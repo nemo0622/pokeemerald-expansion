@@ -110,6 +110,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RivalSelene
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cameraman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ElioUnderwater;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SeleneUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ElioRiding;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SeleneRiding;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MovingBox;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CableCar;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scientist2;
@@ -360,6 +362,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SELENE_FIELD_MOVE] =             &gObjectEventGraphicsInfo_SeleneFieldMove,
     [OBJ_EVENT_GFX_ELIO_UNDERWATER] =               &gObjectEventGraphicsInfo_ElioUnderwater,
     [OBJ_EVENT_GFX_SELENE_UNDERWATER] =             &gObjectEventGraphicsInfo_SeleneUnderwater,
+    [OBJ_EVENT_GFX_ELIO_RIDING] =                   &gObjectEventGraphicsInfo_ElioRiding,
+    [OBJ_EVENT_GFX_SELENE_RIDING] =                 &gObjectEventGraphicsInfo_SeleneRiding,
     [OBJ_EVENT_GFX_ELIO_FISHING] =                  &gObjectEventGraphicsInfo_ElioFishing,
     [OBJ_EVENT_GFX_SELENE_FISHING] =                &gObjectEventGraphicsInfo_SeleneFishing,
     [OBJ_EVENT_GFX_ELIO_WATERING] =                 &gObjectEventGraphicsInfo_ElioWatering,

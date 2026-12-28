@@ -87,7 +87,7 @@
 #define P_FAMILY_GEODUDE                 P_GEN_1_POKEMON
 #define P_FAMILY_PONYTA                  FALSE
 #define P_FAMILY_SLOWPOKE                P_GEN_1_POKEMON
-#define P_FAMILY_MAGNEMITE               P_GEN_1_POKEMON
+#define P_FAMILY_MAGNEMITE               FALSE
 #define P_FAMILY_FARFETCHD               P_GEN_1_POKEMON
 #define P_FAMILY_DODUO                   P_GEN_1_POKEMON
 #define P_FAMILY_SEEL                    P_GEN_1_POKEMON
@@ -354,7 +354,7 @@
 #define P_FAMILY_JOLTIK                  P_GEN_5_POKEMON
 #define P_FAMILY_FERROSEED               FALSE
 #define P_FAMILY_KLINK                   FALSE
-#define P_FAMILY_TYNAMO                  FALSE
+#define P_FAMILY_TYNAMO                  P_GEN_5_POKEMON
 #define P_FAMILY_ELGYEM                  P_GEN_5_POKEMON
 #define P_FAMILY_LITWICK                 P_GEN_5_POKEMON
 #define P_FAMILY_AXEW                    FALSE

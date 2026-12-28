@@ -15891,8 +15891,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_RideCapsule,
         .iconPic = gItemIcon_TaurosCharge,
         .iconPalette = gItemIconPalette_TaurosCharge,
     },
@@ -15907,8 +15906,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_RideCapsule,
         .iconPic = gItemIcon_DodrioGraze,
         .iconPalette = gItemIconPalette_DodrioGraze,
     },
@@ -15928,7 +15926,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_ArcheopsGlide,
         .iconPalette = gItemIconPalette_ArcheopsGlide,
     },
-    [ITEM_SEL_WHEEL_BEWEAR_SHOVE] =
+    [ITEM_SEL_WHEEL_MUDSDALE_SHOVE] =
     {
         .name = ITEM_NAME("Ride Bewear"),
         .price = 0,
@@ -15939,8 +15937,7 @@ const struct ItemInfo gItemsInfo[] =
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        // .fieldUseFunc = ItemUseOutOfBattle_RidePager, // Unused now
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_RideCapsule,
         .iconPic = gItemIcon_BewearShove,
         .iconPalette = gItemIconPalette_BewearShove,
     },

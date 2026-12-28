@@ -644,3 +644,4 @@ gSpecials::
 	def_special CloseSpeciesInfoWindow
 	def_special GetMonOverworldVar
 	def_special CalculatePlayerLivingPartyCount
+	def_special GetPlayerRidingMon

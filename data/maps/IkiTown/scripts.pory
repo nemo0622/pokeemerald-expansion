@@ -1,7 +1,8 @@
-raw `
-IkiTown_MapScripts::
-	.byte 0
-`
+mapscripts IkiTown_MapScripts {
+	MAP_SCRIPT_ON_TRANSITION {
+        setflag(FLAG_VISITED_IKI_TOWN)
+    }
+}
 
 script IkiTown_Script_HalaIntro
 {

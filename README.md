@@ -27,8 +27,11 @@ Feature Branches:
 - Archie & Mudskip: Full Screen Start Menu, Field Mugshot System
 - Mudskip: BW Battle UI
 - HashtagMarky: Rotom Phone Start Menu
-- Pokédex code adapted from Pokabbie's Pokémon Emerald Rogue
-- grunt-lucas: Sample UI code, used as a base for the Region Map and PokéRide UI
+- Pokabbie's Pokémon Emerald Rogue:
+    - Pokédex code adapted to Alolan Seaglass from Pokémon Emerald Rogue
+    - Aio Silver and Lucky Capybara adapted PokéRide to Emerald Expansion, further modified by me
+- grunt-lucas: Sample UI code, used as a base for the Region Map UI
+- merrp: Key Item Wheel UI used as base for Select Wheel
 
 Tiles:
 - Zaebucca, Anima_Nel, and Arex's Asset Packs (all purchased on itch.io) are responsible for the majority of tiles seen in Alolan Seaglass - Huge credit goes to them, please go purchase their tile packs and other artwork to support them!

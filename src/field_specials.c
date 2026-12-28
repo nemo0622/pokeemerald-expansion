@@ -40,6 +40,7 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "pokeride.h"
 #include "random.h"
 #include "rayquaza_scene.h"
 #include "region_map.h"
@@ -1001,9 +1002,20 @@ static void CB2_FieldShowRegionMap(void)
     NemoRMUI_Init(CB2_ReturnToFieldContinueScriptPlayMapMusic, FALSE);
 }
 
+static void CB2_FieldShowRegionMapFly(void)
+{
+    // FieldInitRegionMap(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    NemoRMUI_Init(CB2_ReturnToFieldContinueScriptPlayMapMusic, TRUE);
+}
+
 void FieldShowRegionMap(void)
 {
     SetMainCallback2(CB2_FieldShowRegionMap);
+}
+
+void FieldShowRegionMapFly(void)
+{
+    SetMainCallback2(CB2_FieldShowRegionMapFly);
 }
 
 // Unused with new Pokeride system
@@ -5797,4 +5809,20 @@ void CalculatePlayerLivingPartyCount(void)
     u32 count = CalculateLivingPartyCount(gPlayerParty);
     
     gSpecialVar_Result = count;
+}
+
+// Used to check if Roadblocks (trees, cracked rocks, and boulders) can be destroyed by current PokéRide
+// 0 = Not Riding, 1 = Tauros Charge (Rock Smash), 2 = Dodrio Graze (Cut), 3 = Mudsdale Shove (Strength)
+// Note that Dewgong Paddle (Surf) and Archeops Glide (Fly) use other scripts, not the true PokéRide system, so they're not handled here
+void GetPlayerRidingMon(void)
+{
+
+    if(TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_RIDING))
+        gSpecialVar_Result = gSaveBlock3Ptr->pokeRideId;
+    else
+        gSpecialVar_Result = FALSE; // 0
+
+    // Simply sets VAR_RESULT to be whatever our pokeRideId is currently (1 through 3, defined above) if Player is riding
+    // This COULD get buggy if the Player avatar flag is set wrong, but I don't think that can really happen, and if it does there are bigger problems lol
+
 }

@@ -2125,5 +2125,5 @@ const u32 gItemIcon_DodrioGraze[] = INCGFX_U32("graphics/select_wheel/icon_dodri
 const u16 gItemIconPalette_DodrioGraze[] = INCGFX_U16("graphics/select_wheel/icon_dodrio_graze.png", ".gbapal");
 const u32 gItemIcon_ArcheopsGlide[] = INCGFX_U32("graphics/select_wheel/icon_archeops_glide.png", ".4bpp.smol");
 const u16 gItemIconPalette_ArcheopsGlide[] = INCGFX_U16("graphics/select_wheel/icon_archeops_glide.png", ".gbapal");
-const u32 gItemIcon_BewearShove[] = INCGFX_U32("graphics/select_wheel/icon_bewear_shove.png", ".4bpp.smol");
-const u16 gItemIconPalette_BewearShove[] = INCGFX_U16("graphics/select_wheel/icon_bewear_shove.png", ".gbapal");
+const u32 gItemIcon_BewearShove[] = INCGFX_U32("graphics/select_wheel/icon_MUDSDALE_SHOVE.png", ".4bpp.smol");
+const u16 gItemIconPalette_BewearShove[] = INCGFX_U16("graphics/select_wheel/icon_MUDSDALE_SHOVE.png", ".gbapal");

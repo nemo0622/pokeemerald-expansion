@@ -37,6 +37,18 @@ static const struct SpriteFrameImage sPicTable_ElioUnderwater[] = {
     overworld_frame(gObjectEventPic_ElioUnderwater, 4, 4, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_ElioRiding[] = {
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 2),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 2),
+    overworld_frame(gObjectEventPic_ElioRiding, 2, 4, 2),
+};
+
 static const struct SpriteFrameImage sPicTable_ElioFieldMove[] = {
     overworld_ascending_frames(gObjectEventPic_ElioFieldMove, 4, 4),
 };
@@ -90,6 +102,18 @@ static const struct SpriteFrameImage sPicTable_SeleneUnderwater[] = {
     overworld_frame(gObjectEventPic_SeleneUnderwater, 4, 4, 1),
     overworld_frame(gObjectEventPic_SeleneUnderwater, 4, 4, 2),
     overworld_frame(gObjectEventPic_SeleneUnderwater, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_SeleneRiding[] = {
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 0),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 1),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 2),
+    overworld_frame(gObjectEventPic_SeleneRiding, 2, 4, 2),
 };
 
 static const struct SpriteFrameImage sPicTable_SeleneFieldMove[] = {

@@ -13,6 +13,7 @@
 #define PLAYER_AVATAR_GFX_MALE_FISHING    OBJ_EVENT_GFX_ELIO_FISHING
 #define PLAYER_AVATAR_GFX_MALE_WATERING   OBJ_EVENT_GFX_ELIO_WATERING
 #define PLAYER_AVATAR_GFX_MALE_VSSEEKER   OBJ_EVENT_GFX_ELIO_FIELD_MOVE
+#define PLAYER_AVATAR_GFX_MALE_RIDING     OBJ_EVENT_GFX_ELIO_RIDING
 #define PLAYER_AVATAR_GFX_FEMALE_NORMAL     OBJ_EVENT_GFX_SELENE_NORMAL
 #define PLAYER_AVATAR_GFX_FEMALE_MACH_BIKE  OBJ_EVENT_GFX_SELENE_MACH_BIKE
 #define PLAYER_AVATAR_GFX_FEMALE_ACRO_BIKE  OBJ_EVENT_GFX_SELENE_ACRO_BIKE
@@ -22,6 +23,7 @@
 #define PLAYER_AVATAR_GFX_FEMALE_FISHING    OBJ_EVENT_GFX_SELENE_FISHING
 #define PLAYER_AVATAR_GFX_FEMALE_WATERING   OBJ_EVENT_GFX_SELENE_WATERING
 #define PLAYER_AVATAR_GFX_FEMALE_VSSEEKER   OBJ_EVENT_GFX_SELENE_FIELD_MOVE
+#define PLAYER_AVATAR_GFX_FEMALE_RIDING     OBJ_EVENT_GFX_SELENE_RIDING
 
 // ------------------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------------------
@@ -159,15 +161,18 @@
 #define OBJ_EVENT_GFX_ITEM_GOLDEN_BALL                  122
 #define OBJ_EVENT_GFX_ITEM_SPARKLE                      123
 #define OBJ_EVENT_GFX_ITEM_STICKER                      124
+// PokeRide objects
+#define OBJ_EVENT_GFX_ELIO_RIDING                       125
+#define OBJ_EVENT_GFX_SELENE_RIDING                     126
 
-#define OBJ_EVENT_GFX_TRIAL_GUIDE_M             125
-#define OBJ_EVENT_GFX_TRIAL_GUIDE_F             126
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_M             127
+#define OBJ_EVENT_GFX_TRIAL_GUIDE_F             128
 
 
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        127
+#define NUM_OBJ_EVENT_GFX                        129
 
 
 // These are dynamic object gfx ids.
