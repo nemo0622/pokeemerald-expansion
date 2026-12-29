@@ -1401,7 +1401,7 @@
 #define FLAG_FORCE_DOUBLE_BATTLES                   (SYSTEM_FLAGS + 0x23) // Force all Trainer battles to be doubles
 #define FLAG_SYS_SHOW_ALL_DEXNAV_MONS               (SYSTEM_FLAGS + 0x24) // Cheat to make DexNav show all 
 #define FLAG_EXP_SHARE                              (SYSTEM_FLAGS + 0x25) // Used as I_EXP_SHARE_FLAG
-#define FLAG_UNUSED_0x886                           (SYSTEM_FLAGS + 0x26) // Unused Flag
+#define FLAG_UNLOCKED_REFRESH                       (SYSTEM_FLAGS + 0x26) // Unlocked Pokémon Amie / Refresh
 #define FLAG_UNUSED_0x887                           (SYSTEM_FLAGS + 0x27) // Unused Flag
 
 #define FLAG_SYS_USE_FLASH                          (SYSTEM_FLAGS + 0x28)

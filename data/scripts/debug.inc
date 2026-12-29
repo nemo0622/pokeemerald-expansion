@@ -208,19 +208,21 @@ Debug_EventScript_Script_1::
 	end
 
 Debug_EventScript_Script_2::
+	setflag FLAG_SYS_POKEDEX_GET
 	setflag FLAG_UNLOCKED_POKERIDE_TAUROS_CHARGE
 	setflag FLAG_UNLOCKED_POKERIDE_DODRIO_GRAZE
 	setflag FLAG_UNLOCKED_POKERIDE_DEWGONG_PADDLE
 	setflag FLAG_UNLOCKED_POKERIDE_ARCHEOPS_GLIDE
 	setflag FLAG_UNLOCKED_POKERIDE_MUDSDALE_SHOVE
-	msgbox Debug_EventScript_Text_UnlockedPokeRide, MSGBOX_DEFAULT
+	setflag FLAG_UNLOCKED_REFRESH
+	msgbox Debug_EventScript_Text_UnlockedSelectWheelStuff, MSGBOX_DEFAULT
 	waitmessage
 	closemessage
 	release
 	end
 
-Debug_EventScript_Text_UnlockedPokeRide:
-	.string "PokéRide Unlocked$"
+Debug_EventScript_Text_UnlockedSelectWheelStuff:
+	.string "All Select Wheel things unlocked!$"
 
 Debug_EventScript_Script_3::
 	release

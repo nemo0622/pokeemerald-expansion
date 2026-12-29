@@ -139,7 +139,10 @@ u8 BlitSelectWheelIconToWindow(u16 iconId, u8 windowId, u16 x, u16 y, void * pal
                 itemId = ITEM_NONE;
             break;
         case 2:
-            itemId = ITEM_SEL_WHEEL_REFRESH;
+            if(FlagGet(FLAG_UNLOCKED_REFRESH))
+                itemId = ITEM_SEL_WHEEL_REFRESH;
+            else
+                itemId = ITEM_NONE;
             break;
         case 3:
         default:

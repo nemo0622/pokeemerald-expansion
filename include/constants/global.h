@@ -27,6 +27,7 @@
 #include "config/item.h"
 #include "config/overworld.h"
 #include "config/pokemon.h"
+#include "config/pokemon_amie.h"
 #include "config/summary_screen.h"
 #include "config/wild_encounter.h"
 
@@ -110,10 +111,10 @@ enum Language
 #define ROAMER_COUNT 1 // Number of maximum concurrent active roamers
 
 // Bag constants
-#define BAG_ITEMS_COUNT 30
+#define BAG_ITEMS_COUNT 60
 #define BAG_KEYITEMS_COUNT 30
 #define BAG_POKEBALLS_COUNT 16
-#define BAG_TMHM_COUNT 64
+#define BAG_TMHM_COUNT 110
 #define BAG_BERRIES_COUNT 46
 
 // Number of facilities for Ranking Hall.

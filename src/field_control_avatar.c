@@ -1,4 +1,5 @@
 #include "global.h"
+#include "amie_refresh.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "bg.h"
@@ -457,6 +458,17 @@ static void Task_SelectWheel(u8 taskId) {
                     return;
                     break;
                 case 2: // Right arrow - Pokémon Refresh
+                    if(!FlagGet(FLAG_UNLOCKED_REFRESH)) // No Pokémon Refresh unlocked yet
+                    {
+                        PlaySE(SE_WALL_HIT); StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1); data[15] = data[i];
+                        tState = 7; // Wait for affine animation to finish before returning to input
+                        return;
+                    }
+                    PlaySE(SE_SELECT);
+                    StartSpriteAffineAnim(&gSprites[data[i]], i + 4 - 1);
+                    data[15] = data[i];
+                    tState = 10; // Wait for Pokémon Amie fade animation
+                    return;
                     break;
                 case 3: // Down arrow - Selected Item (if any)
                     if(gSaveBlock1Ptr->registeredItem != ITEM_NONE)
@@ -627,6 +639,13 @@ static void Task_SelectWheel(u8 taskId) {
             break;
         DestroyTask(taskId);
         FieldShowRegionMapFly();
+        break;
+    case 10:
+        if (!gSprites[data[15]].affineAnimEnded)
+            break;
+        DestroyTask(taskId);
+        gSpecialVar_0x8004 = 0; // Always open first slot of party from field
+        SetMainCallback2(CB2_InitAmie);
         break;
     }
 }
