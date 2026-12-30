@@ -216,17 +216,17 @@ static void RotomPhone_StartMenu_SelectedFunc_Daycare(void);
 // Init Rotom Start Menu
 void RotomPhone_StartMenu_Open(bool32 firstInit)
 {
-    if (!RotomPhone_StartMenu_IsRotomReality() || gMain.callback2 == CB2_Overworld)
-    {
+    // if (!RotomPhone_StartMenu_IsRotomReality() || gMain.callback2 == CB2_Overworld)
+    // {
         if (!FlagGet(FLAG_SYS_POKEDEX_GET) && firstInit)
             PlaySE(SE_BALL_TRAY_ENTER);
 
-        RotomPhone_OverworldMenu_Init(firstInit);
-    }   
-    else
-    {
+        // RotomPhone_OverworldMenu_Init(firstInit);
+    // }   
+    // else
+    // {
         RotomPhone_RotomRealityMenu_Init();
-    }
+    // }
 }
 
 
@@ -252,9 +252,9 @@ static const u16 sRotomPhone_DaycareCompatability_Pal[] =       INCBIN_U16("grap
 static const u16 sRotomPhone_StartMenuRotomFaceIconsPal[] =     INCBIN_U16("graphics/rotom_start_menu/rotom_face.gbapal");
 static const u32 sRotomPhone_StartMenuRotomFaceGfx[] =          INCBIN_U32("graphics/rotom_start_menu/rotom_face.4bpp.lz");
 
-static const u32 sRotomPhone_SaveScreenTiles[] =                INCBIN_U32("graphics/rotom_start_menu/save_screen/save_screen_tiles.4bpp.lz");
+static const u32 sRotomPhone_SaveScreenTiles[] =                INCGFX_U32("graphics/rotom_start_menu/save_screen/save_screen_tiles.png", ".4bpp.lz");
 static const u32 sRotomPhone_SaveScreenTilemap[] =              INCBIN_U32("graphics/rotom_start_menu/save_screen/save_screen.bin.lz");
-static const u16 sRotomPhone_SaveScreenPalette[] =              INCBIN_U16("graphics/rotom_start_menu/save_screen/save_screen.gbapal");
+static const u16 sRotomPhone_SaveScreenPalette[] =              INCGFX_U16("graphics/rotom_start_menu/save_screen/save_screen_tiles.png", ".gbapal");
 
 static const u16 sRotomPhonePalette_OG[] =                      INCBIN_U16("graphics/rotom_start_menu/palettes/og.gbapal");
 static const u16 sRotomPhonePalette_Black[] =                   INCBIN_U16("graphics/rotom_start_menu/palettes/black.gbapal");
@@ -2293,7 +2293,7 @@ static void Task_RotomPhone_StartMenu_WaitSaveGame(u8 taskId)
     }
     else if (!FuncIsActiveTask(SaveGameTask) && gMain.callback2 == RotomPhone_RotomRealityMenu_SaveScreen_MainCB)
     {
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
         gTasks[taskId].func = Task_RotomPhone_SaveScreen_WaitFadeAndExit;
     }   
 }
@@ -2853,6 +2853,7 @@ static void Task_RotomPhone_RotomRealityMenu_HandleMainInput(u8 taskId)
     
     if (JOY_NEW(B_BUTTON))
     {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         gTasks[taskId].func = Task_RotomPhone_RotomRealityMenu_WaitFadeAndExitGracefully;
         RotomPhone_StartMenu_RotomShutdownPreparation(taskId, FALSE);
         tPhoneCloseParameterSaveSafariFade = FALSE;
@@ -3500,7 +3501,7 @@ static void RotomPhone_SaveScreen_SetupCB(void)
         }
         break;
     case 5:
-        LoadPalette(sRotomPhone_SaveScreenPalette, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        LoadPalette(sRotomPhone_SaveScreenPalette, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         LoadPalette(GetTextWindowPalette(gSaveBlock2Ptr->optionsWindowFrameType), BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM), PLTT_SIZE_4BPP);
         gMain.state++;
         break;
@@ -3513,7 +3514,7 @@ static void RotomPhone_SaveScreen_SetupCB(void)
         gMain.state++;
         break;
     case 8:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITE);
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         gMain.state++;
         break;
     case 9:
@@ -3536,7 +3537,7 @@ static void Task_RotomPhone_SaveScreen_WaitFadeAndExit(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
-        SetMainCallback2(CB2_ReturnToField);
+        SetMainCallback2(CB2_ReturnToFieldWithOpenMenu);
         RotomPhone_RotomRealityMenu_SaveScreen_FreeResources();
         m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
         if (taskId != TASK_NONE) DestroyTask(taskId);
@@ -3959,6 +3960,7 @@ static void RotomPhone_StartMenu_SelectedFunc_Save(void)
     }
     else
     {
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         taskId = FindTaskIdByFunc(Task_RotomPhone_RotomRealityMenu_HandleMainInput);
         gTasks[taskId].func = Task_RotomPhone_RotomRealityMenu_WaitFadeAndExitGracefullyForSave;
         RotomPhone_StartMenu_RotomShutdownPreparation(taskId, FALSE);

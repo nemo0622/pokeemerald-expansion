@@ -141,7 +141,16 @@ static void SetUpItemUseCallback(u8 taskId)
     }
     else
     {
-        if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+                bool8 inPyramid = (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE);
+#if SWSH_BAG_IN_BAG_USE
+        bool8 useInline = !inPyramid;
+        if (useInline && (type == (ITEM_USE_PARTY_MENU - 1) || type == (ITEM_USE_PARTY_MENU_MOVES - 1)))
+        {
+            BagMenu_OpenPartySelect(taskId);
+            return;
+        }
+#endif
+        if (!inPyramid)
         {
             gBagMenu->newScreenCallback = sItemUseCallbacks[type];
             Task_FadeAndCloseBagMenu(taskId);
@@ -1257,7 +1266,16 @@ void ItemUseInBattle_PokeBall(u8 taskId)
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {
-    if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+    bool8 inPyramid = (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE);
+#if SWSH_BAG_IN_BATTLE_USE
+    bool8 useInline = !inPyramid;
+    if (useInline)
+    {
+        BagMenu_OpenPartySelectBattle(taskId);
+        return;
+    }
+#endif
+    if (!inPyramid)
     {
         gBagMenu->newScreenCallback = ChooseMonForInBattleItem;
         Task_FadeAndCloseBagMenu(taskId);

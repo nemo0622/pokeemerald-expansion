@@ -810,7 +810,14 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
         FlagSet(FLAG_OPENED_START_MENU);
         PlaySE(SE_WIN_OPEN);
         // ShowStartMenu();
-        RotomPhone_StartMenu_Open(TRUE);
+
+        // New: open Rotom Reality straight from overworld
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
+        CreateTask(Task_RotomPhone_RotomRealityMenu_Open, 8);
+
+        // Old: open Rotom phone menu
+        // RotomPhone_StartMenu_Open(TRUE);
+        
         return TRUE;
     }
 

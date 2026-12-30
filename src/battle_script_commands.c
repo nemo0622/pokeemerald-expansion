@@ -11932,6 +11932,15 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
     }
 }
 
+#if SWSH_BAG_IN_BATTLE_USE
+static bool32 ItemUseTargetsPartnerParty(enum BattlerId battler)
+{
+    return (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        && IsOnPlayerSide(battler)
+        && gBattleStruct->itemTargetPartner[battler];
+}
+#endif
+
 void BS_ItemRestoreHP(void)
 {
     NATIVE_ARGS(const u8 *alreadyMaxHpInstr, const u8 *restoreBattlerInstr);
@@ -11954,6 +11963,14 @@ void BS_ItemRestoreHP(void)
             gBattleResults.numRevivesUsed++;
 
         // Check if the recipient is an active battler.
+        #if SWSH_BAG_IN_BATTLE_USE
+        if (ItemUseTargetsPartnerParty(gBattlerAttacker))
+        {
+            if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[BATTLE_PARTNER(gBattlerAttacker)])
+                battler = BATTLE_PARTNER(gBattlerAttacker);
+        }
+        else
+#endif
         if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[gBattlerAttacker])
             battler = gBattlerAttacker;
         else if (IsDoubleBattle() && gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[BATTLE_PARTNER(gBattlerAttacker)])
@@ -12014,6 +12031,17 @@ void BS_ItemCureStatus(void)
     struct Pokemon *party = GetBattlerParty(gBattlerAttacker);
 
     // Heal volatile conditions if battler is active.
+#if SWSH_BAG_IN_BATTLE_USE
+    if (ItemUseTargetsPartnerParty(gBattlerAttacker))
+    {
+        if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[BATTLE_PARTNER(gBattlerAttacker)])
+        {
+            statusChanged = ItemHealMonVolatile(BATTLE_PARTNER(gBattlerAttacker), gLastUsedItem);
+            targetBattler = BATTLE_PARTNER(gBattlerAttacker);
+        }
+    }
+    else
+#endif
     if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[gBattlerAttacker])
     {
         statusChanged = ItemHealMonVolatile(gBattlerAttacker, gLastUsedItem);
@@ -12063,6 +12091,11 @@ void BS_ItemIncreaseStat(void)
         SET_STATCHANGER(statId, stages, FALSE);
     } // else EFFECT_ITEM_INCREASE_ALL_STATS or EFFECT_ITEM_SET_FOCUS_ENERGY
 
+#if SWSH_BAG_IN_BATTLE_USE
+    if (ItemUseTargetsPartnerParty(gBattlerAttacker))
+        gBattlerAttacker = BATTLE_PARTNER(gBattlerAttacker);
+    else
+#endif
     if (gBattlerPartyIndexes[gBattlerAttacker] != gBattleStruct->itemPartyIndex[gBattlerAttacker])
         gBattlerAttacker = BATTLE_PARTNER(gBattlerAttacker);
 
@@ -12090,6 +12123,14 @@ void BS_ItemRestorePP(void)
     }
 
     // Check if the recipient is an active battler.
+#if SWSH_BAG_IN_BATTLE_USE
+    if (ItemUseTargetsPartnerParty(gBattlerAttacker))
+    {
+        if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[BATTLE_PARTNER(gBattlerAttacker)])
+            battler = BATTLE_PARTNER(gBattlerAttacker);
+    }
+    else
+#endif
     if (gBattleStruct->itemPartyIndex[gBattlerAttacker] == gBattlerPartyIndexes[gBattlerAttacker])
         battler = gBattlerAttacker;
     else if (IsDoubleBattle()

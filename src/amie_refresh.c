@@ -31,11 +31,10 @@ Nemo notes to self:
 
 TODO:
     -   Major step: Convert Pokémon Amie/Refresh code from using PokéBlocks to feed Pokémon to custom items from a new Bag Pocket
-        -   Scan through SWSH bag feature branch before making any item changes - I wanna use that!
-            -   If no major bag pocket changes, then look into creating new Bag pockets ("Special" for z-crystals and mega stones, and "Café Food" for new Café Food items!)
-            -   If some pocket changes, then just MERGE SWSH BAG BRANCH - this'll take a bit, especially considering it uses an enum for species instead of a u16...
         -   Create a few Café Food items in their own Bag pocket
             -   Just a handful to test: Eevee Latte, Fluffy Raichu Pancakes, and Tapu Cocoa
+            -   2 New Bag pockets: "Special Items" for Z-Crystals and Mega Stones, and "Café Food" for the new Café Food items!
+                -   Make sure these items work going in and out of the Player PC item storage! I think players will need that for collecting all Z-crystals and stuff lol oops
             -   Pocket size of ~10? To keep the list small enough in Amie menu and to encourage repeat visits & using up existing stock of foods
         -   Instead of reading Pokeblocks, have Amie food menu read Café Food item bag pocket!
             -   Add items to food bar

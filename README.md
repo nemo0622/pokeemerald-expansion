@@ -18,11 +18,11 @@ The biggest props go to the Pokémon Emerald Expansion Team, who continue to dev
 
 Feature Branches:
 - RavePossum: BW-style Summary Screen
-- Montblanc: SWSH-style Party Menu
+- Montblanc: SWSH-style Party Menu & Bag Menu
 - Wiz1989: Emulator Accuracy Check
 - Nico: Battle UI Components & code reference
 - PCG06: Scalemons Ruleset
-- Bivurnum: Overworld Encounters (in collaboration with HashtagMarky and rest of Expansion Team), Fishing Minigame
+- Bivurnum: Overworld Encounters (in collaboration with HashtagMarky and rest of Expansion Team), Fishing Minigame, Pokémon Refresh Mechanics
 - PSF: Quest Menu (in collaboration with Skeli and GhoulSlash)
 - Archie & Mudskip: Full Screen Start Menu, Field Mugshot System
 - Mudskip: BW Battle UI

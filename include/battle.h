@@ -27,6 +27,7 @@
 #include "item.h"
 #include "move.h"
 #include "random.h" // for rng_value_t
+#include "swsh_item_menu.h"
 #include "trainer_slide.h"
 
 // Used to exclude moves learned temporarily by Transform or Mimic
@@ -666,6 +667,9 @@ struct BattleStruct
     u8 padding3:1;
     u8 itemPartyIndex[MAX_BATTLERS_COUNT];
     u8 itemMoveIndex[MAX_BATTLERS_COUNT];
+#if SWSH_BAG_IN_BATTLE_USE
+    bool8 itemTargetPartner[MAX_BATTLERS_COUNT];
+#endif
     s32 aiDelayTimer; // Counts number of frames AI takes to choose an action.
     s32 aiDelayFrames; // Number of frames it took to choose an action.
     s32 aiDelayCycles; // Number of cycles it took to choose an action.
