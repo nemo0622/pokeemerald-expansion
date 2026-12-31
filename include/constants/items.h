@@ -1060,6 +1060,11 @@ enum __attribute__((packed)) Item
     ITEM_SEL_WHEEL_ARCHEOPS_GLIDE = 879,    // Icon used for Select Wheel options
     ITEM_SEL_WHEEL_MUDSDALE_SHOVE = 880,      // Icon used for Select Wheel options
 
+    // Café Food Items
+    ITEM_CAFE_EEVEE_LATTE = 881,
+    ITEM_CAFE_RAICHU_PANCAKES = 882,
+    ITEM_CAFE_TAPU_COCOA = 883,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

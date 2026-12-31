@@ -2127,3 +2127,11 @@ const u32 gItemIcon_ArcheopsGlide[] = INCGFX_U32("graphics/select_wheel/icon_arc
 const u16 gItemIconPalette_ArcheopsGlide[] = INCGFX_U16("graphics/select_wheel/icon_archeops_glide.png", ".gbapal");
 const u32 gItemIcon_BewearShove[] = INCGFX_U32("graphics/select_wheel/icon_MUDSDALE_SHOVE.png", ".4bpp.smol");
 const u16 gItemIconPalette_BewearShove[] = INCGFX_U16("graphics/select_wheel/icon_MUDSDALE_SHOVE.png", ".gbapal");
+
+// Café Food Items
+const u32 gItemIcon_Cafe_EeveeLatte[] = INCGFX_U32("graphics/items/icons/eevee_latte.png", ".4bpp.smol");
+const u16 gItemIconPalette_Cafe_EeveeLatte[] = INCGFX_U16("graphics/items/icons/eevee_latte.png", ".gbapal");
+const u32 gItemIcon_Cafe_RaichuPancakes[] = INCGFX_U32("graphics/items/icons/raichu_pancakes.png", ".4bpp.smol");
+const u16 gItemIconPalette_Cafe_RaichuPancakes[] = INCGFX_U16("graphics/items/icons/raichu_pancakes.png", ".gbapal");
+const u32 gItemIcon_Cafe_TapuCocoa[] = INCGFX_U32("graphics/items/icons/tapu_cocoa.png", ".4bpp.smol");
+const u16 gItemIconPalette_Cafe_TapuCocoa[] = INCGFX_U16("graphics/items/icons/tapu_cocoa.png", ".gbapal");

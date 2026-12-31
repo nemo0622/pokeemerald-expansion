@@ -1803,6 +1803,14 @@ extern const u16 gItemIconPalette_ArcheopsGlide[];
 extern const u32 gItemIcon_BewearShove[];
 extern const u16 gItemIconPalette_BewearShove[];
 
+// Café Food Items
+extern const u32 gItemIcon_Cafe_EeveeLatte[];
+extern const u16 gItemIconPalette_Cafe_EeveeLatte[];
+extern const u32 gItemIcon_Cafe_RaichuPancakes[];
+extern const u16 gItemIconPalette_Cafe_RaichuPancakes[];
+extern const u32 gItemIcon_Cafe_TapuCocoa[];
+extern const u16 gItemIconPalette_Cafe_TapuCocoa[];
+
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];
 

@@ -15941,6 +15941,52 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_BewearShove,
         .iconPalette = gItemIconPalette_BewearShove,
     },
+
+    [ITEM_CAFE_EEVEE_LATTE] =
+    {
+        .name = ITEM_NAME("Eevee Latte"),
+        .price = 100,
+        .description = COMPOUND_STRING(
+            "A simple latte\n"
+            "with Eevee's face\n"
+            "on it."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Cafe_EeveeLatte,
+        .iconPalette = gItemIconPalette_Cafe_EeveeLatte,
+    },
+
+    [ITEM_CAFE_RAICHU_PANCAKES] =
+    {
+        .name = ITEM_NAME("Raichu Pancakes"),
+        .price = 200,
+        .description = COMPOUND_STRING(
+            "Fluffy pancakes with\n"
+            "a cute Raichu\n"
+            "topping."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Cafe_RaichuPancakes,
+        .iconPalette = gItemIconPalette_Cafe_RaichuPancakes,
+    },
+
+    [ITEM_CAFE_TAPU_COCOA] =
+    {
+        .name = ITEM_NAME("Tapu Cocoa"),
+        .price = 250,
+        .description = COMPOUND_STRING(
+            "Sweet, rich hot\n"
+            "chocolate topped with\n"
+            "airy marshmallows.\n"
+            "Melemele's specialty."),
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Cafe_TapuCocoa,
+        .iconPalette = gItemIconPalette_Cafe_TapuCocoa,
+    },
 };
 
 #undef ITEM_NAME

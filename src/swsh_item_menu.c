@@ -1513,9 +1513,7 @@ static const struct SpriteTemplate sSpriteTemplate_PocketArrows =
 
 static const union AffineAnimCmd sAffineAnim_BagItemIcon_Appear[] =
 {
-    AFFINEANIMCMD_FRAME(192, 192, 0, 0),
-    // AFFINEANIMCMD_FRAME(8, 8, 0, 8),
-    // AFFINEANIMCMD_FRAME(1, 1, 0, 0),
+    AFFINEANIMCMD_FRAME(256, 256, 0, 0),
     AFFINEANIMCMD_END
 };
 
