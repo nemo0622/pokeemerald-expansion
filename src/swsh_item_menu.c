@@ -1120,8 +1120,10 @@ static const u8 *const sPocketNamesStringsTable[] =
 {
     [POCKET_ITEMS]                  = COMPOUND_STRING("Items"),
     [POCKET_POKE_BALLS]             = COMPOUND_STRING("Poké Balls"),
+    [POCKET_SPECIAL_ITEMS]          = COMPOUND_STRING("Special Items"),
     [POCKET_TM_HM]                  = COMPOUND_STRING("TMs & HMs"),
     [POCKET_BERRIES]                = COMPOUND_STRING("Berries"),
+    [POCKET_CAFE_ITEMS]             = COMPOUND_STRING("Café Items"),
     [POCKET_KEY_ITEMS]              = COMPOUND_STRING("Key Items"),
 #if SWSH_BAG_BATTLE_POCKETS
     [BATTLE_POCKET_MEDICINE]        = COMPOUND_STRING("Medicine"),
@@ -1266,13 +1268,12 @@ static const u8 sContextMenuItems_KeyItemsPocket[] = {
 };
 
 static const u8 sContextMenuItems_BallsPocket[] = {
-    ACTION_GIVE,        ACTION_DUMMY,
+    ACTION_USE,         ACTION_GIVE,
     ACTION_TOSS,        ACTION_CANCEL
 };
 
 static const u8 sContextMenuItems_TmHmPocket[] = {
-    ACTION_USE,         ACTION_GIVE,
-    ACTION_DUMMY,       ACTION_CANCEL
+    ACTION_USE,         ACTION_CANCEL
 };
 
 #if SWSH_BAG_BERRY_TAG
@@ -1287,6 +1288,15 @@ static const u8 sContextMenuItems_BerriesPocket[] = {
     ACTION_TOSS,        ACTION_CANCEL
 };
 #endif
+
+static const u8 sContextMenuItems_SpecialItemsPocket[] = {
+    ACTION_GIVE,        ACTION_DUMMY,
+    ACTION_TOSS,        ACTION_CANCEL
+};
+
+static const u8 sContextMenuItems_CafeItemsPocket[] = {
+    ACTION_TOSS,       ACTION_CANCEL
+};
 
 static const u8 sContextMenuItems_BattleUse[] = {
     ACTION_BATTLE_USE,  ACTION_CANCEL
@@ -4136,6 +4146,14 @@ static void OpenContextMenu(u8 taskId)
             case POCKET_BERRIES:
                 gBagMenu->contextMenuItemsPtr = sContextMenuItems_BerriesPocket;
                 gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BerriesPocket);
+                break;
+            case POCKET_SPECIAL_ITEMS:
+                gBagMenu->contextMenuItemsPtr = sContextMenuItems_SpecialItemsPocket;
+                gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_SpecialItemsPocket);
+                break;
+            case POCKET_CAFE_ITEMS:
+                gBagMenu->contextMenuItemsPtr = sContextMenuItems_CafeItemsPocket;
+                gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_CafeItemsPocket);
                 break;
             }
         }

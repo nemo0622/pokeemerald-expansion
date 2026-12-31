@@ -1109,6 +1109,8 @@ struct Bag
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
     struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
     struct ItemSlot berries[BAG_BERRIES_COUNT];
+    struct ItemSlot specialItems[BAG_SPECIALITEMS_COUNT];
+    struct ItemSlot cafeItems[BAG_CAFEITEMS_COUNT];
 };
 
 struct SaveBlock1

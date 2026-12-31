@@ -97,6 +97,8 @@ struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pock
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_CAFE_ITEMS:
+    case POCKET_SPECIAL_ITEMS:
         return BagPocket_GetSlotDataGeneric(pocket, pocketPos);
     case POCKET_DUMMY:
         return BagPocket_GetSlotDataPC(pocket, pocketPos);
@@ -120,6 +122,8 @@ void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, stru
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
     case POCKET_BERRIES:
+    case POCKET_CAFE_ITEMS:
+    case POCKET_SPECIAL_ITEMS:
         BagPocket_SetSlotDataGeneric(pocket, pocketPos, newSlot);
         break;
     case POCKET_DUMMY:
@@ -160,6 +164,14 @@ void SetBagItemsPointers(void)
     gBagPockets[POCKET_BERRIES].itemSlots = gSaveBlock1Ptr->bag.berries;
     gBagPockets[POCKET_BERRIES].capacity = BAG_BERRIES_COUNT;
     gBagPockets[POCKET_BERRIES].id = POCKET_BERRIES;
+
+    gBagPockets[POCKET_SPECIAL_ITEMS].itemSlots = gSaveBlock1Ptr->bag.specialItems;
+    gBagPockets[POCKET_SPECIAL_ITEMS].capacity = BAG_SPECIALITEMS_COUNT;
+    gBagPockets[POCKET_SPECIAL_ITEMS].id = POCKET_SPECIAL_ITEMS;
+
+    gBagPockets[POCKET_CAFE_ITEMS].itemSlots = gSaveBlock1Ptr->bag.cafeItems;
+    gBagPockets[POCKET_CAFE_ITEMS].capacity = BAG_CAFEITEMS_COUNT;
+    gBagPockets[POCKET_CAFE_ITEMS].id = POCKET_CAFE_ITEMS;
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)

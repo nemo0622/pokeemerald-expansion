@@ -116,6 +116,8 @@ enum Language
 #define BAG_POKEBALLS_COUNT 16
 #define BAG_TMHM_COUNT 110
 #define BAG_BERRIES_COUNT 46
+#define BAG_SPECIALITEMS_COUNT 30
+#define BAG_CAFEITEMS_COUNT 10
 
 // Number of facilities for Ranking Hall.
 // 7 facilities for single mode + tower double mode + tower multi mode.
